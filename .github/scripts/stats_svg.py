@@ -27,8 +27,9 @@ def values():
     except Exception:
         release = "—"
     stars = api(f"repos/{REPO}")["stargazers_count"]
-    runs = api(f"repos/{REPO}/actions/workflows/cicd.yml/runs?branch=main&status=completed&per_page=1")["workflow_runs"]
-    build = runs[0]["conclusion"] if runs else "unknown"
+    # A run cancelled by a newer push says nothing about the build: take the last one that finished.
+    runs = api(f"repos/{REPO}/actions/workflows/cicd.yml/runs?branch=main&status=completed&per_page=20")["workflow_runs"]
+    build = next((r["conclusion"] for r in runs if r["conclusion"] in ("success", "failure", "timed_out")), "unknown")
     return release, stars, build
 
 
