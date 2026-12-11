@@ -63,6 +63,8 @@ jobs:
         run: ./scripts/check-starter.sh
       - name: Requests archive
         run: |
+          # the demo uses the starter of this same version: put it in the local Maven repository first
+          for m in lupa-protocol lupa-agent-java lupa-spring-boot-starter; do mvn -B -q -f "$LUPA_WORKSPACE/$m/pom.xml" install -DskipTests; done
           (cd "$LUPA_WORKSPACE/lupa-examples/spring-web-demo" && mvn -B -q -DskipTests package)
           ./scripts/check-requests.sh
       - name: Send a request again
