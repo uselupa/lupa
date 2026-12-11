@@ -83,8 +83,15 @@ for _ in range(3):
     if hit("http://127.0.0.1:8101/orders", json_body=order).get("total") != 80.0:
         fail("the FastAPI demo answered wrongly")
 hit("http://127.0.0.1:8101/orders", json_body=dict(order, coupon="WELC0ME5"))
-for number in range(30):
-    hit("http://127.0.0.1:8101/orders/%d" % (900 + number))
+# As with gunicorn below, the operating system picks the worker: keep asking until both uvicorn
+# workers have served the watched endpoint.
+for round_ in range(40):
+    for number in range(10):
+        hit("http://127.0.0.1:8101/orders/%d" % (900 + number))
+    time.sleep(0.5)
+    reports = [agent["hits"] for probe in call("/probes?app=fastapi") if probe["id"] == fast_sync for agent in probe["agents"]]
+    if round_ >= 2 and len(reports) == 2 and min(reports) > 0:
+        break
 if hit("http://127.0.0.1:8102/orders/?ref=mail", data=dict(order, password="hunter2")).get("total") != 80.0:
     fail("the Django demo answered wrongly")
 hit("http://127.0.0.1:8102/orders/", data=dict(order, coupon="WELC0ME5"))
