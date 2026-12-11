@@ -8,13 +8,15 @@
 <h3 align="center">Watch any line of a running program.<br>No redeploy. No restart.</h3>
 
 <p align="center">
-  <a href="https://github.com/uselupa/lupa/actions/workflows/cicd.yml"><img alt="CI" src="https://github.com/uselupa/lupa/actions/workflows/cicd.yml/badge.svg"></a>
-  <a href="https://github.com/uselupa/lupa/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/uselupa/lupa?style=flat-square&color=FF6B4A"></a>
-  <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-FF6B4A?style=flat-square"></a>
-  <img alt="Java 17 and newer" src="https://img.shields.io/badge/Java-17%2B-1C0F23?style=flat-square">
-  <img alt="Python 3.12 and newer" src="https://img.shields.io/badge/Python-3.12%2B-1C0F23?style=flat-square">
-  <img alt="More languages coming" src="https://img.shields.io/badge/more%20languages-coming-FFC857?style=flat-square">
-  <img alt="Self-hosted" src="https://img.shields.io/badge/self--hosted-yes-FFC857?style=flat-square">
+  <a href="https://github.com/uselupa/lupa/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/uselupa/lupa?style=for-the-badge&label=release&color=FF6B4A&logo=github&logoColor=white&labelColor=1C0F23"></a>
+  <a href="https://github.com/uselupa/lupa/actions/workflows/cicd.yml"><img alt="CI/CD" src="https://img.shields.io/github/actions/workflow/status/uselupa/lupa/cicd.yml?style=for-the-badge&branch=main&label=CI%2FCD&logo=githubactions&logoColor=white&labelColor=1C0F23"></a>
+  <a href="https://github.com/uselupa/lupa/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/uselupa/lupa?style=for-the-badge&label=stars&color=FFC857&logo=github&logoColor=white&labelColor=1C0F23&cacheSeconds=1800"></a>
+  <a href="https://github.com/uselupa/lupa/blob/main/LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-F8EEE9?style=for-the-badge&logo=apache&logoColor=white&labelColor=1C0F23"></a>
+  <br>
+  <a href="https://github.com/uselupa/lupa-agent-java"><img alt="Java 17 and newer" src="https://img.shields.io/badge/Java-17%2B-FF6B4A?style=for-the-badge&logo=openjdk&logoColor=white&labelColor=1C0F23"></a>
+  <a href="https://github.com/uselupa/lupa-agent-python"><img alt="Python 3.12 and newer" src="https://img.shields.io/badge/Python-3.12%2B-FF6B4A?style=for-the-badge&logo=python&logoColor=white&labelColor=1C0F23"></a>
+  <a href="https://github.com/uselupa/lupa-server"><img alt="Self-hosted" src="https://img.shields.io/badge/self--hosted-your%20servers-FF6B4A?style=for-the-badge&logo=serverless&logoColor=white&labelColor=1C0F23"></a>
+  <a href="https://github.com/uselupa/lupa/issues"><img alt="More languages coming" src="https://img.shields.io/badge/more%20languages-coming%20soon-FFC857?style=for-the-badge&logo=gnubash&logoColor=white&labelColor=1C0F23"></a>
 </p>
 
 <p align="center">
