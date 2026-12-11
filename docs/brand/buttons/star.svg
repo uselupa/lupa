@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="182" height="44" viewBox="0 0 182 44" role="img" aria-label="Star on GitHub">
-<rect x="0.5" y="0.5" width="181" height="43" rx="22" fill="#FFC857" stroke="#FFC857" stroke-width="1"/>
-<g transform="translate(18 12)" fill="none" stroke="#1C0F23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z" fill="#1C0F23"/></g>
-<text x="46" y="27.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#1C0F23">Star on GitHub</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="40" viewBox="0 0 90 40" role="img" aria-label="Star"><rect x=".5" y=".5" width="89" height="39" rx="20" fill="#1C0F23" stroke="#3d2c44"/><g transform="translate(16 11)"><path d="M9 1.5l2.3 4.8 5.2.7-3.8 3.6.9 5.2L9 13.3l-4.6 2.5.9-5.2L1.5 7l5.2-.7z" fill="#FFC857"/></g><text x="40" y="25" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#F8EEE9">Star</text></svg>
