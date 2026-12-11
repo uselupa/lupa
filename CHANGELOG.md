@@ -4,7 +4,7 @@ All notable changes to Lupa are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [0.29.0] — 2026-12-12
+## [0.27.0] — 2026-12-12
 
 ### Added
 - **Send a request again.** Open a stored request and send it to a test environment an administrator

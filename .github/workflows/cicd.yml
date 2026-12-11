@@ -1,7 +1,7 @@
 # One pipeline for Lupa.
 #   Every push to main and every pull request: build every part from its own repository and run
 #   every cross-component check.
-#   A tag like v0.29.0: the same build and checks on the matching tags of every repository, then
+#   A tag like v0.27.0: the same build and checks on the matching tags of every repository, then
 #   the GitHub release (jars, checksums, notes from CHANGELOG.md) and the server image on ghcr.io.
 name: CI/CD
 
