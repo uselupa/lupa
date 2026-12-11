@@ -1,14 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/lupa-wordmark-dark.svg">
-    <img alt="Lupa" src="docs/brand/lupa-wordmark-light.svg" height="72">
-  </picture>
-</p>
-
-<h3 align="center">Watch any line of a running program.<br>No redeploy. No restart.</h3>
-
-<p align="center">
-  <a href="https://github.com/uselupa/lupa/releases/latest"><img alt="Latest release, build status, stars, license and languages" src="https://raw.githubusercontent.com/uselupa/lupa/assets/stats.svg" height="44"></a>
+  <a href="https://github.com/uselupa/lupa"><img alt="Lupa: watch any line of a running program. No redeploy, no restart. Latest release, build status, stars and license inside." src="https://raw.githubusercontent.com/uselupa/lupa/assets/hero.svg" width="960"></a>
 </p>
 <p align="center">
   <a href="https://github.com/uselupa/lupa#start-in-a-minute"><img alt="Quick start" src="docs/brand/buttons/quick-start.svg" height="40"></a>
