@@ -8,7 +8,7 @@ for repo in lupa-protocol lupa-agent-java lupa-server lupa-spring-boot-starter l
   if [ -d "$W/$repo/.git" ]; then
     git -C "$W/$repo" pull --ff-only
   else
-    git clone "https://github.com/lupa-dev/$repo.git" "$W/$repo"
+    git clone "https://github.com/uselupa/$repo.git" "$W/$repo"
   fi
 done
 echo "workspace ready in $W"

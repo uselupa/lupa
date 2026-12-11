@@ -122,9 +122,9 @@ Docker host, the IntelliJ plugin has not been built against the IDE yet, and mac
 
 ## Community
 
-[Contributing](https://github.com/lupa-dev/.github/blob/main/CONTRIBUTING.md) ·
-[Security](https://github.com/lupa-dev/.github/blob/main/SECURITY.md) ·
-[Code of conduct](https://github.com/lupa-dev/.github/blob/main/CODE_OF_CONDUCT.md) ·
+[Contributing](https://github.com/uselupa/.github/blob/main/CONTRIBUTING.md) ·
+[Security](https://github.com/uselupa/.github/blob/main/SECURITY.md) ·
+[Code of conduct](https://github.com/uselupa/.github/blob/main/CODE_OF_CONDUCT.md) ·
 License: [Apache 2.0](LICENSE)
 
 Found a bug or want something added? Open an issue. Questions about a security problem go through
@@ -243,7 +243,7 @@ uvicorn or gunicorn workers, a JVM started from a shell script. If a setting is 
 is still started, without Lupa, and one line says why. Things to know: every JVM the command starts
 connects, including short-lived ones such as a build tool; the JVM prints its own "Picked up
 JAVA_TOOL_OPTIONS" line; the folder's path must not contain spaces; the launcher is a POSIX shell
-script, so on Windows use WSL or the settings by hand ([lupa-agent-python](https://github.com/lupa-dev/lupa-agent-python)
+script, so on Windows use WSL or the settings by hand ([lupa-agent-python](https://github.com/uselupa/lupa-agent-python)
 and the `-javaagent` option below).
 
 Several applications on one machine work side by side. Only the first gets the local command-line
@@ -526,13 +526,13 @@ needed) and the starter only hands it the settings. `lupa.agent-jar` names anoth
 load, and `lupa.enabled=false` switches everything off. Whatever goes wrong, the application starts
 normally and one log line says why Lupa is off.
 
-[`lupa-examples/spring-demo`](https://github.com/lupa-dev/lupa-examples/tree/main/spring-demo) is a small Spring Boot 3.3 application that uses it: install the starter with
-`mvn install` in [lupa-spring-boot-starter](https://github.com/lupa-dev/lupa-spring-boot-starter), then `mvn package` in that folder. `scripts/check-starter.sh` tries the part that
+[`lupa-examples/spring-demo`](https://github.com/uselupa/lupa-examples/tree/main/spring-demo) is a small Spring Boot 3.3 application that uses it: install the starter with
+`mvn install` in [lupa-spring-boot-starter](https://github.com/uselupa/lupa-spring-boot-starter), then `mvn package` in that folder. `scripts/check-starter.sh` tries the part that
 does not need Spring.
 
 ## IntelliJ IDEA plugin
 
-See [lupa-intellij-plugin](https://github.com/lupa-dev/lupa-intellij-plugin). First version, not yet built.
+See [lupa-intellij-plugin](https://github.com/uselupa/lupa-intellij-plugin). First version, not yet built.
 
 ## Build
 
@@ -586,7 +586,7 @@ lupa-intellij-plugin       the IntelliJ IDEA plugin
 lupa-examples              demo application, programs of hard-to-instrument methods, of secrets and of features, and a benchmark
 ```
 
-Every repository is under https://github.com/lupa-dev/ and builds on its own; each one's README says what it needs.
+Every repository is under https://github.com/uselupa/ and builds on its own; each one's README says what it needs.
 
 ## Develop on all of Lupa
 
@@ -596,7 +596,7 @@ try all the parts together, so they expect the other repositories in the same fo
 ```bash
 mkdir lupa-workspace && cd lupa-workspace
 for repo in lupa lupa-protocol lupa-agent-java lupa-server lupa-spring-boot-starter lupa-agent-python lupa-intellij-plugin lupa-examples; do
-  git clone https://github.com/lupa-dev/$repo.git
+  git clone https://github.com/uselupa/$repo.git
 done
 cd lupa
 ./scripts/test.sh && ./scripts/build.sh && ./scripts/check.sh
@@ -623,6 +623,6 @@ Apache License 2.0, see [LICENSE](LICENSE).
 
 ## Community
 
-[Contributing](https://github.com/lupa-dev/.github/blob/main/CONTRIBUTING.md) ·
-[Security](https://github.com/lupa-dev/.github/blob/main/SECURITY.md) ·
-[Code of conduct](https://github.com/lupa-dev/.github/blob/main/CODE_OF_CONDUCT.md)
+[Contributing](https://github.com/uselupa/.github/blob/main/CONTRIBUTING.md) ·
+[Security](https://github.com/uselupa/.github/blob/main/SECURITY.md) ·
+[Code of conduct](https://github.com/uselupa/.github/blob/main/CODE_OF_CONDUCT.md)

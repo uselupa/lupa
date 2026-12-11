@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lupa-dev/lupa/main/docs/brand/lupa-wordmark-dark.svg">
-    <img alt="Lupa" src="https://raw.githubusercontent.com/lupa-dev/lupa/main/docs/brand/lupa-wordmark-light.svg" height="48">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/uselupa/lupa/main/docs/brand/lupa-wordmark-dark.svg">
+    <img alt="Lupa" src="https://raw.githubusercontent.com/uselupa/lupa/main/docs/brand/lupa-wordmark-light.svg" height="48">
   </picture>
 </p>
 
@@ -20,7 +20,7 @@
 
 ## 🧭 Why this policy exists
 
-Lupa's code is open source under the [Apache License 2.0](https://github.com/lupa-dev/lupa/blob/main/LICENSE).
+Lupa's code is open source under the [Apache License 2.0](https://github.com/uselupa/lupa/blob/main/LICENSE).
 You may use, change and share it freely under that license.
 
 The **name "Lupa"** and the **Lupa logos** are different. They are the marks of the Lupa project
@@ -34,7 +34,7 @@ where the work comes from and to reproduce the `NOTICE` file. This policy says w
 top of that.
 
 In this policy, **"the marks"** means the name "Lupa" when used for this software, and the Lupa
-logos and wordmarks in the [brand folder](https://github.com/lupa-dev/lupa/tree/main/docs/brand).
+logos and wordmarks in the [brand folder](https://github.com/uselupa/lupa/tree/main/docs/brand).
 
 ## ✅ Allowed without asking
 
@@ -83,7 +83,7 @@ organisation — does not need a new name.
 ## 🎨 The logo
 
 - Use the official files from the
-  [brand folder](https://github.com/lupa-dev/lupa/tree/main/docs/brand), without changing their
+  [brand folder](https://github.com/uselupa/lupa/tree/main/docs/brand), without changing their
   shape, colours or proportions. Scaling is fine.
 - Leave some clear space around it, and do not combine it with your own logo or text.
 - Do not use it in a way that suggests the Lupa project endorses you.
@@ -97,9 +97,9 @@ organisation — does not need a new name.
 
 ## 📬 Asking for permission
 
-Open a [discussion](https://github.com/lupa-dev/lupa/discussions) with the title starting
+Open a [discussion](https://github.com/uselupa/lupa/discussions) with the title starting
 **"Trademark:"** and describe how you want to use the name or logo. If your plans are not public
-yet, use [private reporting](https://github.com/lupa-dev/lupa/security/advisories/new) instead,
+yet, use [private reporting](https://github.com/uselupa/lupa/security/advisories/new) instead,
 with the same title. We aim to answer within two weeks.
 
 If you see the marks used in a way that worries you, please tell us the same way.

@@ -15,17 +15,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        with: { repository: lupa-dev/lupa-protocol, path: .ws/lupa-protocol }
+        with: { repository: uselupa/lupa-protocol, path: .ws/lupa-protocol }
       - uses: actions/checkout@v4
-        with: { repository: lupa-dev/lupa-agent-java, path: .ws/lupa-agent-java }
+        with: { repository: uselupa/lupa-agent-java, path: .ws/lupa-agent-java }
       - uses: actions/checkout@v4
-        with: { repository: lupa-dev/lupa-server, path: .ws/lupa-server }
+        with: { repository: uselupa/lupa-server, path: .ws/lupa-server }
       - uses: actions/checkout@v4
-        with: { repository: lupa-dev/lupa-spring-boot-starter, path: .ws/lupa-spring-boot-starter }
+        with: { repository: uselupa/lupa-spring-boot-starter, path: .ws/lupa-spring-boot-starter }
       - uses: actions/checkout@v4
-        with: { repository: lupa-dev/lupa-agent-python, path: .ws/lupa-agent-python }
+        with: { repository: uselupa/lupa-agent-python, path: .ws/lupa-agent-python }
       - uses: actions/checkout@v4
-        with: { repository: lupa-dev/lupa-examples, path: .ws/lupa-examples }
+        with: { repository: uselupa/lupa-examples, path: .ws/lupa-examples }
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
