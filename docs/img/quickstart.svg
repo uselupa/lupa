@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="298" viewBox="0 0 820 298" role="img" aria-label="lupa login once, then lupa run in front of your command">
+<style>.l{opacity:0;animation:in .5s ease forwards}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.cur{animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}@media (prefers-reduced-motion:reduce){.l{animation:none;opacity:1}}</style>
+<rect x="1" y="1" width="818" height="296" rx="14" fill="#1C0F23" stroke="#3a2a40" stroke-width="2"/>
+<circle cx="28" cy="26" r="6" fill="#FF6B4A"/><circle cx="48" cy="26" r="6" fill="#FFC857"/><circle cx="68" cy="26" r="6" fill="#4a3a4e"/>
+<text x="410" y="31" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#7d6c80">three lines to watch any program</text>
+<line x1="1" y1="48" x2="819" y2="48" stroke="#3a2a40"/>
+<g class="l" style="animation-delay:0.4s"><text x="34" y="86" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15"><tspan fill="#FF6B4A" font-weight="700">$</tspan><tspan fill="#F8EEE9">  lupa login --server http://127.0.0.1:7400 --key KEY</tspan><tspan fill="#7d6c80">  # once per machine</tspan></text></g>
+<g class="l" style="animation-delay:1.6s"><text x="34" y="116" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15"><tspan fill="#7ee2a8" font-weight="700">✓</tspan><tspan fill="#cdbfc9">  saved in ~/.lupa/config (only you can read it)</tspan></text></g>
+<g class="l" style="animation-delay:2.6s"><text x="34" y="150" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15"><tspan fill="#FF6B4A" font-weight="700">$</tspan><tspan fill="#F8EEE9">  lupa run java -jar my-app.jar</tspan><tspan fill="#7d6c80">  # app = folder name</tspan></text></g>
+<g class="l" style="animation-delay:3.8s"><text x="34" y="180" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15"><tspan fill="#FFC857" font-weight="700">▸</tspan><tspan fill="#cdbfc9">  my-app appears in the web screen, ready to watch</tspan></text></g>
+<g class="l" style="animation-delay:4.8s"><text x="34" y="214" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15"><tspan fill="#FF6B4A" font-weight="700">$</tspan><tspan fill="#F8EEE9">  lupa run --app orders uvicorn main:app</tspan><tspan fill="#7d6c80">  # or name it</tspan></text></g>
+<g class="l" style="animation-delay:6.0s"><text x="34" y="244" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15"><tspan fill="#FFC857" font-weight="700">▸</tspan><tspan fill="#cdbfc9">  orders appears in the web screen</tspan></text></g>
+<rect class="cur" x="34" y="264" width="9" height="17" fill="#F8EEE9"/>
+</svg>

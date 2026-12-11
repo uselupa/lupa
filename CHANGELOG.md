@@ -4,6 +4,17 @@ All notable changes to Lupa are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **`lupa login`.** Save the server address and key once per machine, in `~/.lupa/config`, readable
+  only by you (`lupa logout` forgets them). After that, `lupa run` and `lupa agent` need no options.
+- **The application is named after the current folder** when `--app` is not given, so
+  `lupa run java -jar my-app.jar` is all it takes.
+
+### Changed
+- `lupa run` takes the command straight after `run`; `--` is still accepted.
+
 ## [0.26.1] — 2026-12-12
 
 ### Added

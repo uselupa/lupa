@@ -31,7 +31,8 @@ Unpack this package on the machine where your application runs and start the age
 the same user as the application (it needs a JDK):
 
 ```bash
-./lupa-agent/lupa agent --server http://SERVER:7400 --key THE-KEY-THE-SERVER-PRINTED
+./lupa-agent/lupa login --server http://SERVER:7400 --key THE-KEY-THE-SERVER-PRINTED   # once per machine
+./lupa-agent/lupa agent
 ```
 
 Open the server's address in a browser and create your account. The first screen lists the Java
@@ -48,7 +49,7 @@ on. For an older Python (3.12 or 3.13), or to watch a program from its very firs
 `lupa run` in front of the command you already use instead:
 
 ```bash
-./lupa-agent/lupa run --server http://SERVER:7400 --app my-app --key THE-KEY-THE-SERVER-PRINTED -- python manage.py runserver
+./lupa-agent/lupa run python manage.py runserver          # named after the folder; --app my-app to choose
 
 # the same for anything else:
 #   ... -- java -jar my-app.jar

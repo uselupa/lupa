@@ -27,6 +27,10 @@
 </p>
 
 <p align="center">
+  <img alt="lupa login once per machine, then lupa run in front of the command you already use" src="docs/img/quickstart.svg" width="820">
+</p>
+
+<p align="center">
   <img alt="Lupa showing a run of OrderService line by line, with the value of every variable next to the code" src="docs/img/watch.png" width="900">
 </p>
 
@@ -57,11 +61,13 @@ java -jar lupa-server.jar
 
 The server prints a setup code and the exact line that connects a program. Open
 http://127.0.0.1:7400, create the first account, pick a running program from the list and press
-Connect. To start a program already connected, put `lupa run` in front of the command you use:
+Connect. To start a program already connected, log in once and put `lupa run` in front of the
+command you use:
 
 ```bash
-./lupa-agent/lupa run --server http://127.0.0.1:7400 --app orders --key KEY -- java -jar my-app.jar
-./lupa-agent/lupa run --server http://127.0.0.1:7400 --app orders --key KEY -- uvicorn main:app
+lupa login --server http://127.0.0.1:7400 --key KEY     # once per machine (~/.lupa/config, readable only by you)
+lupa run java -jar my-app.jar                           # the app is named after the current folder
+lupa run --app orders uvicorn main:app                  # or give it a name
 ```
 
 The web screen has a "Connect an application" page where you choose the language, the framework
@@ -158,8 +164,8 @@ You need a JDK, version 17 or newer, and the other Lupa repositories next to thi
 java -jar build/lupa-server.jar --agent-key demo-key-1234567890 --sources ../lupa-examples/plain-demo
 
 # terminal 2: the demo, a "service" that never stops, with the agent
-./build/lupa-agent/lupa run --server http://127.0.0.1:7400 --app orders --key demo-key-1234567890 \
-     -- java -cp build/demo demo.DemoApp
+./build/lupa-agent/lupa login --server http://127.0.0.1:7400 --key demo-key-1234567890
+./build/lupa-agent/lupa run --app orders java -cp build/demo demo.DemoApp
 ```
 
 The server prints a setup code. Open http://127.0.0.1:7400, create the first account with it, then:
@@ -234,8 +240,8 @@ the server's address and key already filled in:
 
 | How it runs | What to do |
 |---|---|
-| Java programs already running on a machine | Run the agent once there: `lupa agent --server http://HOST:7400 --key KEY`. It finds them, they appear in the web screen, you press Connect. No restart |
-| Anything you start with a command: Java, Python, a script that starts both | `lupa run --server http://HOST:7400 --app orders --key KEY -- <the command you already use>` |
+| Java programs already running on a machine | Log in once, then run the agent there: `lupa login --server http://HOST:7400 --key KEY` and `lupa agent`. It finds them, they appear in the web screen, you press Connect. No restart |
+| Anything you start with a command: Java, Python, a script that starts both | `lupa login --server http://HOST:7400 --key KEY` once, then `lupa run <the command you already use>` (named after the folder, or `--app orders`) |
 | Container or platform | Copy the `lupa-agent` folder into the image, set `LUPA_SERVER`, `LUPA_APP`, `LUPA_AGENT_KEY`, and start through `lupa run -- ...` |
 | Already running Java, cannot restart | Pick it in the web screen, or `java -jar lupa-agent/lupa-agent.jar attach <pid>` on the same machine (needs a JDK) |
 | Spring Boot, from the build | Add the starter and two settings, see [Spring Boot starter](#spring-boot-starter) |
