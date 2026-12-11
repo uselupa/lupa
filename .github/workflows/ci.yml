@@ -48,6 +48,8 @@ jobs:
       - run: |
           for d in "$PWD" "$JAVA_HOME"; do p="$d"; while [ "$p" != / ]; do sudo chmod o+rx "$p"; p=$(dirname "$p"); done; done
           sudo env "PATH=$PATH" "JAVA_HOME=$JAVA_HOME" "LUPA_WORKSPACE=$LUPA_WORKSPACE" ./scripts/check-container.sh || { tail -n 20 build/container-check/*.log; exit 1; }
+      # Joining a running Python program needs ptrace between processes of the same user.
+      - run: sudo sysctl -w kernel.yama.ptrace_scope=0
       - run: ./scripts/check-python-join.sh
       - run: ./scripts/check-python.sh
       - run: ./scripts/check-python-web.sh
