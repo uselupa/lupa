@@ -1,0 +1,38 @@
+# Runs the Lupa server. Build the jar first with scripts/build.sh, then:
+#   docker compose up --build
+# The log (docker compose logs lupa-server) shows the setup code for the first account and the line
+# that connects an application. Both settings below are optional: LUPA_USERS adds people who sign in
+# with a token, as name:token[:apps[:read]] separated by commas (tokens need 16 characters or more),
+# and LUPA_AGENT_KEY sets the key the agents use instead of the one the server makes and keeps.
+services:
+  lupa-server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    environment:
+      LUPA_USERS: ${LUPA_USERS:-}
+      LUPA_AGENT_KEY: ${LUPA_AGENT_KEY:-}
+    ports:
+      # Reachable from this machine only. To let other machines in, put a reverse proxy with TLS in front.
+      - "127.0.0.1:7400:7400"
+    volumes:
+      - lupa-data:/home/lupa/data
+    restart: unless-stopped
+    # To find the Java programs in the other containers on this machine and connect them from the
+    # web screen, with no change to those containers, uncomment the lines below. They let this
+    # container see and enter every process on the machine, so do it only where everyone who may
+    # change every application in Lupa may also be trusted with that. LUPA_PUBLIC_URL is the address
+    # the other containers use to reach this one: the Docker bridge's address on this machine
+    # (ip -4 addr show docker0), which also has to be published as a port.
+    # pid: host
+    # privileged: true
+    # user: root
+    # environment:
+    #   LUPA_DISCOVER: "on"
+    #   LUPA_PUBLIC_URL: http://172.17.0.1:7400
+    # ports:
+    #   - "127.0.0.1:7400:7400"
+    #   - "172.17.0.1:7400:7400"
+
+volumes:
+  lupa-data:

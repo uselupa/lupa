@@ -1,0 +1,500 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/lupa-wordmark-dark.svg">
+  <img alt="Lupa" src="docs/brand/lupa-wordmark-light.svg" height="64">
+</picture>
+
+# Lupa
+
+See inside running Java. No redeploy.
+
+Lupa adds log points to a Java application while it runs. You name a class and a line, and Lupa
+prints the values of the variables at that line, live, without changing the source, rebuilding,
+redeploying or restarting. Remove the log point and the class goes back to its original code.
+
+```
+$ lupa add demo.OrderService:17 subtotal,discount,order.customerId
+
+[lupa] OrderService:17  subtotal=160.0  discount=80.0  order.customerId="VIP-9"
+[lupa] OrderService:17  subtotal=40.0   discount=0.0   order.customerId="C-1001"
+```
+
+It can also watch a class for exceptions. When one leaves a method of that class, Lupa prints the
+method's variables as they were at that moment, for every watched method the exception passes through.
+
+```
+$ lupa watch demo.CouponService
+
+[lupa] exception java.lang.IllegalArgumentException: unknown coupon
+[lupa]   at CouponService.lookup:20  this=CouponService{coupons=MapN(size=2)}  code="SPRING1O"  value=null
+[lupa]   at CouponService.apply:12  order=Order{id=6, ...}  amount=108.0  code=" spring1O "  normalized="SPRING1O"
+```
+
+Status: early prototype. It works on the included examples and is not ready for production use.
+
+## Try it in two minutes
+
+You need a JDK, version 17 or newer.
+
+```bash
+./scripts/build.sh        # builds build/lupa-server.jar, the agent in build/lupa-agent/ and a small demo
+
+# terminal 1: the server, with the demo's source so the screen can show the code
+java -jar build/lupa-server.jar --agent-key demo-key-1234567890 --sources examples/plain-demo
+
+# terminal 2: the demo, a "service" that never stops, with the agent
+./build/lupa-agent/lupa run --server http://127.0.0.1:7400 --app orders --key demo-key-1234567890 \
+     -- java -cp build/demo demo.DemoApp
+```
+
+The server prints a setup code. Open http://127.0.0.1:7400, create the first account with it, then:
+
+1. Type `OrderService` in the search box and open the class.
+2. Drag over lines 9 to 19 and press "Watch these lines".
+3. Wait a few seconds. Each run of the method appears on the right; choose one and the code shows
+   which lines ran and what every variable was. One of the paths shows the bug in the demo: VIP
+   orders get a discount multiplied by the quantity.
+
+Every sixth order fails with "unknown coupon", and the demo's own log does not say which coupon.
+Open `CouponService`, press "Catch errors in this class", and the next failure arrives with the
+variables of both methods it passed through: the code was typed with a letter O instead of a zero.
+
+To try it on your own Spring Boot application, see [docs/try-it.md](docs/try-it.md).
+
+### The same from a terminal
+
+Without the server, the agent can be loaded into a running JVM and driven from the command line.
+Start the demo alone with `java -cp build/demo demo.DemoApp`. It prints its process id. In a second terminal:
+
+```bash
+alias lupa='java -jar build/lupa-agent.jar'
+
+lupa attach <pid>                                  # load the agent into the running JVM
+lupa add demo.OrderService:17 subtotal,discount,order.quantity,order.customerId
+```
+
+Terminal 1 now shows the values each time line 17 runs, and with them the bug in the demo:
+VIP orders get a discount multiplied by the quantity.
+
+```bash
+lupa list                                          # log points and how often they fired
+lupa events                                        # captured values as JSON
+lupa rm 1                                          # remove it; the original code is restored
+```
+
+Every sixth order in the demo fails with "unknown coupon", and the application's own log does not
+say which coupon. Watch the class to find out:
+
+```bash
+lupa watch demo.CouponService
+```
+
+The next failure is printed with the variables of both methods it passed through: the code was
+typed with a letter O instead of a zero.
+
+## Install
+
+**The server** is one jar and needs no settings to start:
+
+```bash
+java -jar lupa-server.jar
+```
+
+It prints a setup code for the first account and the exact line that connects an application. The
+agent key it makes is kept with the data, so it stays the same after a restart. With Docker:
+
+```bash
+docker compose up --build          # then: docker compose logs lupa-server
+```
+
+**On your own machine there is nothing else to do.** Open http://127.0.0.1:7400, create the first
+account, and the screen lists the Java programs running on the machine. Give one a name, press
+Connect, and it is connected as it runs: no restart, no file to copy, no setting. The server carries
+the agent and loads it into the program you chose. This needs a full JDK for the server and works
+for programs of the same user on the same machine; it is offered only while the server listens on
+this machine alone, or with `--discover on`.
+
+The same screen, under "Connect an application", gives the line to copy for every other case, with
+the server's address and key already filled in:
+
+| How it runs | What to do |
+|---|---|
+| Java programs already running on a machine | Run the agent once there: `lupa agent --server http://HOST:7400 --key KEY`. It finds them, they appear in the web screen, you press Connect. No restart |
+| Anything you start with a command: Java, Python, a script that starts both | `lupa run --server http://HOST:7400 --app orders --key KEY -- <the command you already use>` |
+| Container or platform | Copy the `lupa-agent` folder into the image, set `LUPA_SERVER`, `LUPA_APP`, `LUPA_AGENT_KEY`, and start through `lupa run -- ...` |
+| Already running Java, cannot restart | Pick it in the web screen, or `java -jar lupa-agent/lupa-agent.jar attach <pid>` on the same machine (needs a JDK) |
+| Spring Boot, from the build | Add the starter and two settings, see [Spring Boot starter](#spring-boot-starter) |
+
+`lupa agent` is the agent for a whole machine. It runs as one process, looks for the programs of
+its own user every few seconds and tells the server, so the web screen shows one list per machine.
+When you pick a program there, the agent loads itself into it, with no restart and no change to
+how the program is started. It only calls out to the server, so no port is opened on the machine.
+It needs a JDK and sees programs of the same user (all of them, also inside containers, when run
+as root). It can join running Java programs, and running Python programs from Python 3.14 on, which
+has an entry for debuggers; an older Python is listed and has to be started once through `lupa run`. Anyone who may change every
+application in Lupa can connect any program that agent sees, so run it as the user whose programs
+you mean to offer.
+
+There is one agent for every language. `lupa-agent/` holds a small launcher and one part per
+runtime: a jar the JVM loads and a package Python 3.12 or newer loads. `lupa run` hands both over
+through the environment (`JAVA_TOOL_OPTIONS` and `PYTHONPATH`) and then starts your command as you
+wrote it, so whichever runtime starts picks up its own part, and so do the processes it starts:
+uvicorn or gunicorn workers, a JVM started from a shell script. If a setting is missing the program
+is still started, without Lupa, and one line says why. Things to know: every JVM the command starts
+connects, including short-lived ones such as a build tool; the JVM prints its own "Picked up
+JAVA_TOOL_OPTIONS" line; the folder's path must not contain spaces; the launcher is a POSIX shell
+script, so on Windows use WSL or the settings by hand ([python-agent/README.md](python-agent/README.md)
+and the `-javaagent` option below).
+
+Several applications on one machine work side by side. Only the first gets the local command-line
+endpoint on port 7070; give the others `port=<another>` if you want it there too.
+
+## Usage
+
+```
+lupa attach <pid>                      load the agent into a running JVM
+lupa add <Class:line> [expr,expr...]   add a log point (no expr = all local variables)
+lupa watch <Class>                     capture variables when an exception leaves the class
+lupa list                              show log points and watches
+lupa rm <id>                           remove a log point or watch
+lupa events                            show captured values
+
+Options: --port N (default 7070), --max-hits N (default 50, watch 20), --ttl SECONDS (default 600)
+With add: --when 'condition'   --rate N
+With attach: --mask name,name   --show name,name   --quiet   --token T
+```
+
+A value is a variable or a path from one: fields (`order.customer.id`, `this.count`), positions in a
+list or array (`items[0].price`), and five calls that cannot have side effects: `size()`,
+`isEmpty()`, `length()`, `name()` and `ordinal()` (`items.size()`, `status.name()`).
+
+Report only when something holds, and cap how fast a busy line may report:
+
+```bash
+lupa add com.acme.OrderService:42 total,order.id --when 'total > 100 && order.status == "PAID"'
+lupa add com.acme.PriceService:17 sku --rate 5        # at most 5 hits a second (default 10)
+```
+
+A condition is one or more comparisons joined with `&&`; each compares a value with a number, a
+quoted text, `true`, `false` or `null`. Hits left out by the rate limit do not use up `--max-hits`;
+`lupa list` shows them as `skipped`.
+
+Add your own names to the masked list, and keep captured values out of the application's standard
+error so that they are only available through `lupa events`. An added name is matched word by word:
+`phone` also hides `clientPhone`, `phone_number` and `emailOrPhone`, and `ip` hides `clientIp` but
+not `zip`.
+
+```bash
+java -javaagent:lupa-agent.jar=mask=iban:salary,stderr=off -jar your-app.jar
+java -javaagent:lupa-agent.jar=show=id:status:total -jar your-app.jar    # show only these names
+lupa attach <pid> --mask iban,salary --quiet
+```
+
+## Many instances: the server
+
+An application usually runs as several instances, and the bug shows up on whichever one takes the
+request. The Lupa server lets you set a log point or a watch once for all of them, collects what
+they capture, and records who did what.
+
+```bash
+java -jar build/lupa-server.jar --user aysel:a-long-secret-token --agent-key another-long-secret
+
+# each instance of the application joins under a name
+java -javaagent:lupa-agent.jar=server=http://127.0.0.1:7400,app=orders,key=another-long-secret -jar orders.jar
+```
+
+The same commands now go through the server:
+
+```bash
+export LUPA_SERVER=http://127.0.0.1:7400 LUPA_TOKEN=a-long-secret-token
+
+lupa apps                                          # applications and their instances
+lupa add demo.OrderService:17 subtotal --app orders
+lupa watch demo.CouponService --app orders
+lupa list                                          # each probe with the status on every instance
+lupa events --app orders                           # what all instances captured
+lupa rm p1                                         # removed from every instance
+lupa audit                                         # who created, removed and read what
+```
+
+How it fits together:
+
+- Agents call the server, never the other way round, so they work from containers and private
+  networks. They report every two seconds and pick up changes on the same call.
+- A request from the server goes through the same checks on the agent as a local one. The server
+  cannot make an agent do anything the local endpoint would refuse.
+- Values are masked on the agent before they are sent. The server stores what it receives.
+- Every probe has a lifetime on the server too. An instance that starts later receives only probes
+  that are still alive, with the time they have left.
+- Reading captured values is written to the audit log, like creating and removing probes.
+- The server keeps its data as plain files, one JSON object per line, in `lupa-data/`. It needs
+  nothing but a JDK.
+
+The server also has a web screen at its address (`http://127.0.0.1:7400/`). You sign in with a
+name and a password. The first time, the screen asks you to create the first account, with a setup
+code that the server prints when it starts; after that you add people on the People tab.
+
+The class is the surface. You open a class, see its source, and put a watch on its lines.
+
+- Home asks which class you suspect: search for it, or pick one you watched recently. Your own
+  watches are listed beside it.
+- In a class, click a line number to select it, shift-click another to select a block, and choose
+  "Watch this line" or "Watch these lines". "Catch errors in this class" is at the top.
+- A run through a block is laid over the code: the lines that ran are joined by a path, each value
+  is shown at the end of the line that set it, and a value that was changed more than once in the
+  same run is called out on the line where it happened. Runs are grouped by the path they took.
+- "All watches" is built for an application with a thousand of them: filters by owner, state,
+  class and person, grouping by class, and stopping many at once.
+- Instances, History and People are behind the button at the top right.
+
+To show source, start the server with `--sources /path/to/checkout` (several folders separated by
+commas, or the LUPA_SOURCES environment variable). The server only reads `.java` files under those
+folders. The screen compares the file with what the running application reports and says when the
+two do not match, which usually means the checkout is at another commit than the one deployed.
+Without `--sources` the screen still works, with line numbers and method names instead of code.
+
+Tokens (`--user`, `--users-file`) remain for the command line and for scripts.
+
+A user can be limited to some applications, or to reading:
+
+```bash
+java -jar build/lupa-server.jar \
+  --user aysel:a-long-secret-token \              # everything, including the audit log
+  --user murad:another-long-token:orders+billing \ # only these applications
+  --user auditor:a-third-long-token:*:read         # sees everything, changes nothing
+```
+
+More that the server does:
+
+- It can speak HTTPS itself: `--tls-keystore server.p12`, with the keystore password in
+  `LUPA_TLS_PASSWORD`. Without it the server speaks plain HTTP and belongs behind a proxy.
+- Users can live in a file, one per line, given with `--users-file`. The file is read again when
+  it changes, so people are added and removed without a restart.
+- A probe can go to chosen instances only: `--instance <id>` on the command line (ids are shown by
+  `lupa apps`), or "Where" under "More options" on the web screen.
+- The hit budget belongs to the probe as a whole. When the instances together have used it up, the
+  probe ends everywhere. Instances report every two seconds, so the total can run slightly over.
+- Agents tell the server the names of the application's own loaded classes, and the web screen
+  offers them while you type. Only names are sent.
+- `--keep-events 100000` is how many captured events stay on disk; older ones are dropped. The
+  audit log is never trimmed.
+- The web screen can filter what was captured, and copies a card's
+  captures as text.
+- Passwords are stored as salted PBKDF2 hashes in `accounts.jsonl`. A session lasts twelve hours;
+  five wrong passwords in a row lock a name for a minute.
+- A session survives a restart of the server. `sessions.jsonl` keeps the SHA-256 of each session
+  token, never the token.
+- Which version is running: the agent reports the commit the application was built from, taken from
+  the `git.properties` file that the usual Git build plugins add, or from `commit=<sha>` in the agent
+  options, the `lupa.commit` system property or `LUPA_COMMIT`. With `--sources` the web screen then
+  says whether the source it shows and the running code are the same commit.
+- Long lists: `GET /probes` takes `app`, `by`, `class`, `kind`, `state` (`running` or `finished`)
+  and `q`; with `limit` and `offset` it answers one page, newest first, with the totals. Large
+  answers are compressed, and one that has not changed since the last call is not sent again.
+  Measured with 1,000 watches in one application: the full list is 485 KB, 26 KB on the wire, in
+  about 30 ms; the server stays near 1% of a core and the watched demo near 3%.
+
+The server listens on 127.0.0.1 unless you pass `--bind`. [docs/deploy.md](docs/deploy.md) covers a
+team setup, including Docker.
+
+## Running the agent
+
+To have the agent in place from startup, which is the recommended setup:
+
+```bash
+java -javaagent:lupa-agent.jar -jar your-app.jar           # control endpoint on port 7070
+java -javaagent:lupa-agent.jar=port=7171 -jar your-app.jar
+```
+
+Attaching to a JVM that is already running also works. JDK 21 and newer print a warning when an
+agent is loaded this way; add `-XX:+EnableDynamicAgentLoading` to the application to allow it
+explicitly.
+
+## How it works
+
+1. The agent keeps a list of log points and registers a class transformer with the JVM.
+2. When a log point is added, the agent asks the JVM to retransform that class. The transformer
+   inserts a few bytecode instructions at the start of the line: they copy the local variables in
+   scope into an array and call the agent.
+3. The agent reads the requested values, prints them and keeps the latest 200 for `lupa events`.
+4. When the log point is removed or expires, the class is retransformed again without the extra
+   instructions.
+
+A watch works the same way with a different change: each method of the class is wrapped in a
+catch-all handler that hands the exception and the method's variables to the agent and then throws
+the same exception again. The handler is the last entry in the method's exception table, so the
+method's own catch blocks still run first and an exception the method handles itself is not reported.
+
+Classes are changed only through a retransform, never while they are first loading. On a
+retransform the JVM verifies the new bytecode and keeps the old class if it rejects the new one.
+
+## Safety
+
+A tool that touches running code has to be conservative. In this version:
+
+- Read-only expressions. Only variables and fields can be read; method calls are rejected, so
+  reading a value cannot run application code or change state.
+- No `toString()` on application objects. They are printed field by field through reflection.
+- Collections and maps are opened only if they are the JDK's own (`ArrayList`, `HashMap`, `List.of`
+  and the like): their size and first five elements are shown. Any other collection, such as a
+  lazily loaded one from a persistence library, is shown as `(not read)` and never touched, because
+  reading it could run a database query.
+- Secrets are masked. A variable or field whose name looks sensitive (`password`, `secret`, `token`,
+  `apiKey`, `authorization`, `credential`, `cardNumber`, `cvv`, `pin` and similar) is shown as `***`
+  and is not read. Text is also scrubbed of payment card numbers, JSON web tokens and bearer
+  credentials wherever they appear, including exception messages. Masking cannot be switched off.
+- E-mail addresses and phone numbers are scrubbed by shape too, whatever the variable is called: a
+  login form's e-mail often travels in a variable named `key`. A text that is nothing but 9 to 15
+  digits is taken for a phone number. `pii=show` in the agent options turns this one rule off.
+- For the strictest setups, `show=id:status:total` reverses the logic: only values with those names
+  are shown and everything else is masked.
+- Every log point expires, after a number of hits or a time limit, whichever comes first.
+- The control endpoint listens on the loopback interface only.
+- The agent catches its own failures. If instrumentation fails, the class keeps its original code.
+- A watch never swallows or replaces an exception: the application receives the same object.
+  Out-of-memory and stack-overflow errors are passed on without being reported.
+- An exception's message is shown only when the JDK supplies it. A `getMessage()` written by the
+  application is not called.
+
+## What it costs
+
+`scripts/bench.sh` calls one small method 20 million times per round and reports the median time
+per call. On the machine this was developed on (JDK 21, two cores):
+
+| Set-up | Time per call |
+|--------|--------------:|
+| No agent | 4.4 ns |
+| Agent loaded, nothing set | 4.3 ns |
+| Exception watch on the class | 4.3 ns |
+| Log point whose condition is never true | 67 ns |
+| Log point that every call wants to report (10 a second do) | 67 ns |
+| The same log point after it expired | 4.3 ns |
+
+In words: the agent costs nothing measurable until a log point is set, and an exception watch
+costs nothing on the normal path. A log point adds about 60 nanoseconds to every run of its line,
+whether or not that run is reported, because the variables are handed to the agent each time. On a
+line that runs a million times a second that is about 6% of one core, until the log point expires
+or is removed. Run the script on your own hardware before relying on these numbers.
+
+## Known limits
+
+- The application must be compiled with local variable names (`javac -g`). Maven and Gradle do
+  this by default.
+- If a line appears more than once in a method's bytecode, only its first occurrence is probed.
+- JDK classes (`java.*`, `javax.*`, `jdk.*`, `sun.*`) cannot be probed or watched.
+- A log point or watch added before its class is loaded is applied a moment after the class loads,
+  so the very first execution can be missed.
+- A watch shows variables as they are when the exception leaves the method, after any `finally`
+  block has run, not at the instant of the throw.
+- A watch leaves out a variable when the compiler reuses its slot for a different kind of value
+  elsewhere in the method. Static initializers are not watched, nor are constructors that choose
+  between several super constructors at run time (Groovy produces those).
+- A watch may be refused if a class it refers to is missing from the class path. It is then marked
+  FAILED and the class keeps its original code.
+- A condition is evaluated on every run of its line, before the rate limit. On a very hot line that
+  costs a few field reads each time.
+- The agent's local control endpoint is open to any process on the same machine unless you give it a
+  token: `token=...` in the agent options or `lupa attach <pid> --token ...`.
+- The server has one shared key for all agents. Users are tokens in a file or on the command
+  line; there is no single sign-on.
+- The Docker files are written but have not been built yet; the tested way to run the server is the jar.
+- Captured values are printed to the application's standard error stream unless `stderr=off` is set.
+- Masking goes by names and by a few well-known shapes. A secret in a variable with an ordinary
+  name and no recognizable shape is shown as it is; add such names with `mask=`.
+
+## Spring Boot starter
+
+One dependency and two settings connect a Spring Boot application; there is no file to copy and no
+start command to change:
+
+```xml
+<dependency>
+  <groupId>dev.lupa</groupId>
+  <artifactId>lupa-spring-boot-starter</artifactId>
+  <version>0.18.0</version>
+</dependency>
+```
+
+    lupa.server=https://lupa.internal:7400
+    lupa.key=${LUPA_AGENT_KEY}
+    # lupa.app defaults to spring.application.name
+
+The agent travels inside the starter. Once the application is ready, the starter loads it into the
+running JVM and connects it to the server. That needs a full JDK; on a JRE, or when you would rather
+have the agent from the first moment, start with `-javaagent:/path/to/lupa-agent.jar` (no options
+needed) and the starter only hands it the settings. `lupa.agent-jar` names another agent jar to
+load, and `lupa.enabled=false` switches everything off. Whatever goes wrong, the application starts
+normally and one log line says why Lupa is off.
+
+`examples/spring-demo` is a small Spring Boot 3.3 application that uses it: build everything with
+`mvn install`, then `mvn package` in that folder. `scripts/check-starter.sh` tries the part that
+does not need Spring.
+
+## IntelliJ IDEA plugin
+
+See `intellij-plugin/README.md`. First version, not yet built.
+
+## Build
+
+Quick build with only a JDK:
+
+```bash
+./scripts/build.sh
+./scripts/check.sh        # optional: behaviour, leaks, server and feature checks, about two minutes
+```
+
+Both builds move the bundled ASM library to a private package, so it cannot clash with an
+application that brings its own. Regular build with Maven:
+
+```bash
+mvn package        # agent-java/target/lupa-agent.jar and server/target/lupa-server.jar
+```
+
+To see how Lupa copes with your own code before you trust it, point the stress check at your jars.
+It puts a watch on every class and reports how many the JVM accepts; nothing in the jars is run.
+
+```bash
+./scripts/stress.sh path/to/app.jar path/to/lib/*.jar
+```
+
+Results on libraries that were at hand, on JDK 21 (compiled from Java, Kotlin and Groovy):
+
+| Jars | Classes watched | Methods wrapped | Rejected |
+|------|----------------:|----------------:|---------:|
+| Guava, Groovy 3 | 6,093 | 50,794 | 0 |
+| Kotlin standard library and reflection | 2,454 | 20,043 | 0 |
+| Gradle 8 (60 core jars) | 3,963 | 22,296 | 0 |
+| Maven 3 and its libraries | 4,902 | 38,866 | 0 |
+| Jackson, Commons, HttpClient, Bouncy Castle, AWS and Google clients, Jetty | 9,290 | 73,161 | 0 |
+
+Constructors are counted since version 0.6, and old bytecode that uses the JSR instruction is
+rewritten first, so nothing is rejected any more. This check shows that the JVM accepts the instrumented
+classes. It does not run them, so it says nothing about speed.
+
+A stress run slows down as the number of classes grows; give it a few thousand classes at a time.
+
+## Repository layout
+
+```
+protocol/       language-neutral description of probes, events and the HTTP interfaces
+protocol-java/  the JSON reader and writer shared by the agent and the server
+agent-java/     the Java agent and the command line tool
+python-agent/   the Python agent, on the same protocol (Python 3.12 or newer, standard library only)
+server/         the server: agents, probes, events, audit, storage, the HTTP interface and the web screen
+examples/       demo application, programs of hard-to-instrument methods, of secrets and of features, and a benchmark
+docs/           running Lupa for a team
+scripts/        build script, unit tests (`test.sh`), checks of behaviour and of connecting a running program, masking, the server, the Spring starter and the Python agent, a stress check for your own jars, a benchmark
+```
+
+## Roadmap
+
+- Single sign-on for the server
+- A small helper for other machines that lists their programs in the same screen, as the server does for its own
+- Compare two runs side by side
+- Show what a condition evaluated to on each run
+- Record a failing request and replay it safely in an isolated environment
+- The Python agent with Celery and Flask, and on Python versions before 3.12
+- Agents for more languages on the same protocol
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE).
