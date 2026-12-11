@@ -523,7 +523,7 @@ start command to change:
 <dependency>
   <groupId>dev.lupa</groupId>
   <artifactId>lupa-spring-boot-starter</artifactId>
-  <version>0.18.0</version>
+  <version>0.26.1</version>
 </dependency>
 ```
 

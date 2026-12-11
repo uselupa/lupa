@@ -1,4 +1,4 @@
-# Builds, checks and publishes a release when a tag like v0.18.0 is pushed:
+# Builds, checks and publishes a release when a tag like v0.26.1 is pushed:
 # the jars on the GitHub release, and the server image on the GitHub container registry.
 name: release
 
