@@ -66,6 +66,7 @@ already filled in. More in [Install](#install), or run the bundled demo in
 | **Lines** | Name a line, or drag over a block, and see the variables there on every run |
 | **Exceptions** | Watch a class: when an exception leaves one of its methods, you get the variables of every method it passed through |
 | **Conditions** | Report a line only when a condition is true, for example `order.total < 0` |
+| **Requests** | Java web applications on a servlet container (Spring Boot, Tomcat, Jetty): the address, result, time and, for a failed request, the exception and stack, kept for 5 days |
 | **Many instances** | Every instance of an application joins under one name; see where each run happened |
 | **Teams** | Accounts and roles: who may watch, who may only read |
 | **Your editor** | An IntelliJ IDEA plugin and a Spring Boot starter |
@@ -380,6 +381,14 @@ More that the server does:
   audit log is never trimmed.
 - The web screen can filter what was captured, and copies a card's
   captures as text.
+- Requests: an agent in a servlet application (javax or jakarta) reports every request it serves:
+  method, address, status, time, a few headers and, when it threw, the exception and stack. They are
+  kept for `--request-days 5` days (1 to 14; an administrator can change it on the Requests screen) and at most `--keep-requests 50000`. Values of query
+  parameters with a sensitive name are replaced by `***`, headers that carry credentials (authorization,
+  cookies, tokens, keys, sessions) are never kept, and request and response bodies are not stored.
+  The agent sends at most `lupa.requests.max-per-minute` (default 1200) per minute. Anyone who may
+  change an application can stop storing for it on the Requests screen; what was stored stays until it
+  is old enough. Reading requests is written to the history.
 - Passwords are stored as salted PBKDF2 hashes in `accounts.jsonl`. A session lasts twelve hours;
   five wrong passwords in a row lock a name for a minute.
 - A session survives a restart of the server. `sessions.jsonl` keeps the SHA-256 of each session
@@ -499,6 +508,9 @@ or is removed. Run the script on your own hardware before relying on these numbe
   line; there is no single sign-on.
 - The Docker files are written but have not been built yet; the tested way to run the server is the jar.
 - Captured values are printed to the application's standard error stream unless `stderr=off` is set.
+- Requests are recorded for servlet applications only (not Netty, Vert.x or Python yet). A request that
+  fails in a servlet filter before the servlet is reached, or is handled asynchronously, may show a time
+  that is shorter than the real one or not show at all.
 - Masking goes by names and by a few well-known shapes. A secret in a variable with an ordinary
   name and no recognizable shape is shown as it is; add such names with `mask=`.
 

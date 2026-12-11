@@ -96,6 +96,8 @@ Everything is in the data directory as plain text, one JSON object per line:
 |------|---------|
 | `probes.jsonl` | Probes that exist now. |
 | `events.jsonl` | Captured values. The server keeps the newest 100,000 (`--keep-events`) and drops older ones. |
+| `requests.jsonl` | Web requests that applications reported. Kept 5 days by default (`--request-days`, or set by an administrator on the Requests screen), newest 50,000 (`--keep-requests`). |
+| `request-settings.jsonl` | Days requests are kept, and which applications have request storing switched off. |
 | `audit.jsonl` | Who created, removed and read what. Only ever appended. |
 | `accounts.jsonl` | People of the web screen, with password hashes. Keep it private. |
 

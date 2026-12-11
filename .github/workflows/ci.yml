@@ -39,6 +39,8 @@ jobs:
       - run: ./scripts/build.sh
       - run: ./scripts/check.sh
       - run: ./scripts/check-starter.sh
+      - run: (cd "$LUPA_WORKSPACE/lupa-examples/spring-web-demo" && mvn -B -q -DskipTests package)
+      - run: ./scripts/check-requests.sh
       - run: ./scripts/check-connect.sh
       - run: ./scripts/check-agent.sh
       - run: ./scripts/check-host.sh
