@@ -33,11 +33,44 @@ ONE=$(curl -s --noproxy '*' -H "$ADMIN" "http://127.0.0.1:7471/requests/$ID")
 printf '%s' "$ONE" | grep -q 'hunter2' && { echo "FAIL: a token value was stored"; exit 1; }
 printf '%s' "$ONE" | grep -q 'token=\*\*\*' || { echo "FAIL: the token was not masked: $ONE"; exit 1; }
 printf '%s' "$ONE" | grep -qi 'secret\|session=abc\|"authorization"\|"cookie"' && { echo "FAIL: a credential header was stored: $ONE"; exit 1; }
+# values at the error: the first failure passes through classes nobody watched, so it has only its stack;
+# the agent then watches them itself, and the next failure carries the variables of the method it left
+get "http://127.0.0.1:8086/orders/7/pay?coupon=SECOND"; sleep 5
+SECOND=$(list "&status=error" | grep -o '"id":"[^"]*"' | head -1 | cut -d'"' -f4)
+curl -s --noproxy '*' -H "$ADMIN" "http://127.0.0.1:7471/requests/$SECOND" | grep -q '"values":\[{"where":"WebDemo.pay".*SECOND' || { echo "FAIL: the second failure has no values at the error"; exit 1; }
+curl -s --noproxy '*' -H "$ADMIN" "http://127.0.0.1:7471/probes" | grep -q '"auto-' && { echo "FAIL: the agent's own watch showed up as a watch on the server"; exit 1; }
+# logs: the lines the application wrote while it served the failing request, and only those
+curl -s --noproxy '*' -H "$ADMIN" "http://127.0.0.1:7471/requests/$SECOND" | grep -q '"logs":\[.*paying order 7 with coupon SECOND.*coupon SECOND is not active' || { echo "FAIL: the log lines of the request are missing"; exit 1; }
+# bodies: off unless the application asks for them; then kept, with sensitive values hidden
+post() { curl -s --noproxy '*' -o /dev/null -X POST -H "Content-Type: application/json" -d "$2" "$1"; }
+BODY='{"code":"SPRING10","customer":{"email":"a@b.com","password":"hunter2"},"payment":{"card":"4111111111111111"}}'
+post "http://127.0.0.1:8086/orders/9/discount" "$BODY"; sleep 5
+NOBODY=$(list "&method=POST" | grep -o '"id":"[^"]*"' | head -1 | cut -d'"' -f4)
+curl -s --noproxy '*' -H "$ADMIN" "http://127.0.0.1:7471/requests/$NOBODY" | grep -q 'requestBody' && { echo "FAIL: a body was stored although bodies are off"; exit 1; }
+java -javaagent:build/lupa-agent.jar=server=http://127.0.0.1:7471,key=$KEY,app=webdemo-bodies,stderr=off -jar "$JAR" --server.port=8087 --lupa.capture.bodies=true > "$OUT/app2.log" 2>&1 &
+PIDS="$PIDS $!"
+for i in $(seq 1 40); do curl -s --noproxy '*' -o /dev/null http://127.0.0.1:8087/orders/1 && break; sleep 0.5; done
+sleep 4
+post "http://127.0.0.1:8087/orders/9/discount" "$BODY"; sleep 5
+WITH=$(curl -s --noproxy '*' -H "$ADMIN" "http://127.0.0.1:7471/requests?app=webdemo-bodies&method=POST" | grep -o '"id":"[^"]*"' | head -1 | cut -d'"' -f4)
+FULL=$(curl -s --noproxy '*' -H "$ADMIN" "http://127.0.0.1:7471/requests/$WITH")
+printf '%s' "$FULL" | grep -q 'SPRING10' || { echo "FAIL: the body was not stored: $FULL"; exit 1; }
+printf '%s' "$FULL" | grep -q 'hunter2\|a@b.com\|4111111111111111' && { echo "FAIL: a sensitive value was stored in a body"; exit 1; }
+printf '%s' "$FULL" | grep -q 'password\\":\\"\*\*\*' || { echo "FAIL: the password in the body was not hidden: $FULL"; exit 1; }
+# database calls: the SQL as written, how long it took, how many rows; values bound to it are never read
+get "http://127.0.0.1:8086/orders/7/items"; sleep 2 # the first request that loads a driver class is watched only from the next one
+get "http://127.0.0.1:8086/orders/7/items"; sleep 5
+ITEMS=$(list "&q=items" | grep -o '"id":"[^"]*"' | head -1 | cut -d'"' -f4)
+CALLS=$(curl -s --noproxy '*' -H "$ADMIN" "http://127.0.0.1:7471/requests/$ITEMS")
+printf '%s' "$CALLS" | grep -q '"calls":\[' || { echo "FAIL: no database calls were recorded: $CALLS"; exit 1; }
+printf '%s' "$CALLS" | grep -q 'select name from items where id = ?' || { echo "FAIL: the SQL with its placeholder is missing"; exit 1; }
+[ "$(printf '%s' "$CALLS" | grep -o 'select name from items where id = ?' | wc -l)" = "3" ] || { echo "FAIL: the three one-by-one queries were not recorded as three: $CALLS"; exit 1; }
+printf '%s' "$CALLS" | grep -q '"kind":"update"' || { echo "FAIL: the update is missing"; exit 1; }
 # stopping: nothing new is kept, what was kept stays
 curl -s --noproxy '*' -X POST -H "$ADMIN" -d '{"app":"webdemo","capture":false}' http://127.0.0.1:7471/requests/settings > /dev/null
 sleep 5
 get "http://127.0.0.1:8086/orders/8"; sleep 5
-[ "$(list '' | grep -o '"id"' | wc -l)" = "4" ] || { echo "FAIL: a request was stored after storing was stopped"; exit 1; }
+[ "$(list '' | grep -o '"id"' | wc -l)" = "8" ] || { echo "FAIL: a request was stored after storing was stopped"; exit 1; }
 # how long requests are kept: an administrator sets it, someone limited to one application cannot, and the range is checked
 code() { curl -s --noproxy '*' -o /dev/null -w '%{http_code}' -X POST -H "$1" -d "$2" http://127.0.0.1:7471/requests/settings; }
 [ "$(code "$ADMIN" '{"days":3}')" = "200" ] || { echo "FAIL: an administrator could not set the days"; exit 1; }
@@ -46,4 +79,4 @@ code() { curl -s --noproxy '*' -o /dev/null -w '%{http_code}' -X POST -H "$1" -d
 curl -s --noproxy '*' -H "$ADMIN" "http://127.0.0.1:7471/requests/settings?app=webdemo" | grep -q '"days":3' || { echo "FAIL: the new days are not shown"; exit 1; }
 # a person who may not see the application cannot read its requests
 curl -s --noproxy '*' -o /dev/null -w '%{http_code}' "http://127.0.0.1:7471/requests?app=webdemo" | grep -q 401 || { echo "FAIL: requests readable without signing in"; exit 1; }
-echo "OK: 4 requests stored, the failure kept its exception, token and credential headers never stored, the error page was not counted, stopping works, only an administrator sets the days"
+echo "OK: bodies off by default, kept and masked when asked for, requests stored, the failure kept its exception and, the second time, its values at the error, token and credential headers never stored, the error page was not counted, stopping works, only an administrator sets the days"

@@ -1,7 +1,7 @@
 # One pipeline for Lupa.
 #   Every push to main and every pull request: build every part from its own repository and run
 #   every cross-component check.
-#   A tag like v0.26.1: the same build and checks on the matching tags of every repository, then
+#   A tag like v0.29.0: the same build and checks on the matching tags of every repository, then
 #   the GitHub release (jars, checksums, notes from CHANGELOG.md) and the server image on ghcr.io.
 name: CI/CD
 
@@ -65,6 +65,8 @@ jobs:
         run: |
           (cd "$LUPA_WORKSPACE/lupa-examples/spring-web-demo" && mvn -B -q -DskipTests package)
           ./scripts/check-requests.sh
+      - name: Send a request again
+        run: ./scripts/check-replay.sh
       - name: Connect from the web screen
         run: ./scripts/check-connect.sh
       - name: Attach and detach

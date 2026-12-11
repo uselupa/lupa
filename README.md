@@ -384,7 +384,7 @@ More that the server does:
   method, address, status, time, a few headers and, when it threw, the exception and stack. They are
   kept for `--request-days 5` days (1 to 14; an administrator can change it on the Requests screen) and at most `--keep-requests 50000`. Values of query
   parameters with a sensitive name are replaced by `***`, headers that carry credentials (authorization,
-  cookies, tokens, keys, sessions) are never kept, and request and response bodies are not stored.
+  cookies, tokens, keys, sessions) are never kept, and request and response bodies are not stored unless the application turns them on with `lupa.capture.bodies=true` (Spring Boot starter), in which case sensitive values in them are hidden.
   The agent sends at most `lupa.requests.max-per-minute` (default 1200) per minute. Anyone who may
   change an application can stop storing for it on the Requests screen; what was stored stays until it
   is old enough. Reading requests is written to the history.
@@ -513,6 +513,41 @@ or is removed. Run the script on your own hardware before relying on these numbe
 - Masking goes by names and by a few well-known shapes. A secret in a variable with an ordinary
   name and no recognizable shape is shown as it is; add such names with `mask=`.
 
+## Requests: send again, database calls, slow requests
+
+### Send a request again, and check a fix
+
+Open a stored request and press **Send this request again**: Lupa sends it to a test environment an
+administrator listed for the application and says how the answer compares with what happened the first time.
+
+- **Exact**: same status (and same body, when both are known). For a request that failed, "Exact" means it still fails.
+- **Diverged**: it answers, but differently.
+- **Could not reproduce**: it failed before and does not now. This is what a fix looks like.
+- Requests are sent only to listed addresses. An administrator adds one with its name, its address and a confirmation that it is a test environment; production is never on the list by accident.
+- A request that changes data (POST, PUT, PATCH, DELETE) is sent only to a target marked as having its own test data, and only if its body was stored. Everything else is "Not sent", with the reason.
+- Values hidden when the request was stored are sent as `***`, and the result says so.
+- Every send is written to the audit log, and a target's token is never shown again.
+
+**Check a fix against real failures** sends every request of the last days that ended in an exception (up to 100) and counts
+how many are fixed, still wrong, diverged, or could not be checked.
+
+A request that ran statements changing data last time (Lupa records them, see below) is not sent until
+you confirm, and the confirmation names how many.
+
+Not built: replaying with recorded database and HTTP answers instead of a live test environment. That means returning
+stored result rows from inside the application under test, which needs the rows to be stored (they hold customer data)
+and a wrapper around every result set; it is left out on purpose until that is decided.
+
+### Database calls, slow and picked requests
+
+- **Database tab:** the SQL each request ran, as the application wrote it with its placeholders, how long it took and how many
+  rows an update changed. The values bound to the placeholders are never read. Five identical queries in one request are flagged
+  as one query per row (N+1). Works with JDBC drivers and connection pools. The first request that loads a driver class is
+  watched only from the next one.
+- **Slow:** requests over a number of milliseconds (default 800, set per application) are marked and can be filtered.
+- **Picked:** pick a request to keep it past the days it would expire after (up to 200 per application).
+- **Limits per application:** requests stored per minute (default 60) and megabytes (default 2048); the oldest go first, picked ones stay.
+
 ## Spring Boot starter
 
 One dependency and two settings connect a Spring Boot application; there is no file to copy and no
@@ -522,7 +557,7 @@ start command to change:
 <dependency>
   <groupId>dev.lupa</groupId>
   <artifactId>lupa-spring-boot-starter</artifactId>
-  <version>0.26.1</version>
+  <version>0.29.0</version>
 </dependency>
 ```
 

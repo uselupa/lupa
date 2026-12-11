@@ -4,16 +4,26 @@ All notable changes to Lupa are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.29.0] — 2026-12-12
 
 ### Added
-- **`lupa login`.** Save the server address and key once per machine, in `~/.lupa/config`, readable
-  only by you (`lupa logout` forgets them). After that, `lupa run` and `lupa agent` need no options.
-- **The application is named after the current folder** when `--app` is not given, so
-  `lupa run java -jar my-app.jar` is all it takes.
-
-### Changed
-- `lupa run` takes the command straight after `run`; `--` is still accepted.
+- **Send a request again.** Open a stored request and send it to a test environment an administrator
+  listed for the application; Lupa says whether the answer is the same, diverged, or the failure no
+  longer happens. **Check a fix against real failures** does this for every failed request of the last
+  days (up to 100). Requests that change data go only to targets with their own test data, and every
+  send is audited.
+- **Database calls.** The SQL each request ran, with its placeholders (bound values are never read),
+  timings, rows changed, and N+1 queries flagged. Works with JDBC drivers and connection pools.
+- **Log lines of a request.** The lines the application wrote while it served a failing request.
+- **Values at the error, automatically.** After a failure in classes nobody watched, the agent watches
+  them itself, so the next failure carries the variables of the method it left.
+- **Request bodies, on request.** `lupa.capture.bodies=true` in the Spring Boot starter keeps request
+  and response bodies, with sensitive values hidden. Off by default.
+- **Slow and picked requests.** Requests over a threshold (default 800 ms) are marked; a picked request
+  is kept past its expiry. Per-application limits on requests per minute and storage.
+- **`lupa login`.** Save the server and key once per machine in `~/.lupa/config`, readable only by you.
+  After that `lupa run java -jar my-app.jar` is enough; the application is named after the current
+  folder unless `--app` is given.
 
 ## [0.26.1] — 2026-12-12
 
