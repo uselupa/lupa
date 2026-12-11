@@ -1,35 +1,136 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/lupa-wordmark-dark.svg">
-  <img alt="Lupa" src="docs/brand/lupa-wordmark-light.svg" height="64">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/lupa-wordmark-dark.svg">
+    <img alt="Lupa" src="docs/brand/lupa-wordmark-light.svg" height="72">
+  </picture>
+</p>
 
-# Lupa
+<h3 align="center">Watch any line of a running program.<br>No redeploy. No restart.</h3>
 
-See inside running Java. No redeploy.
+<p align="center">
+  <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-FF6B4A?style=flat-square"></a>
+  <img alt="Java 17 and newer" src="https://img.shields.io/badge/Java-17%2B-1C0F23?style=flat-square">
+  <img alt="Python 3.12 and newer" src="https://img.shields.io/badge/Python-3.12%2B-1C0F23?style=flat-square">
+  <img alt="Self-hosted" src="https://img.shields.io/badge/self--hosted-yes-FFC857?style=flat-square">
+</p>
 
-Lupa adds log points to a Java application while it runs. You name a class and a line, and Lupa
-prints the values of the variables at that line, live, without changing the source, rebuilding,
-redeploying or restarting. Remove the log point and the class goes back to its original code.
+<p align="center">
+  <img alt="Lupa showing a run of OrderService line by line, with the value of every variable next to the code" src="docs/img/watch.png" width="900">
+</p>
 
+Production misbehaves and the logs do not say why. The usual answer is to add a log line, build,
+deploy, wait, and hope the bug comes back. **Lupa skips all of that.** Open the class in your
+browser, drag over the lines you suspect, and watch what every variable was on each run. The program
+keeps running. Nothing is rebuilt, nothing is restarted, and when you stop watching the class goes
+back to its original code.
+
+## Why Lupa
+
+- **No redeploy.** Attach to a program that is already running and look inside it within seconds.
+- **One agent for Java and Python.** The same server, the same screen and the same launcher for
+  both. Other JVM languages such as Kotlin go through the same agent, but are not tested yet.
+- **Run by run.** See which lines ran, which did not, and what each variable was on every pass,
+  not a pile of log lines to piece together.
+- **Safe to point at real traffic.** Expressions are read-only, secrets are masked before they
+  leave the program, every watch expires on its own, and an exception is never swallowed.
+- **Yours.** Open source under Apache 2.0, one jar to run, your data stays on your machine.
+
+## Start in a minute
+
+```bash
+java -jar lupa-server.jar
 ```
-$ lupa add demo.OrderService:17 subtotal,discount,order.customerId
 
-[lupa] OrderService:17  subtotal=160.0  discount=80.0  order.customerId="VIP-9"
-[lupa] OrderService:17  subtotal=40.0   discount=0.0   order.customerId="C-1001"
+The server prints a setup code and the exact line that connects a program. Open
+http://127.0.0.1:7400, create the first account, pick a running program from the list and press
+Connect. To start a program already connected, put `lupa run` in front of the command you use:
+
+```bash
+./lupa-agent/lupa run --server http://127.0.0.1:7400 --app orders --key KEY -- java -jar my-app.jar
+./lupa-agent/lupa run --server http://127.0.0.1:7400 --app orders --key KEY -- uvicorn main:app
 ```
 
-It can also watch a class for exceptions. When one leaves a method of that class, Lupa prints the
-method's variables as they were at that moment, for every watched method the exception passes through.
+The web screen has a "Connect an application" page where you choose the language, the framework
+and where it runs (a machine, Docker, Compose, Kubernetes) and copy a line with the address and key
+already filled in. More in [Install](#install), or run the bundled demo in
+[two minutes](#try-it-in-two-minutes).
 
+<p align="center">
+  <img alt="The Connect screen: programs running on this machine, and a line to copy for every other case" src="docs/img/connect.png" width="900">
+</p>
+
+## What you can watch
+
+| Watch | What it does |
+|---|---|
+| **Lines** | Name a line, or drag over a block, and see the variables there on every run |
+| **Exceptions** | Watch a class: when an exception leaves one of its methods, you get the variables of every method it passed through |
+| **Conditions** | Report a line only when a condition is true, for example `order.total < 0` |
+| **Many instances** | Every instance of an application joins under one name; see where each run happened |
+| **Teams** | Accounts and roles: who may watch, who may only read |
+| **Your editor** | An IntelliJ IDEA plugin and a Spring Boot starter |
+
+## How it compares
+
+| | Needs a redeploy | Stops the program | Shows variable values | Self-hosted |
+|---|:---:|:---:|:---:|:---:|
+| Add a log line | yes | no | only what you logged | n/a |
+| Debugger with breakpoints | no | **yes** | yes | n/a |
+| Logs, metrics and tracing | no | no | usually not | varies |
+| **Lupa** | **no** | **no** | **yes, at the line you pick** | **yes** |
+
+## Safe by default
+
+A tool that touches running code has to be conservative, so Lupa is built to be:
+
+- **Read-only.** Only variables and fields can be read. Method calls are rejected, so looking at a
+  value can never run your code.
+- **Quiet about secrets.** Names such as `password`, `token` and `cardNumber`, card numbers, tokens,
+  e-mail addresses and phone numbers are masked before they leave the program. Masking cannot be
+  switched off.
+- **Short-lived.** Every watch expires after a number of hits or a time limit.
+- **Cheap.** An idle agent costs nothing measurable; a watched line adds about 60 nanoseconds per
+  run until it expires. See [What it costs](#what-it-costs) and run `scripts/bench.sh` on your own
+  hardware.
+- **Reversible.** If instrumenting a class fails, the class keeps its original code, and an
+  exception is always passed on exactly as it was.
+
+The full list is in [Safety](#safety), and what Lupa cannot do yet is in [Known limits](#known-limits).
+
+## How it works
+
+```mermaid
+flowchart LR
+  you["Browser or IntelliJ"] --> server["Lupa server<br/>one jar"]
+  appj["Your Java program<br/>+ Lupa agent"] -- "calls out" --> server
+  appp["Your Python program<br/>+ Lupa agent"] -- "calls out" --> server
+  host["lupa agent on a machine"] -. "finds programs,<br/>attaches without restart" .-> appj
+  host -.-> appp
 ```
-$ lupa watch demo.CouponService
 
-[lupa] exception java.lang.IllegalArgumentException: unknown coupon
-[lupa]   at CouponService.lookup:20  this=CouponService{coupons=MapN(size=2)}  code="SPRING1O"  value=null
-[lupa]   at CouponService.apply:12  order=Order{id=6, ...}  amount=108.0  code=" spring1O "  normalized="SPRING1O"
-```
+The agent asks the runtime to change the class that holds your line: a few instructions that copy
+the variables in scope and hand them over. When you stop, the class is restored. Programs call
+out to the server, so no port is opened on the machine that runs them.
+Details in [How it works, in detail](#how-it-works-in-detail).
 
-Status: early prototype. It works on the included examples and is not ready for production use.
+## Status
+
+Early. It works on the included Java and Python examples and is tested on this repository's own
+checks. It is not ready for production use yet: the Docker files have not been built on a real
+Docker host, the IntelliJ plugin has not been built against the IDE yet, and macOS and Windows are untested. [Roadmap](#roadmap) and
+[Known limits](#known-limits) say what is next and what is missing.
+
+## Community
+
+[Contributing](https://github.com/lupa-dev/.github/blob/main/CONTRIBUTING.md) ·
+[Security](https://github.com/lupa-dev/.github/blob/main/SECURITY.md) ·
+[Code of conduct](https://github.com/lupa-dev/.github/blob/main/CODE_OF_CONDUCT.md) ·
+License: [Apache 2.0](LICENSE)
+
+Found a bug or want something added? Open an issue. Questions about a security problem go through
+the private route in the Security policy, not a public issue.
+
+---
 
 ## Try it in two minutes
 
@@ -309,7 +410,7 @@ Attaching to a JVM that is already running also works. JDK 21 and newer print a 
 agent is loaded this way; add `-XX:+EnableDynamicAgentLoading` to the application to allow it
 explicitly.
 
-## How it works
+## How it works, in detail
 
 1. The agent keeps a list of log points and registers a class transformer with the JVM.
 2. When a log point is added, the agent asks the JVM to retransform that class. The transformer
@@ -487,14 +588,21 @@ scripts/        build script, unit tests (`test.sh`), checks of behaviour and of
 
 ## Roadmap
 
-- Single sign-on for the server
-- A small helper for other machines that lists their programs in the same screen, as the server does for its own
+- Recordings and replay: keep a request and the values it produced, step through them, and re-run it on
+  a test environment to find the first line where a value differs (designed, not built yet)
 - Compare two runs side by side
 - Show what a condition evaluated to on each run
-- Record a failing request and replay it safely in an isolated environment
-- The Python agent with Celery and Flask, and on Python versions before 3.12
+- Single sign-on for the server
+- A Lupa image for Docker and Kubernetes, and a launcher for Windows
+- Python versions before 3.12
 - Agents for more languages on the same protocol
 
 ## License
 
 Apache License 2.0, see [LICENSE](LICENSE).
+
+## Community
+
+[Contributing](https://github.com/lupa-dev/.github/blob/main/CONTRIBUTING.md) ·
+[Security](https://github.com/lupa-dev/.github/blob/main/SECURITY.md) ·
+[Code of conduct](https://github.com/lupa-dev/.github/blob/main/CODE_OF_CONDUCT.md)
