@@ -4,6 +4,7 @@
 # machines can reach does not offer this unless asked. Run scripts/build.sh first.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+W="${LUPA_WORKSPACE:-$(cd .. && pwd)}"   # folder that holds the sibling Lupa repositories
 OUT=$PWD/build/connect-check
 rm -rf "$OUT" && mkdir -p "$OUT"
 TOKEN=admintoken_0123456789

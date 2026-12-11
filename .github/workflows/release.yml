@@ -6,6 +6,9 @@ on:
   push:
     tags: ["v*"]
 
+env:
+  LUPA_WORKSPACE: ${{ github.workspace }}/.ws
+
 permissions:
   contents: write
   packages: write
@@ -15,6 +18,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: lupa-dev/lupa-protocol, path: .ws/lupa-protocol }
+      - uses: actions/checkout@v4
+        with: { repository: lupa-dev/lupa-agent-java, path: .ws/lupa-agent-java }
+      - uses: actions/checkout@v4
+        with: { repository: lupa-dev/lupa-server, path: .ws/lupa-server }
+      - uses: actions/checkout@v4
+        with: { repository: lupa-dev/lupa-spring-boot-starter, path: .ws/lupa-spring-boot-starter }
+      - uses: actions/checkout@v4
+        with: { repository: lupa-dev/lupa-agent-python, path: .ws/lupa-agent-python }
+      - uses: actions/checkout@v4
+        with: { repository: lupa-dev/lupa-examples, path: .ws/lupa-examples }
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -31,12 +46,15 @@ jobs:
       - name: Check
         run: ./scripts/check.sh && ./scripts/check-starter.sh && ./scripts/check-connect.sh && ./scripts/check-python.sh && ./scripts/check-python-web.sh
       - name: Build the Spring Boot starter
-        run: mvn -B -q install -DskipTests
+        run: |
+          mvn -B -q -f .ws/lupa-protocol/pom.xml install -DskipTests
+          mvn -B -q -f .ws/lupa-agent-java/pom.xml install -DskipTests
+          mvn -B -q -f .ws/lupa-spring-boot-starter/pom.xml install -DskipTests
       - name: Collect the files
         run: |
           mkdir release
           cp build/lupa-server.jar build/lupa-agent.zip release/
-          cp spring-boot-starter/target/lupa-spring-boot-starter-*.jar release/
+          cp .ws/lupa-spring-boot-starter/target/lupa-spring-boot-starter-*.jar release/
           cp docs/try-it.md release/TRY-IT.md
           (cd release && sha256sum *.jar > SHA256SUMS)
       - uses: softprops/action-gh-release@v2
@@ -53,7 +71,7 @@ jobs:
       - uses: docker/build-push-action@v6
         with:
           context: .
-          file: server/Dockerfile
+          file: .ws/lupa-server/Dockerfile
           push: true
           tags: |
             ${{ env.IMAGE }}:${{ github.ref_name }}

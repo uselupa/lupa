@@ -6,6 +6,7 @@
 # PYTHON314 names the interpreter (default: python3.14). Run scripts/build.sh first.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+W="${LUPA_WORKSPACE:-$(cd .. && pwd)}"   # folder that holds the sibling Lupa repositories
 PY=${PYTHON314:-$(command -v python3.14 || true)}
 if [ -z "$PY" ] || ! "$PY" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 14) and hasattr(sys, "remote_exec") else 1)' 2>/dev/null; then
   echo "SKIPPED: no Python 3.14 or newer here (set PYTHON314 to one)"
@@ -17,12 +18,12 @@ TOKEN=admintoken_0123456789
 java -jar build/lupa-server.jar --port 7419 --data "$OUT/data" --user admin:$TOKEN > "$OUT/server.log" 2>&1 &
 PIDS="$!"
 trap 'kill $PIDS 2>/dev/null || true; pkill -9 -f "app.py 0.2 join-check" 2>/dev/null || true' EXIT
-(cd examples/python-demo && exec "$PY" app.py 0.2 join-check-plain > "$OUT/plain.log" 2>&1) &
+(cd $W/lupa-examples/python-demo && exec "$PY" app.py 0.2 join-check-plain > "$OUT/plain.log" 2>&1) &
 BOXED=0
 if unshare --pid --mount --uts --fork true 2>/dev/null && command -v nsenter >/dev/null; then
   BOXED=1
   unshare --pid --mount --uts --fork --mount-proc bash -c \
-    "mount -t tmpfs tmpfs /tmp && mount -t tmpfs tmpfs '$OUT/data' && echo box-py > /tmp/hostname && mount --bind /tmp/hostname /etc/hostname && hostname box-py && cd examples/python-demo && exec '$PY' app.py 0.2 join-check-boxed" > "$OUT/boxed.log" 2>&1 &
+    "mount -t tmpfs tmpfs /tmp && mount -t tmpfs tmpfs '$OUT/data' && echo box-py > /tmp/hostname && mount --bind /tmp/hostname /etc/hostname && hostname box-py && cd $W/lupa-examples/python-demo && exec '$PY' app.py 0.2 join-check-boxed" > "$OUT/boxed.log" 2>&1 &
 disown
 fi
 sleep 3

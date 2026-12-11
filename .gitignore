@@ -1,14 +1,8 @@
+# anchored on purpose: only the umbrella build output, not any source folder named build
 /build/
+/.ws/
 dist/
-target/
-*.class
 .idea/
 *.iml
 .vscode/
 .DS_Store
-target/
-.gradle/
-intellij-plugin/build/
-__pycache__/
-*.egg-info/
-*.sqlite3

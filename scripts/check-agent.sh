@@ -4,6 +4,7 @@
 # Run scripts/build.sh first. The Python parts need python3 3.12 or newer and are skipped without it.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+W="${LUPA_WORKSPACE:-$(cd .. && pwd)}"   # folder that holds the sibling Lupa repositories
 OUT=$PWD/build/agent-check
 rm -rf "$OUT" && mkdir -p "$OUT"
 cp -r build/lupa-agent "$OUT/lupa-agent"
@@ -19,11 +20,11 @@ python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)' 2>/de
 $LUPA --app java-app -- java -Dagent-check-marker=1 -cp build/demo demo.DemoApp > "$OUT/java.log" 2>&1 &
 PIDS="$PIDS $!"
 if [ "$PYTHON_OK" = 1 ]; then
-  (cd examples/python-demo && exec $LUPA --app python-app -- python3 app.py 0.2 agent-check-marker) > "$OUT/python.log" 2>&1 &
+  (cd $W/lupa-examples/python-demo && exec $LUPA --app python-app -- python3 app.py 0.2 agent-check-marker) > "$OUT/python.log" 2>&1 &
   PIDS="$PIDS $!"
   printf '%s\n' '#!/bin/sh' \
     "java -Dagent-check-marker=1 -cp $PWD/build/demo demo.DemoApp > /dev/null 2>&1 &" \
-    "cd $PWD/examples/python-demo && exec python3 app.py 0.2 agent-check-marker > /dev/null 2>&1" > "$OUT/both.sh"
+    "cd $W/lupa-examples/python-demo && exec python3 app.py 0.2 agent-check-marker > /dev/null 2>&1" > "$OUT/both.sh"
   chmod +x "$OUT/both.sh"
   $LUPA --app mixed -- "$OUT/both.sh" > "$OUT/both.log" 2>&1 &
   PIDS="$PIDS $!"

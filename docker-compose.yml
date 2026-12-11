@@ -1,4 +1,4 @@
-# Runs the Lupa server. Build the jar first with scripts/build.sh, then:
+# Runs the Lupa server. Build the jar first with scripts/build.sh (it needs the sibling repositories, see the README), then:
 #   docker compose up --build
 # The log (docker compose logs lupa-server) shows the setup code for the first account and the line
 # that connects an application. Both settings below are optional: LUPA_USERS adds people who sign in
@@ -8,7 +8,7 @@ services:
   lupa-server:
     build:
       context: .
-      dockerfile: server/Dockerfile
+      dockerfile: ../lupa-server/Dockerfile
     environment:
       LUPA_USERS: ${LUPA_USERS:-}
       LUPA_AGENT_KEY: ${LUPA_AGENT_KEY:-}

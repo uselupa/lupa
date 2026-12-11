@@ -4,20 +4,21 @@
 # Run scripts/build.sh first. Needs Python 3.12 or newer as python3.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+W="${LUPA_WORKSPACE:-$(cd .. && pwd)}"   # folder that holds the sibling Lupa repositories
 python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)' || { echo "SKIP: python3 is older than 3.12"; exit 0; }
 OUT=build/python-check
 rm -rf "$OUT" && mkdir -p "$OUT"
 KEY=pythonkey_0123456789
 TOKEN=admintoken_0123456789
-java -jar build/lupa-server.jar --port 7412 --data "$OUT/data" --agent-key "$KEY" --user admin:$TOKEN --sources examples/python-demo > "$OUT/server.log" 2>&1 &
+java -jar build/lupa-server.jar --port 7412 --data "$OUT/data" --agent-key "$KEY" --user admin:$TOKEN --sources $W/lupa-examples/python-demo > "$OUT/server.log" 2>&1 &
 PIDS="$!"
 trap 'kill $PIDS 2>/dev/null || true' EXIT
 sleep 1.5
-(cd examples/python-demo && LUPA_SERVER=http://127.0.0.1:7412 LUPA_APP=shop LUPA_AGENT_KEY="$KEY" PYTHONPATH="$PWD/../../python-agent" \
+(cd $W/lupa-examples/python-demo && LUPA_SERVER=http://127.0.0.1:7412 LUPA_APP=shop LUPA_AGENT_KEY="$KEY" PYTHONPATH="$W/lupa-agent-python" \
   exec python3 -m lupa_agent app.py 0.1) > "$OUT/demo.log" 2>&1 &
 PIDS="$PIDS $!"
 sleep 4
-PYTHONPATH=python-agent python3 - "$TOKEN" "$OUT" <<'PY'
+PYTHONPATH=$W/lupa-agent-python python3 - "$TOKEN" "$OUT" <<'PY'
 import json, sys, time, urllib.request
 token, out = sys.argv[1], sys.argv[2]
 base = "http://127.0.0.1:7412"

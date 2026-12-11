@@ -134,13 +134,13 @@ the private route in the Security policy, not a public issue.
 
 ## Try it in two minutes
 
-You need a JDK, version 17 or newer.
+You need a JDK, version 17 or newer, and the other Lupa repositories next to this one (see [Develop on all of Lupa](#develop-on-all-of-lupa)).
 
 ```bash
 ./scripts/build.sh        # builds build/lupa-server.jar, the agent in build/lupa-agent/ and a small demo
 
 # terminal 1: the server, with the demo's source so the screen can show the code
-java -jar build/lupa-server.jar --agent-key demo-key-1234567890 --sources examples/plain-demo
+java -jar build/lupa-server.jar --agent-key demo-key-1234567890 --sources ../lupa-examples/plain-demo
 
 # terminal 2: the demo, a "service" that never stops, with the agent
 ./build/lupa-agent/lupa run --server http://127.0.0.1:7400 --app orders --key demo-key-1234567890 \
@@ -243,7 +243,7 @@ uvicorn or gunicorn workers, a JVM started from a shell script. If a setting is 
 is still started, without Lupa, and one line says why. Things to know: every JVM the command starts
 connects, including short-lived ones such as a build tool; the JVM prints its own "Picked up
 JAVA_TOOL_OPTIONS" line; the folder's path must not contain spaces; the launcher is a POSIX shell
-script, so on Windows use WSL or the settings by hand ([python-agent/README.md](python-agent/README.md)
+script, so on Windows use WSL or the settings by hand ([lupa-agent-python](https://github.com/lupa-dev/lupa-agent-python)
 and the `-javaagent` option below).
 
 Several applications on one machine work side by side. Only the first gets the local command-line
@@ -526,13 +526,13 @@ needed) and the starter only hands it the settings. `lupa.agent-jar` names anoth
 load, and `lupa.enabled=false` switches everything off. Whatever goes wrong, the application starts
 normally and one log line says why Lupa is off.
 
-`examples/spring-demo` is a small Spring Boot 3.3 application that uses it: build everything with
-`mvn install`, then `mvn package` in that folder. `scripts/check-starter.sh` tries the part that
+[`lupa-examples/spring-demo`](https://github.com/lupa-dev/lupa-examples/tree/main/spring-demo) is a small Spring Boot 3.3 application that uses it: install the starter with
+`mvn install` in [lupa-spring-boot-starter](https://github.com/lupa-dev/lupa-spring-boot-starter), then `mvn package` in that folder. `scripts/check-starter.sh` tries the part that
 does not need Spring.
 
 ## IntelliJ IDEA plugin
 
-See `intellij-plugin/README.md`. First version, not yet built.
+See [lupa-intellij-plugin](https://github.com/lupa-dev/lupa-intellij-plugin). First version, not yet built.
 
 ## Build
 
@@ -547,7 +547,7 @@ Both builds move the bundled ASM library to a private package, so it cannot clas
 application that brings its own. Regular build with Maven:
 
 ```bash
-mvn package        # agent-java/target/lupa-agent.jar and server/target/lupa-server.jar
+mvn package        # in lupa-protocol, then lupa-agent-java, then lupa-server: target/lupa-agent.jar and target/lupa-server.jar
 ```
 
 To see how Lupa copes with your own code before you trust it, point the stress check at your jars.
@@ -576,15 +576,35 @@ A stress run slows down as the number of classes grows; give it a few thousand c
 ## Repository layout
 
 ```
-protocol/       language-neutral description of probes, events and the HTTP interfaces
-protocol-java/  the JSON reader and writer shared by the agent and the server
-agent-java/     the Java agent and the command line tool
-python-agent/   the Python agent, on the same protocol (Python 3.12 or newer, standard library only)
-server/         the server: agents, probes, events, audit, storage, the HTTP interface and the web screen
-examples/       demo application, programs of hard-to-instrument methods, of secrets and of features, and a benchmark
-docs/           running Lupa for a team
-scripts/        build script, unit tests (`test.sh`), checks of behaviour and of connecting a running program, masking, the server, the Spring starter and the Python agent, a stress check for your own jars, a benchmark
+lupa                       this repository: README, docs/, docker-compose.yml and scripts/ (the checks that run all parts together)
+lupa-protocol              language-neutral description of probes, events and the HTTP interfaces (PROTOCOL.md), and the JSON reader and writer for Java
+lupa-agent-java            the Java agent, the command line tool and the `lupa` launcher (bin/lupa)
+lupa-agent-python          the Python agent, on the same protocol (Python 3.12 or newer, standard library only)
+lupa-server                the server: agents, probes, events, audit, storage, the HTTP interface and the web screen
+lupa-spring-boot-starter   the Spring Boot starter
+lupa-intellij-plugin       the IntelliJ IDEA plugin
+lupa-examples              demo application, programs of hard-to-instrument methods, of secrets and of features, and a benchmark
 ```
+
+Every repository is under https://github.com/lupa-dev/ and builds on its own; each one's README says what it needs.
+
+## Develop on all of Lupa
+
+The scripts in this repository (`scripts/build.sh`, `scripts/check*.sh`, `scripts/test.sh`) build and
+try all the parts together, so they expect the other repositories in the same folder as this one:
+
+```bash
+mkdir lupa-workspace && cd lupa-workspace
+for repo in lupa lupa-protocol lupa-agent-java lupa-server lupa-spring-boot-starter lupa-agent-python lupa-intellij-plugin lupa-examples; do
+  git clone https://github.com/lupa-dev/$repo.git
+done
+cd lupa
+./scripts/test.sh && ./scripts/build.sh && ./scripts/check.sh
+```
+
+`scripts/workspace.sh` does the same clone (or a pull, if the repositories are already there).
+To keep the repositories somewhere else, set `LUPA_WORKSPACE` to the folder that holds them.
+
 
 ## Roadmap
 

@@ -5,22 +5,23 @@
 # PYTHON names the interpreter (default python3). Without them the check is skipped.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+W="${LUPA_WORKSPACE:-$(cd .. && pwd)}"   # folder that holds the sibling Lupa repositories
 PY=${PYTHON:-python3}
 "$PY" -c 'import sys, django, fastapi, uvicorn, gunicorn; sys.exit(0 if sys.version_info >= (3, 12) else 1)' 2>/dev/null \
   || { echo "SKIP: $PY needs Python 3.12+ with django, fastapi, uvicorn and gunicorn"; exit 0; }
 OUT=$PWD/build/python-web-check
 rm -rf "$OUT" && mkdir -p "$OUT"
-export LUPA_SERVER=http://127.0.0.1:7413 LUPA_AGENT_KEY=pywebkey_0123456789 PYTHONPATH=$PWD/python-agent
+export LUPA_SERVER=http://127.0.0.1:7413 LUPA_AGENT_KEY=pywebkey_0123456789 PYTHONPATH=$W/lupa-agent-python
 export DATABASE_URL=postgres://admin:s3cr3t-in-env@db.internal/shop DEMO_DB=$OUT/demo.sqlite3
 TOKEN=admintoken_0123456789
 java -jar build/lupa-server.jar --port 7413 --data "$OUT/data" --agent-key "$LUPA_AGENT_KEY" --user admin:$TOKEN > "$OUT/server.log" 2>&1 &
 PIDS="$!"
 trap 'kill $PIDS 2>/dev/null || true; pkill -f "uvicorn main:app --port 8101" 2>/dev/null || true; pkill -f "manage.py runserver 8102" 2>/dev/null || true; pkill -f "gunicorn shopsite.wsgi" 2>/dev/null || true' EXIT
 sleep 1.5
-(cd examples/fastapi-demo && LUPA_APP=fastapi exec "$PY" -m lupa_agent -m uvicorn main:app --port 8101 --workers 2) > "$OUT/uvicorn.log" 2>&1 &
-(cd examples/django-demo && "$PY" manage.py migrate --run-syncdb > "$OUT/migrate.log" 2>&1 \
+(cd $W/lupa-examples/fastapi-demo && LUPA_APP=fastapi exec "$PY" -m lupa_agent -m uvicorn main:app --port 8101 --workers 2) > "$OUT/uvicorn.log" 2>&1 &
+(cd $W/lupa-examples/django-demo && "$PY" manage.py migrate --run-syncdb > "$OUT/migrate.log" 2>&1 \
   && LUPA_APP=django-dev exec "$PY" -m lupa_agent manage.py runserver 8102) > "$OUT/runserver.log" 2>&1 &
-(cd examples/django-demo && LUPA_APP=django-gunicorn exec "$PY" -m lupa_agent -m gunicorn shopsite.wsgi -w 2 -b 127.0.0.1:8103) > "$OUT/gunicorn.log" 2>&1 &
+(cd $W/lupa-examples/django-demo && LUPA_APP=django-gunicorn exec "$PY" -m lupa_agent -m gunicorn shopsite.wsgi -w 2 -b 127.0.0.1:8103) > "$OUT/gunicorn.log" 2>&1 &
 sleep 9
 "$PY" - "$TOKEN" <<'PY'
 import json, sys, time, urllib.parse, urllib.request

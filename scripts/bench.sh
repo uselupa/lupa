@@ -3,11 +3,12 @@
 # in six set-ups. Takes about two minutes. Run scripts/build.sh first, on a quiet machine.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+W="${LUPA_WORKSPACE:-$(cd .. && pwd)}"   # folder that holds the sibling Lupa repositories
 JAR=build/lupa-agent.jar
 PORT=7391
-LINE=$(grep -n 'long cents = Math.round' examples/bench/src/bench/Bench.java | cut -d: -f1)
+LINE=$(grep -n 'long cents = Math.round' $W/lupa-examples/bench/src/bench/Bench.java | cut -d: -f1)
 mkdir -p build/bench
-javac --release 17 -g -d build/bench examples/bench/src/bench/Bench.java
+javac --release 17 -g -d build/bench $W/lupa-examples/bench/src/bench/Bench.java
 
 measure() { # name, java options, then the lupa commands to run once the program is ready
   local name=$1 options=$2; shift 2

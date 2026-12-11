@@ -3,11 +3,12 @@
 # Run scripts/build.sh first.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+W="${LUPA_WORKSPACE:-$(cd .. && pwd)}"   # folder that holds the sibling Lupa repositories
 KEY=starterkey_0123456789
 OUT=build/starter-check
 rm -rf "$OUT" && mkdir -p "$OUT/classes"
-javac --release 17 -g -cp build/demo -d "$OUT/classes" spring-boot-starter/src/main/java/dev/lupa/spring/LupaBootstrap.java \
-  spring-boot-starter/src/check/java/check/StarterCheck.java
+javac --release 17 -g -cp build/demo -d "$OUT/classes" $W/lupa-spring-boot-starter/src/main/java/dev/lupa/spring/LupaBootstrap.java \
+  $W/lupa-spring-boot-starter/src/check/java/check/StarterCheck.java
 java -jar build/lupa-server.jar --port 7411 --data "$OUT/data" --agent-key "$KEY" --user admin:admintoken_0123456789 > "$OUT/server.log" 2>&1 &
 SERVER=$!
 PIDS="$SERVER"

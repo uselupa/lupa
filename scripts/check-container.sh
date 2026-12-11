@@ -5,6 +5,7 @@
 # takes root on Linux; without that the check is skipped. Run scripts/build.sh first.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+W="${LUPA_WORKSPACE:-$(cd .. && pwd)}"   # folder that holds the sibling Lupa repositories
 if ! unshare --pid --mount --uts --fork true 2>/dev/null; then
   echo "SKIPPED: this needs root on Linux (unshare) to stand in for a container"
   exit 0

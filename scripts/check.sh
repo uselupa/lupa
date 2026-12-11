@@ -7,6 +7,7 @@
 # 4. Exercises conditions, value paths, collection contents, constructors and the "show only" mode.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+W="${LUPA_WORKSPACE:-$(cd .. && pwd)}"   # folder that holds the sibling Lupa repositories
 
 ROUNDS=20
 PORT=7373
@@ -125,7 +126,7 @@ echo "OK: one request reached 2 instances through the server, was removed from b
 echo "OK: read-only and other-application users were refused, the local token is enforced, the web screen is served"
 
 # 4. Conditions, value paths, collection contents, constructors and "show only".
-LINE=$(grep -n 'return sum + size' examples/edge-cases/src/edge/Features.java | cut -d: -f1)
+LINE=$(grep -n 'return sum + size' $W/lupa-examples/edge-cases/src/edge/Features.java | cut -d: -f1)
 java -javaagent:$JAR=port=7378 -cp build/edge edge.Features > build/check-features.log 2>&1 &
 features=$!
 java -javaagent:$JAR=port=7379,show=sum:round -cp build/edge edge.Features > build/check-shown.log 2>&1 &

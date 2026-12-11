@@ -16,4 +16,4 @@ Lupa, with a capital.
 
 The logo is one colour at a time. Keep clear space around it of at least the height of the letter
 u. Do not stretch it, add effects, or set it on a busy picture. At 16 pixels and below use the
-drawings in `intellij-plugin/src/main/resources/icons`, which have larger eyes.
+drawings in `src/main/resources/icons` in [lupa-intellij-plugin](https://github.com/lupa-dev/lupa-intellij-plugin), which have larger eyes.

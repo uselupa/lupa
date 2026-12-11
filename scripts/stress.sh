@@ -9,6 +9,7 @@
 # classes per run rather than everything at once. Include the jars your classes depend on.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
+W="${LUPA_WORKSPACE:-$(cd "$root/.." && pwd)}"   # folder that holds the sibling Lupa repositories
 if [ "$#" -eq 0 ]; then
   echo "usage: scripts/stress.sh <jar>..."; exit 2
 fi
@@ -16,7 +17,7 @@ ASM_VERSION=9.7.1
 LIB_DIR="${ASM_DIR:-$root/build/lib}"
 mkdir -p "$root/build/stress"
 javac --release 17 -cp "$root/build/agent" -d "$root/build/stress" \
-  "$root/agent-java/src/stress/java/dev/lupa/agent/StressCheck.java"
+  "$W/lupa-agent-java/src/stress/java/dev/lupa/agent/StressCheck.java"
 cp -r "$root/build/agent/." "$root/build/stress/"
 cat > "$root/build/stress-manifest.txt" <<'MANIFEST'
 Premain-Class: dev.lupa.agent.StressCheck

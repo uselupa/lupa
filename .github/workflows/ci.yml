@@ -1,0 +1,48 @@
+# Builds every part from its own repository and runs every cross-component check on each push and pull request.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  LUPA_WORKSPACE: ${{ github.workspace }}/.ws
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: lupa-dev/lupa-protocol, path: .ws/lupa-protocol }
+      - uses: actions/checkout@v4
+        with: { repository: lupa-dev/lupa-agent-java, path: .ws/lupa-agent-java }
+      - uses: actions/checkout@v4
+        with: { repository: lupa-dev/lupa-server, path: .ws/lupa-server }
+      - uses: actions/checkout@v4
+        with: { repository: lupa-dev/lupa-spring-boot-starter, path: .ws/lupa-spring-boot-starter }
+      - uses: actions/checkout@v4
+        with: { repository: lupa-dev/lupa-agent-python, path: .ws/lupa-agent-python }
+      - uses: actions/checkout@v4
+        with: { repository: lupa-dev/lupa-examples, path: .ws/lupa-examples }
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install django fastapi "uvicorn[standard]" gunicorn
+      - run: ./scripts/test.sh
+      - run: ./scripts/build.sh
+      - run: ./scripts/check.sh
+      - run: ./scripts/check-starter.sh
+      - run: ./scripts/check-connect.sh
+      - run: ./scripts/check-agent.sh
+      - run: ./scripts/check-host.sh
+      - run: sudo -E env "PATH=$PATH" ./scripts/check-container.sh
+      - run: ./scripts/check-python-join.sh
+      - run: ./scripts/check-python.sh
+      - run: ./scripts/check-python-web.sh
