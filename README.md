@@ -13,6 +13,7 @@
   <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-FF6B4A?style=flat-square"></a>
   <img alt="Java 17 and newer" src="https://img.shields.io/badge/Java-17%2B-1C0F23?style=flat-square">
   <img alt="Python 3.12 and newer" src="https://img.shields.io/badge/Python-3.12%2B-1C0F23?style=flat-square">
+  <img alt="More languages coming" src="https://img.shields.io/badge/more%20languages-coming-FFC857?style=flat-square">
   <img alt="Self-hosted" src="https://img.shields.io/badge/self--hosted-yes-FFC857?style=flat-square">
 </p>
 
@@ -29,6 +30,8 @@ back to its original code.
 ## Why Lupa
 
 - **No redeploy.** Attach to a program that is already running and look inside it within seconds.
+- **Built for any language.** Lupa speaks one language-neutral protocol, so every language can get
+  an agent. Java and Python are supported today; more languages are on the way.
 - **One agent for Java and Python.** The same server, the same screen and the same launcher for
   both. Other JVM languages such as Kotlin go through the same agent, but are not tested yet.
 - **Run by run.** See which lines ran, which did not, and what each variable was on every pass,
