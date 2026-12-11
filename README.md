@@ -8,7 +8,7 @@
 <h3 align="center">Watch any line of a running program.<br>No redeploy. No restart.</h3>
 
 <p align="center">
-  <a href="https://github.com/uselupa/lupa/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/uselupa/lupa/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/uselupa/lupa/actions/workflows/cicd.yml"><img alt="CI" src="https://github.com/uselupa/lupa/actions/workflows/cicd.yml/badge.svg"></a>
   <a href="https://github.com/uselupa/lupa/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/uselupa/lupa?style=flat-square&color=FF6B4A"></a>
   <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-FF6B4A?style=flat-square"></a>
   <img alt="Java 17 and newer" src="https://img.shields.io/badge/Java-17%2B-1C0F23?style=flat-square">

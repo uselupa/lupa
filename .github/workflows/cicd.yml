@@ -1,0 +1,128 @@
+# One pipeline for Lupa.
+#   Every push to main and every pull request: build every part from its own repository and run
+#   every cross-component check.
+#   A tag like v0.26.1: the same build and checks on the matching tags of every repository, then
+#   the GitHub release (jars, checksums, notes from CHANGELOG.md) and the server image on ghcr.io.
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: write
+  packages: write
+
+env:
+  LUPA_WORKSPACE: ${{ github.workspace }}/.ws
+  # On a release tag, build the same tag of every repository; otherwise their main branch.
+  PARTS_REF: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'main' }}
+  IS_RELEASE: ${{ startsWith(github.ref, 'refs/tags/v') }}
+
+concurrency:
+  group: cicd-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+
+jobs:
+  build-check-release:
+    name: Build, check${{ startsWith(github.ref, 'refs/tags/v') && ', release' || '' }}
+    runs-on: ubuntu-latest
+    steps:
+      # ---------- Sources ----------
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: uselupa/lupa-protocol, ref: "${{ env.PARTS_REF }}", path: .ws/lupa-protocol }
+      - uses: actions/checkout@v4
+        with: { repository: uselupa/lupa-agent-java, ref: "${{ env.PARTS_REF }}", path: .ws/lupa-agent-java }
+      - uses: actions/checkout@v4
+        with: { repository: uselupa/lupa-server, ref: "${{ env.PARTS_REF }}", path: .ws/lupa-server }
+      - uses: actions/checkout@v4
+        with: { repository: uselupa/lupa-spring-boot-starter, ref: "${{ env.PARTS_REF }}", path: .ws/lupa-spring-boot-starter }
+      - uses: actions/checkout@v4
+        with: { repository: uselupa/lupa-agent-python, ref: "${{ env.PARTS_REF }}", path: .ws/lupa-agent-python }
+      - uses: actions/checkout@v4
+        with: { repository: uselupa/lupa-examples, ref: "${{ env.PARTS_REF }}", path: .ws/lupa-examples }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21", cache: maven }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install django fastapi "uvicorn[standard]" gunicorn
+
+      # ---------- Build and unit tests ----------
+      - name: Unit tests
+        run: ./scripts/test.sh
+      - name: Build
+        run: ./scripts/build.sh
+
+      # ---------- Cross-component checks ----------
+      - name: Log points end to end
+        run: ./scripts/check.sh
+      - name: Spring Boot starter
+        run: ./scripts/check-starter.sh
+      - name: Requests archive
+        run: |
+          (cd "$LUPA_WORKSPACE/lupa-examples/spring-web-demo" && mvn -B -q -DskipTests package)
+          ./scripts/check-requests.sh
+      - name: Connect from the web screen
+        run: ./scripts/check-connect.sh
+      - name: Attach and detach
+        run: ./scripts/check-agent.sh
+      - name: Programs on this machine
+        run: ./scripts/check-host.sh
+      - name: Programs in containers
+        # Container one runs as user "nobody": it must be able to reach the demo classes and the JDK.
+        run: |
+          for d in "$PWD" "$JAVA_HOME"; do p="$d"; while [ "$p" != / ]; do sudo chmod o+rx "$p"; p=$(dirname "$p"); done; done
+          sudo env "PATH=$PATH" "JAVA_HOME=$JAVA_HOME" "LUPA_WORKSPACE=$LUPA_WORKSPACE" ./scripts/check-container.sh || { tail -n 20 build/container-check/*.log; exit 1; }
+      - name: Join a running Python program
+        # Needs ptrace between processes of the same user.
+        run: |
+          sudo sysctl -w kernel.yama.ptrace_scope=0
+          ./scripts/check-python-join.sh
+      - name: Python agent
+        run: ./scripts/check-python.sh
+      - name: Python web frameworks
+        run: ./scripts/check-python-web.sh
+
+      # ---------- Release (tags only) ----------
+      - name: Collect the release files
+        if: env.IS_RELEASE == 'true'
+        run: |
+          mvn -B -q -f .ws/lupa-protocol/pom.xml install -DskipTests
+          mvn -B -q -f .ws/lupa-agent-java/pom.xml install -DskipTests
+          mvn -B -q -f .ws/lupa-spring-boot-starter/pom.xml install -DskipTests
+          mkdir release
+          cp build/lupa-server.jar build/lupa-agent.zip release/
+          cp .ws/lupa-spring-boot-starter/target/lupa-spring-boot-starter-*.jar release/
+          cp docs/try-it.md release/TRY-IT.md
+          (cd release && sha256sum *.jar *.zip > SHA256SUMS)
+          awk -v v="## [${GITHUB_REF_NAME#v}]" 'index($0,v)==1{on=1;next} on&&/^## \[/{exit} on' CHANGELOG.md > NOTES.md
+      - name: Publish the GitHub release
+        if: env.IS_RELEASE == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*
+          body_path: NOTES.md
+          generate_release_notes: true
+      - name: Log in to the container registry
+        if: env.IS_RELEASE == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Image name in lower case
+        if: env.IS_RELEASE == 'true'
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/lupa-server" >> "$GITHUB_ENV"
+      - name: Publish the server image
+        if: env.IS_RELEASE == 'true'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: .ws/lupa-server/Dockerfile
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:${{ github.ref_name }}
+            ${{ env.IMAGE }}:latest
