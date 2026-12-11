@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="182" height="44" viewBox="0 0 182 44" role="img" aria-label="Star on GitHub">
+<rect x="0.5" y="0.5" width="181" height="43" rx="22" fill="#FFC857" stroke="#FFC857" stroke-width="1"/>
+<g transform="translate(18 12)" fill="none" stroke="#1C0F23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z" fill="#1C0F23"/></g>
+<text x="46" y="27.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#1C0F23">Star on GitHub</text>
+</svg>

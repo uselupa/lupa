@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="44" viewBox="0 0 144 44" role="img" aria-label="Download">
+<rect x="0.5" y="0.5" width="143" height="43" rx="22" fill="#1C0F23" stroke="#4a3a4e" stroke-width="1"/>
+<g transform="translate(18 12)" fill="none" stroke="#F8EEE9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v12M5 9l5 5 5-5M3 18h14"/></g>
+<text x="46" y="27.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#F8EEE9">Download</text>
+</svg>
