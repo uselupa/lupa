@@ -1,19 +1,16 @@
 <p align="center">
   <a href="https://github.com/uselupa/lupa"><img alt="Lupa: watch any line of a running program. No redeploy, no restart. Latest release, build status, stars and license inside." src="https://raw.githubusercontent.com/uselupa/lupa/assets/hero.svg" width="960"></a>
 </p>
+
+<p align="center">
+  <img alt="Lupa showing a run of OrderService line by line, with the value of every variable next to the code" src="docs/img/watch.png" width="900">
+</p>
+
 <p align="center">
   <a href="https://github.com/uselupa/lupa#start-in-a-minute"><img alt="Quick start" src="docs/brand/buttons/quick-start.svg" height="40"></a>
   <a href="https://github.com/uselupa/lupa/releases/latest"><img alt="Download" src="docs/brand/buttons/download.svg" height="40"></a>
   <a href="https://github.com/uselupa/lupa/stargazers"><img alt="Star Lupa on GitHub" src="docs/brand/buttons/star.svg" height="40"></a>
   <a href="https://github.com/uselupa/lupa/blob/main/docs/try-it.md"><img alt="Docs" src="docs/brand/buttons/docs.svg" height="40"></a>
-</p>
-
-<p align="center">
-  <img alt="lupa login once per machine, then lupa run in front of the command you already use" src="docs/img/quickstart.svg" width="820">
-</p>
-
-<p align="center">
-  <img alt="Lupa showing a run of OrderService line by line, with the value of every variable next to the code" src="docs/img/watch.png" width="900">
 </p>
 
 Production misbehaves and the logs do not say why. The usual answer is to add a log line, build,
