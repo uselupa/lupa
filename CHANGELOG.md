@@ -4,6 +4,27 @@ All notable changes to Lupa are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.33.0] — 2026-12-12
+
+### Added
+- **Flow.** Each stored request has a Flow tab: its log lines, database calls and calls to other
+  services, in the order they happened, with the time since the request started and the line of code
+  that made each one. Calls to other services are recorded from RestTemplate, Apache HttpClient 4 and 5
+  and OkHttp, as `GET https://host/path` without the query, user name, headers or body.
+- **Trace the next request like this one.** For the next request to the same endpoint (within two
+  minutes), Lupa records which of your methods it went through and how long each took; **Lines** then
+  records every line of one method, with its variables. Only that request and thread are changed, and
+  the classes are put back right after. Starting a trace needs change rights and is audited.
+- **Queries put together.** The same SQL across requests is grouped, with the endpoint shape and the
+  place in the code that made it, so one-query-per-row patterns are easy to find.
+- **Test data from stored requests (`Seed`).** Creates rows for the ids that stored requests used,
+  without touching existing rows.
+- **Privacy notes.** [docs/privacy.md](docs/privacy.md) describes what is stored, how it is masked, for
+  how long, and who can see it.
+
+### Changed
+- "Send a request again" is hidden unless the web screen is opened with `?advanced`.
+
 ## [0.27.0] — 2026-12-12
 
 ### Added

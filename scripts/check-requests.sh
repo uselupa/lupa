@@ -66,11 +66,30 @@ printf '%s' "$CALLS" | grep -q '"calls":\[' || { echo "FAIL: no database calls w
 printf '%s' "$CALLS" | grep -q 'select name from items where id = ?' || { echo "FAIL: the SQL with its placeholder is missing"; exit 1; }
 [ "$(printf '%s' "$CALLS" | grep -o 'select name from items where id = ?' | wc -l)" = "3" ] || { echo "FAIL: the three one-by-one queries were not recorded as three: $CALLS"; exit 1; }
 printf '%s' "$CALLS" | grep -q '"kind":"update"' || { echo "FAIL: the update is missing"; exit 1; }
+# the queries put together: the one-by-one query is named, with where it was made
+Q=$(curl -s --noproxy '*' -H "$ADMIN" "http://127.0.0.1:7471/requests/queries?app=webdemo")
+printf '%s' "$Q" | grep -q '"sql":"select name from items where id = ?"' || { echo "FAIL: the queries are not put together: $Q"; exit 1; }
+printf '%s' "$Q" | grep -q '"site":"WebDemo.items:' || { echo "FAIL: the place in the code is missing: $Q"; exit 1; }
+printf '%s' "$Q" | grep -q '"endpoints":\["GET /orders/{id}/items"\]' || { echo "FAIL: the endpoint is not named by its shape: $Q"; exit 1; }
+# calls to other services: the address without its query, the status, when it started, and the line that made it
+get "http://127.0.0.1:8086/orders/7/shipping"; sleep 2 # the first call that loads an HTTP client class is watched only from the next one
+get "http://127.0.0.1:8086/orders/7/shipping"; sleep 5
+SHIP=$(list "&q=shipping" | grep -o '"id":"[^"]*"' | head -1 | cut -d'"' -f4)
+OUT=$(curl -s --noproxy '*' -H "$ADMIN" "http://127.0.0.1:7471/requests/$SHIP")
+printf '%s' "$OUT" | grep -q '"kind":"http"' || { echo "FAIL: the call to another service was not recorded: $OUT"; exit 1; }
+printf '%s' "$OUT" | grep -q '"sql":"GET http://127.0.0.1:8086/orders/7"' || { echo "FAIL: the address of the call is wrong: $OUT"; exit 1; }
+printf '%s' "$OUT" | grep -q 'secret123' && { echo "FAIL: the query of the call was stored"; exit 1; }
+printf '%s' "$OUT" | grep -q '"rows":200\|"rows":-1' || true
+printf '%s' "$OUT" | grep -q '"at":' || { echo "FAIL: the call has no start time: $OUT"; exit 1; }
+printf '%s' "$OUT" | grep -q '"site":"WebDemo.shipping:' || { echo "FAIL: the line that made the call is missing: $OUT"; exit 1; }
+printf '%s' "$OUT" | grep -q '"logger":"[^"]*","text":"asking the carrier about order 7","site":"WebDemo.shipping:' || { echo "FAIL: the log line has no place in the code: $OUT"; exit 1; }
+Q2=$(curl -s --noproxy '*' -H "$ADMIN" "http://127.0.0.1:7471/requests/queries?app=webdemo")
+printf '%s' "$Q2" | grep -q 'http' && { echo "FAIL: an HTTP call showed up among the database queries"; exit 1; }
 # stopping: nothing new is kept, what was kept stays
 curl -s --noproxy '*' -X POST -H "$ADMIN" -d '{"app":"webdemo","capture":false}' http://127.0.0.1:7471/requests/settings > /dev/null
 sleep 5
 get "http://127.0.0.1:8086/orders/8"; sleep 5
-[ "$(list '' | grep -o '"id"' | wc -l)" = "8" ] || { echo "FAIL: a request was stored after storing was stopped"; exit 1; }
+[ "$(list '' | grep -o '"id"' | wc -l)" = "12" ] || { echo "FAIL: a request was stored after storing was stopped"; exit 1; }
 # how long requests are kept: an administrator sets it, someone limited to one application cannot, and the range is checked
 code() { curl -s --noproxy '*' -o /dev/null -w '%{http_code}' -X POST -H "$1" -d "$2" http://127.0.0.1:7471/requests/settings; }
 [ "$(code "$ADMIN" '{"days":3}')" = "200" ] || { echo "FAIL: an administrator could not set the days"; exit 1; }

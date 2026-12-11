@@ -517,6 +517,8 @@ or is removed. Run the script on your own hardware before relying on these numbe
 
 ### Send a request again, and check a fix
 
+This is not shown by default. Open the web screen with `?advanced` at the end of the address (for example `http://lupa.internal:7400/?advanced`) to see it.
+
 Open a stored request and press **Send this request again**: Lupa sends it to a test environment an
 administrator listed for the application and says how the answer compares with what happened the first time.
 
@@ -548,6 +550,38 @@ and a wrapper around every result set; it is left out on purpose until that is d
 - **Picked:** pick a request to keep it past the days it would expire after (up to 200 per application).
 - **Limits per application:** requests stored per minute (default 60) and megabytes (default 2048); the oldest go first, picked ones stay.
 
+What is stored, how it is masked, how long, and who can see it is written down for review in [docs/privacy.md](docs/privacy.md).
+
+### What a request did, in order (Flow)
+
+Each stored request has a **Flow** tab: its log lines, database calls and calls to other services, in the order they happened, each with
+the time since the request started and the line of your code that made it. Calls to other services are taken from Spring's `RestTemplate`,
+Apache HttpClient 4 and 5, and OkHttp; they are shown as `GET https://host/path`, without the query, the user name, headers or body. The JDK's
+own `java.net.http` client and reactive `WebClient` are not covered yet. As with database calls, the first call that loads a client class is
+watched only from the next one.
+
+### Trace the next request like this one
+
+On a stored request press **Trace the next one like this**. For the next request with the same endpoint (`GET /orders/{id}`), for at most two
+minutes, Lupa records which methods of your application it went through and how long each took (the **Trace** tab). On a method in that tree,
+**Lines** does the same for the next request, but records every line of that one method that ran, with the variables at that moment; with
+`--sources` on the server the lines are shown on your code, the ones that did not run in grey (a line in a loop shows the last values and how many times it ran).
+
+Only that one request, on its one thread, is recorded; the application's classes are changed for it and put back as soon as it has been served.
+Methods of frameworks and libraries are left out, so are constructors and very small methods (getters and setters); a trace holds at most 3000
+calls and 2000 lines, and it is cut where it gets longer. Variables are masked like any watch. A request that moves to another thread (`@Async`,
+an executor) is recorded only on the thread that received it. Only someone who may change the application can start a trace, and it is written to the audit log.
+
+### Database calls, slow and picked requests
+
+- **Database tab:** the SQL each request ran, as the application wrote it with its placeholders, how long it took and how many
+  rows an update changed. The values bound to the placeholders are never read. Five identical queries in one request are flagged
+  as one query per row (N+1). Works with JDBC drivers and connection pools. The first request that loads a driver class is
+  watched only from the next one.
+- **Slow:** requests over a number of milliseconds (default 800, set per application) are marked and can be filtered.
+- **Picked:** pick a request to keep it past the days it would expire after (up to 200 per application).
+- **Limits per application:** requests stored per minute (default 60) and megabytes (default 2048); the oldest go first, picked ones stay.
+
 ## Spring Boot starter
 
 One dependency and two settings connect a Spring Boot application; there is no file to copy and no
@@ -557,7 +591,7 @@ start command to change:
 <dependency>
   <groupId>dev.lupa</groupId>
   <artifactId>lupa-spring-boot-starter</artifactId>
-  <version>0.27.0</version>
+  <version>0.33.0</version>
 </dependency>
 ```
 
