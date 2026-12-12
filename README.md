@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img alt="Lupa showing a run of OrderService line by line, with the value of every variable next to the code" src="docs/img/watch.png" width="900">
+  <img alt="Demo: the log says the order was charged ok. In Lupa, open OrderService, drag over its lines, and the real values arrive: the discount goes from 16 to 80 on the line that multiplies by the quantity." src="docs/img/demo.gif" width="900">
 </p>
 
 <p align="center">
