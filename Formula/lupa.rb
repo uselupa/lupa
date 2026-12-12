@@ -14,7 +14,7 @@ class Lupa < Formula
     chmod 0755, libexec/"lupa"
     # The launcher locates its runtime files relative to $0, so do not symlink it.
     (bin/"lupa").write_env_script libexec/"lupa",
-                                 PATH: "#{Formula["openjdk@21"].opt_bin}:#{Formula["python@3.12"].opt_bin}:$PATH"
+                                 PATH: "#{formula_opt_bin("openjdk@21")}:#{formula_opt_bin("python@3.12")}:$PATH"
   end
 
   test do

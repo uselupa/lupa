@@ -24,6 +24,7 @@ jobs:
       - name: Install from the checked-out tap
         run: |
           brew tap --custom-remote uselupa/lupa "$GITHUB_WORKSPACE"
+          brew style --formula uselupa/lupa/lupa
           brew install uselupa/lupa/lupa
           brew test uselupa/lupa/lupa
           lupa --version
