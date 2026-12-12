@@ -133,7 +133,7 @@ License: [Apache 2.0](LICENSE)
 | Request a feature | [New feature request](https://github.com/uselupa/lupa/issues/new?template=feature_request.yml) |
 | See what is reported and planned | [All issues](https://github.com/uselupa/lupa/issues) · [bugs](https://github.com/uselupa/lupa/issues?q=is%3Aissue+label%3Abug) · [features](https://github.com/uselupa/lupa/issues?q=is%3Aissue+label%3Aenhancement) |
 | Ask a question or share an idea | [Discussions](https://github.com/uselupa/lupa/discussions) |
-| Chat with us | Slack: [uselupa.slack.com](https://uselupa.slack.com). New here? Ask for an invite in [Discussions](https://github.com/uselupa/lupa/discussions) |
+| Chat with us | [Join our Slack](https://join.slack.com/t/uselupa/shared_invite/zt-4kc141ph1-OQWnCgz~rBDsYgsae9HKsw) |
 | Report a security problem | [Private report](https://github.com/uselupa/lupa/security/advisories/new), never a public issue |
 
 ---
