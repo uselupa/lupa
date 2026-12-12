@@ -2,7 +2,8 @@
 #   Every push to main and every pull request: build every part from its own repository and run
 #   every cross-component check.
 #   A tag like v0.39.0: the same build and checks on the matching tags of every repository, then
-#   the GitHub release (jars, checksums, notes from CHANGELOG.md) and the server image on ghcr.io.
+#   the GitHub release (jars, checksums, notes from CHANGELOG.md), the server image on ghcr.io and the
+#   Spring Boot starter on Maven Central (when the Maven Central secrets are set).
 name: CI/CD
 
 on:
@@ -136,6 +137,30 @@ jobs:
           tags: |
             ${{ env.IMAGE }}:${{ github.ref_name }}
             ${{ env.IMAGE }}:latest
+      - name: Check for Maven Central credentials
+        if: env.IS_RELEASE == 'true'
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+        run: |
+          if [ -n "$CENTRAL_USERNAME" ]; then echo "CENTRAL=on" >> "$GITHUB_ENV"; else echo "::notice::No Maven Central credentials: the starter was not published to Maven Central"; fi
+      - name: Set up Maven Central and signing
+        if: env.CENTRAL == 'on'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          server-id: central
+          server-username: CENTRAL_USERNAME
+          server-password: CENTRAL_PASSWORD
+          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+          gpg-passphrase: GPG_PASSPHRASE
+      - name: Publish the starter to Maven Central
+        if: env.CENTRAL == 'on'
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: mvn -B -f .ws/lupa-spring-boot-starter/pom.xml -P release -DskipTests deploy
 
   # Keeps the Maven example in the README on the version that was just released.
   readme-version:

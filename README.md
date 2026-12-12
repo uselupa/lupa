@@ -585,7 +585,7 @@ start command to change:
 
 ```xml
 <dependency>
-  <groupId>dev.lupa</groupId>
+  <groupId>io.github.uselupa</groupId>
   <artifactId>lupa-spring-boot-starter</artifactId>
   <version>0.39.0</version>
 </dependency>
@@ -603,8 +603,8 @@ options needed) and the starter only hands it the settings. `lupa.agent-jar` nam
 instead, and `lupa.enabled=false` switches everything off. Whatever goes wrong, the application starts
 normally and one log line says why Lupa is off.
 
-[`lupa-examples/spring-demo`](https://github.com/uselupa/lupa-examples/tree/main/spring-demo) is a small Spring Boot 3.3 application that uses it: install the starter with
-`mvn install` in [lupa-spring-boot-starter](https://github.com/uselupa/lupa-spring-boot-starter), then `mvn package` in that folder. `scripts/check-starter.sh` tries the part that
+[`lupa-examples/spring-demo`](https://github.com/uselupa/lupa-examples/tree/main/spring-demo) is a small Spring Boot 3.3 application that uses it: build it with
+`mvn package` in that folder (it takes the starter from Maven Central; to try a local change, run `mvn install` in [lupa-spring-boot-starter](https://github.com/uselupa/lupa-spring-boot-starter) first). `scripts/check-starter.sh` tries the part that
 does not need Spring.
 
 ## IntelliJ IDEA plugin
