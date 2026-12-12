@@ -96,6 +96,11 @@ jobs:
         run: ./scripts/check-python.sh
       - name: Python web frameworks
         run: ./scripts/check-python-web.sh
+      - name: Kotlin
+        run: |
+          curl -fsSL -o /tmp/kotlin.zip https://github.com/JetBrains/kotlin/releases/download/v2.1.0/kotlin-compiler-2.1.0.zip
+          unzip -q /tmp/kotlin.zip -d /tmp
+          PATH=/tmp/kotlinc/bin:$PATH ./scripts/check-kotlin.sh
 
       # ---------- Release (tags only) ----------
       - name: Collect the release files

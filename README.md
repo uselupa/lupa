@@ -25,7 +25,7 @@ back to its original code.
 - **Built for any language.** Lupa speaks one language-neutral protocol, so every language can get
   an agent. Java and Python are supported today; more languages are on the way.
 - **One agent for Java and Python.** The same server, the same screen and the same launcher for
-  both. Other JVM languages such as Kotlin go through the same agent, but are not tested yet.
+  both. Kotlin is checked on every release; other JVM languages go through the same agent but are not tested yet.
 - **Run by run.** See which lines ran, which did not, and what each variable was on every pass,
   not a pile of log lines to piece together.
 - **Safe to point at real traffic.** Expressions are read-only, the names you list are masked before
