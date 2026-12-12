@@ -28,7 +28,7 @@ get "http://127.0.0.1:8086/nothing"
 sleep 5
 list() { curl -s --noproxy '*' -H "$ADMIN" "http://127.0.0.1:7471/requests?app=webdemo$1"; }
 ALL=$(list "")
-[ "$(printf '%s' "$ALL" | grep -o '"id"' | wc -l)" = "4" ] || { echo "FAIL: expected 4 requests (the container's own error page must not count): $ALL"; exit 1; }
+[ "$(printf '%s' "$ALL" | grep -o '"id"' | wc -l | tr -d " ")" = "4" ] || { echo "FAIL: expected 4 requests (the container's own error page must not count): $ALL"; exit 1; }
 printf '%s' "$(list '&status=error')" | grep -q 'unknown coupon' || { echo "FAIL: the failed request is missing its exception"; exit 1; }
 ID=$(list "&status=ok" | grep -o '"id":"[^"]*"' | head -1 | cut -d'"' -f4)
 ONE=$(curl -s --noproxy '*' -H "$ADMIN" "http://127.0.0.1:7471/requests/$ID")
@@ -66,7 +66,7 @@ ITEMS=$(list "&q=items" | grep -o '"id":"[^"]*"' | head -1 | cut -d'"' -f4)
 CALLS=$(curl -s --noproxy '*' -H "$ADMIN" "http://127.0.0.1:7471/requests/$ITEMS")
 printf '%s' "$CALLS" | grep -q '"calls":\[' || { echo "FAIL: no database calls were recorded: $CALLS"; exit 1; }
 printf '%s' "$CALLS" | grep -q 'select name from items where id = ?' || { echo "FAIL: the SQL with its placeholder is missing"; exit 1; }
-[ "$(printf '%s' "$CALLS" | grep -o 'select name from items where id = ?' | wc -l)" = "3" ] || { echo "FAIL: the three one-by-one queries were not recorded as three: $CALLS"; exit 1; }
+[ "$(printf '%s' "$CALLS" | grep -o 'select name from items where id = ?' | wc -l | tr -d " ")" = "3" ] || { echo "FAIL: the three one-by-one queries were not recorded as three: $CALLS"; exit 1; }
 printf '%s' "$CALLS" | grep -q '"kind":"update"' || { echo "FAIL: the update is missing"; exit 1; }
 # the queries put together: the one-by-one query is named, with where it was made
 Q=$(curl -s --noproxy '*' -H "$ADMIN" "http://127.0.0.1:7471/requests/queries?app=webdemo")
@@ -91,7 +91,7 @@ printf '%s' "$Q2" | grep -q 'http' && { echo "FAIL: an HTTP call showed up among
 curl -s --noproxy '*' -X POST -H "$ADMIN" -d '{"app":"webdemo","capture":false}' http://127.0.0.1:7471/requests/settings > /dev/null
 sleep 5
 get "http://127.0.0.1:8086/orders/8"; sleep 5
-[ "$(list '' | grep -o '"id"' | wc -l)" = "12" ] || { echo "FAIL: a request was stored after storing was stopped"; exit 1; }
+[ "$(list '' | grep -o '"id"' | wc -l | tr -d " ")" = "12" ] || { echo "FAIL: a request was stored after storing was stopped"; exit 1; }
 # how long requests are kept: an administrator sets it, someone limited to one application cannot, and the range is checked
 code() { curl -s --noproxy '*' -o /dev/null -w '%{http_code}' -X POST -H "$1" -d "$2" http://127.0.0.1:7471/requests/settings; }
 [ "$(code "$ADMIN" '{"days":3}')" = "200" ] || { echo "FAIL: an administrator could not set the days"; exit 1; }

@@ -30,7 +30,7 @@ PIDS="$PIDS $!"
 sleep 7
 grep -h '^STARTER' "$OUT/one.log" "$OUT/two.log" "$OUT/three.log" "$OUT/four.log"
 APPS=$(curl -s --noproxy '*' -H "Authorization: Bearer admintoken_0123456789" http://127.0.0.1:7411/apps)
-ONLINE=$(printf '%s' "$APPS" | grep -o '"online":true' | wc -l)
+ONLINE=$(printf '%s' "$APPS" | grep -o '"online":true' | wc -l | tr -d " ")
 grep -q 'STARTER Lupa: connecting' "$OUT/one.log" || { echo "FAIL: -javaagent case did not connect"; exit 1; }
 grep -q 'STARTER Lupa: connecting' "$OUT/two.log" || { echo "FAIL: self-load case did not connect"; exit 1; }
 grep -q 'STARTER Lupa is off: start the application with -javaagent' "$OUT/three.log" || { echo "FAIL: no clear message without an agent"; exit 1; }
