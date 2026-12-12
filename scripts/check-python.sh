@@ -82,7 +82,7 @@ everything = "\n".join(event["text"] for event in call("/events?app=shop&limit=1
 for secret in ("@example.com", "4111 1111 1111 1111", "4111111111111111"):
     if secret in everything:
         fail("a captured value shows " + secret)
-if 'email="***"' not in everything or "card_number=***" not in everything:
+if "email=***" not in everything or "card_number=***" not in everything:
     fail("masking marks are missing")
 outline = call("/describe?app=shop&class=shop.orders")
 names = [method["name"] for method in outline.get("methods", [])]
