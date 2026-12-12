@@ -28,8 +28,8 @@ back to its original code.
   both. Other JVM languages such as Kotlin go through the same agent, but are not tested yet.
 - **Run by run.** See which lines ran, which did not, and what each variable was on every pass,
   not a pile of log lines to piece together.
-- **Safe to point at real traffic.** Expressions are read-only, secrets are masked before they
-  leave the program, every watch expires on its own, and an exception is never swallowed.
+- **Safe to point at real traffic.** Expressions are read-only, the names you list are masked before
+  their values leave the program, every watch expires on its own, and an exception is never swallowed.
 - **Yours.** Open source under Apache 2.0, one jar to run, your data stays on your machine.
 
 ## Start in a minute
@@ -85,9 +85,9 @@ A tool that touches running code has to be conservative, so Lupa is built to be:
 
 - **Read-only.** Only variables and fields can be read. Method calls are rejected, so looking at a
   value can never run your code.
-- **Quiet about secrets.** Names such as `password`, `token` and `cardNumber`, card numbers, tokens,
-  e-mail addresses and phone numbers are masked before they leave the program. Masking cannot be
-  switched off.
+- **Hides what you tell it to.** The server starts with an empty list: until whoever runs it lists names on
+  its Settings page (`password`, `token`, `cardNumber`, `email` and so on), captured values are shown as they
+  are. Listed values are masked before they leave the program. Fill in the list before you watch real traffic.
 - **Short-lived.** Every watch expires after a number of hits or a time limit.
 - **Cheap.** An idle agent costs nothing measurable; a watched line adds about 60 nanoseconds per
   run until it expires. See [What it costs](#what-it-costs) and run `scripts/bench.sh` on your own
@@ -279,7 +279,7 @@ A condition is one or more comparisons joined with `&&`; each compares a value w
 quoted text, `true`, `false` or `null`. Hits left out by the rate limit do not use up `--max-hits`;
 `lupa list` shows them as `skipped`.
 
-Add your own names to the masked list, and keep captured values out of the application's standard
+Add names to hide for one program, on top of the server's Settings page, and keep captured values out of the application's standard
 error so that they are only available through `lupa events`. An added name is matched word by word:
 `phone` also hides `clientPhone`, `phone_number` and `emailOrPhone`, and `ip` hides `clientIp` but
 not `zip`.
@@ -383,8 +383,8 @@ More that the server does:
 - Requests: an agent in a servlet application (javax or jakarta) reports every request it serves:
   method, address, status, time, a few headers and, when it threw, the exception and stack. They are
   kept for `--request-days 5` days (1 to 14; an administrator can change it on the Requests screen) and at most `--keep-requests 50000`. Values of query
-  parameters with a sensitive name are replaced by `***`, headers that carry credentials (authorization,
-  cookies, tokens, keys, sessions) are never kept, and request and response bodies are not stored unless the application turns them on with `lupa.capture.bodies=true` (Spring Boot starter), in which case sensitive values in them are hidden.
+  parameters named like a credential (password, token, key, secret, session) or on the Settings list are replaced by `***`, headers that carry credentials (authorization,
+  cookies, tokens, keys, sessions) are never kept, and request and response bodies are not stored unless the application turns them on with `lupa.capture.bodies=true` (Spring Boot starter), in which case values under the names on the Settings list are hidden.
   The agent sends at most `lupa.requests.max-per-minute` (default 1200) per minute. Anyone who may
   change an application can stop storing for it on the Requests screen; what was stored stays until it
   is old enough. Reading requests is written to the history.
@@ -447,13 +447,13 @@ A tool that touches running code has to be conservative. In this version:
   and the like): their size and first five elements are shown. Any other collection, such as a
   lazily loaded one from a persistence library, is shown as `(not read)` and never touched, because
   reading it could run a database query.
-- Secrets are masked. A variable or field whose name looks sensitive (`password`, `secret`, `token`,
-  `apiKey`, `authorization`, `credential`, `cardNumber`, `cvv`, `pin` and similar) is shown as `***`
-  and is not read. Text is also scrubbed of payment card numbers, JSON web tokens and bearer
-  credentials wherever they appear, including exception messages. Masking cannot be switched off.
-- E-mail addresses and phone numbers are scrubbed by shape too, whatever the variable is called: a
-  login form's e-mail often travels in a variable named `key`. A text that is nothing but 9 to 15
-  digits is taken for a phone number. `pii=show` in the agent options turns this one rule off.
+- Masking is what the server's owner lists on the Settings page: a variable or field with a listed name
+  is shown as `***` and is not read. **Lupa starts with an empty list**, so add names such as `password`,
+  `secret`, `token`, `apiKey`, `authorization`, `cardNumber`, `cvv` and `email` before you point it at
+  real traffic. Connected agents pick up a change within a few seconds, and it is written to the history.
+- Until an agent has reached the server for the first time, and when it is used without a server, it hides
+  sensitive-looking names and shapes (card numbers, tokens, e-mail addresses, phone numbers) as a
+  precaution. `pii=show` in the agent options leaves e-mail addresses and phone numbers out of that.
 - For the strictest setups, `show=id:status:total` reverses the logic: only values with those names
   are shown and everything else is masked.
 - Every log point expires, after a number of hits or a time limit, whichever comes first.
@@ -510,8 +510,8 @@ or is removed. Run the script on your own hardware before relying on these numbe
 - Requests are recorded for servlet applications only (not Netty, Vert.x or Python yet). A request that
   fails in a servlet filter before the servlet is reached, or is handled asynchronously, may show a time
   that is shorter than the real one or not show at all.
-- Masking goes by names and by a few well-known shapes. A secret in a variable with an ordinary
-  name and no recognizable shape is shown as it is; add such names with `mask=`.
+- Masking goes by the names in the Settings list. A secret under a name that is not listed is shown as
+  it is; add it there, or for one program with `mask=`.
 
 ## Requests: send again, database calls, slow requests
 
@@ -539,16 +539,6 @@ you confirm, and the confirmation names how many.
 Not built: replaying with recorded database and HTTP answers instead of a live test environment. That means returning
 stored result rows from inside the application under test, which needs the rows to be stored (they hold customer data)
 and a wrapper around every result set; it is left out on purpose until that is decided.
-
-### Database calls, slow and picked requests
-
-- **Database tab:** the SQL each request ran, as the application wrote it with its placeholders, how long it took and how many
-  rows an update changed. The values bound to the placeholders are never read. Five identical queries in one request are flagged
-  as one query per row (N+1). Works with JDBC drivers and connection pools. The first request that loads a driver class is
-  watched only from the next one.
-- **Slow:** requests over a number of milliseconds (default 800, set per application) are marked and can be filtered.
-- **Picked:** pick a request to keep it past the days it would expire after (up to 200 per application).
-- **Limits per application:** requests stored per minute (default 60) and megabytes (default 2048); the oldest go first, picked ones stay.
 
 What is stored, how it is masked, how long, and who can see it is written down for review in [docs/privacy.md](docs/privacy.md).
 
@@ -580,7 +570,7 @@ an executor) is recorded only on the thread that received it. Only someone who m
   watched only from the next one.
 - **Slow:** requests over a number of milliseconds (default 800, set per application) are marked and can be filtered.
 - **Picked:** pick a request to keep it past the days it would expire after (up to 200 per application).
-- **Limits per application:** requests stored per minute (default 60) and megabytes (default 2048); the oldest go first, picked ones stay.
+- **Limits per application:** requests stored per minute (default 1200) and megabytes (default 2048); the oldest go first, picked ones stay.
 
 ## Spring Boot starter
 
@@ -591,7 +581,7 @@ start command to change:
 <dependency>
   <groupId>dev.lupa</groupId>
   <artifactId>lupa-spring-boot-starter</artifactId>
-  <version>0.33.0</version>
+  <version>0.39.0</version>
 </dependency>
 ```
 

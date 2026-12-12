@@ -12,23 +12,30 @@ Only for applications whose request storing is on (it can be stopped per applica
 
 | Kept | How it is protected |
 |---|---|
-| Method, address, status, duration, time, which instance served it | The query string is kept, but the value of any parameter whose name looks sensitive (password, token, key, secret, authorization, session, and similar) is replaced by `***`. |
+| Method, address, status, duration, time, which instance served it | The query string is kept, but the value of any parameter named like a credential (password, token, key, secret, auth, session, and similar) or on the Settings list is replaced by `***`. |
 | Request headers | `Authorization`, `Cookie`, `Set-Cookie`, and headers with a sensitive name are never stored. The rest (host, user-agent, content-type, and so on) are stored. |
-| The exception, if there was one: class, message, stack | Text is passed through the masking below. |
-| The variables of the methods an exception passed through ("values at the error") | Masked by variable name and by the shape of the value. |
-| Log lines written while the request was served | Masked by the shape of the value. |
-| The SQL of database calls, with its placeholders | Values bound to the placeholders are never read or stored. A statement written with literals inside the text is masked by shape like any text. |
+| The exception, if there was one: class, message, stack | Stored as written: free text has no field names to go by. |
+| The variables of the methods an exception passed through ("values at the error") | A variable whose name is on the Settings list is replaced by `***`. |
+| Log lines written while the request was served | Stored as written: a log line has no field names to go by. |
+| The SQL of database calls, with its placeholders | Values bound to the placeholders are never read or stored. A statement written with literals inside the text is stored with those literals. |
 | Request and response **bodies** | **Off unless the application sets `lupa.capture.bodies=true`.** See below. |
 
 ## Masking
 
-- By name: a value whose field, variable, header or parameter name looks sensitive is replaced by `***`.
-- By shape, in any text: payment card numbers (checked with the Luhn test), JWTs, `Bearer` and `Basic` credentials, passwords inside URLs.
-- In bodies, always: values under a name that looks like an email, phone, card, IBAN, passport, date of birth or address, and any email address, phone number or IBAN found inside a text value.
-- `--mask a,b` / `lupa.mask` adds more names an application wants hidden.
+**Lupa ships with nothing hidden. Fill in the list before you connect an application that handles real data.**
+
+- The list of names lives on the server's Settings page and applies to every connected application. A value whose
+  variable, field, query parameter or body field has a listed name is replaced by `***` inside the application, before it is sent.
+- Only someone who sees and may change every application can edit the list, and each change is written to the history.
+  Agents fetch the current list every few seconds. Values captured before a name was added stay as they were stored.
+- Only names count: card numbers, tokens, passwords or e-mail addresses under a name that is not listed, or inside free text, are shown.
+- `--mask a,b` / `lupa.mask` adds names for one application, on top of the list.
+- Until an agent has reached the server for the first time (starting up, or no server), it hides sensitive-looking names
+  and shapes (card numbers, tokens, e-mail addresses, phone numbers), so nothing is shown by accident in that short window.
+- Request headers that carry credentials are never stored and query parameters named like one are always replaced, whatever the list says (see the table above).
 
 **What masking cannot do.** It does not recognise a person's name, a postal address, a national identity number, a health
-detail, or free text in which someone describes themselves, unless the field has one of the names above. Whoever enables
+detail, or free text in which someone describes themselves, unless the field has a listed name. Whoever enables
 body capture should assume such data can appear in what is stored, and decide with that in mind.
 
 ## Bodies

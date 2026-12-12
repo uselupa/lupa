@@ -4,6 +4,31 @@ All notable changes to Lupa are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.39.0] — 2026-12-12
+
+> **Before you upgrade:** what is hidden is now decided on the server, and the list starts empty.
+> Passwords, tokens, card numbers and e-mail addresses that earlier versions always masked are shown
+> until you list their names on the Settings page. Fill it in before you connect real traffic.
+
+### Added
+- **Settings page.** The names whose values are hidden are edited in the web screen and reach every
+  connected Java and Python agent within a few seconds, without a restart. Only someone who sees and
+  may change every application can edit them, and changes are written to the history. People and their
+  access are managed on the same page.
+- **Variables panel.** Everything a capture holds, in a searchable tree beside the code: objects and
+  collections open into their parts, and a name can be added to the hidden list from there.
+
+### Changed
+- **Masking goes by the Settings list.** It no longer hides values by built-in names or by shape once an
+  agent has reached its server. Before that, or without a server, the built-in rules still apply.
+  Request headers that carry credentials are still never stored, and query parameters named like a
+  credential are still hidden.
+- **Watches on Java programs show values in full**: up to 300 fields, 100 elements and three levels deep,
+  and say how much was left out. Requests and errors recorded all the time keep the small limits.
+- A watch now lasts 1000 hits at up to 100 a second by default (200 hits for an exception watch).
+- Requests stored per application default to 1200 a minute (was 60).
+- The side panels of the code page can be folded away.
+
 ## [0.33.0] — 2026-12-12
 
 ### Added

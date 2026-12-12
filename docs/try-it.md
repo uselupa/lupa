@@ -1,9 +1,9 @@
 # Trying Lupa on your own application
 
 Thank you for trying an early version. This takes about fifteen minutes. Please use a staging or
-local environment, not production: Lupa reads the variables of running code, and although it masks
-passwords, tokens, card numbers, e-mails and phone numbers, it has not had an outside security
-review yet.
+local environment, not production: Lupa reads the variables of running code, it hides only the
+names you list on the server's Settings page (the list starts empty, so add `password`, `token`, `email`
+and the like first), and it has not had an outside security review yet.
 
 ## What you need
 

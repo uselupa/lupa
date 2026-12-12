@@ -1,7 +1,7 @@
 # One pipeline for Lupa.
 #   Every push to main and every pull request: build every part from its own repository and run
 #   every cross-component check.
-#   A tag like v0.33.0: the same build and checks on the matching tags of every repository, then
+#   A tag like v0.39.0: the same build and checks on the matching tags of every repository, then
 #   the GitHub release (jars, checksums, notes from CHANGELOG.md) and the server image on ghcr.io.
 name: CI/CD
 
@@ -73,6 +73,8 @@ jobs:
         run: ./scripts/check-trace.sh
       - name: Test data from stored requests
         run: ./scripts/check-seed.sh
+      - name: Hiding rules from the Settings page
+        run: ./scripts/check-masking.sh
       - name: Connect from the web screen
         run: ./scripts/check-connect.sh
       - name: Attach and detach
