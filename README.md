@@ -166,6 +166,7 @@ Open `CouponService`, press "Catch errors in this class", and the next failure a
 variables of both methods it passed through: the code was typed with a letter O instead of a zero.
 
 To try it on your own Spring Boot application, see [docs/try-it.md](docs/try-it.md).
+If setup or connection fails, see [Troubleshooting](docs/troubleshooting.md).
 
 ### The same from a terminal
 
