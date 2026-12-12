@@ -595,11 +595,12 @@ start command to change:
     lupa.key=${LUPA_AGENT_KEY}
     # lupa.app defaults to spring.application.name
 
-The agent travels inside the starter. Once the application is ready, the starter loads it into the
-running JVM and connects it to the server. That needs a full JDK; on a JRE, or when you would rather
-have the agent from the first moment, start with `-javaagent:/path/to/lupa-agent.jar` (no options
-needed) and the starter only hands it the settings. `lupa.agent-jar` names another agent jar to
-load, and `lupa.enabled=false` switches everything off. Whatever goes wrong, the application starts
+The starter holds no agent of its own. Once the application is ready, it fetches the agent from your Lupa server
+(`/agent/lupa-agent.jar`, with the agent key), loads it into the running JVM and connects it, so the agent always
+matches the server's version. That needs a full JDK and a server the application can reach at start-up; on a JRE, or
+when you would rather have the agent from the first moment, start with `-javaagent:/path/to/lupa-agent.jar` (no
+options needed) and the starter only hands it the settings. `lupa.agent-jar` names an agent jar on disk to load
+instead, and `lupa.enabled=false` switches everything off. Whatever goes wrong, the application starts
 normally and one log line says why Lupa is off.
 
 [`lupa-examples/spring-demo`](https://github.com/uselupa/lupa-examples/tree/main/spring-demo) is a small Spring Boot 3.3 application that uses it: install the starter with

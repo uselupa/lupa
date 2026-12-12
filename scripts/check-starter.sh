@@ -24,9 +24,8 @@ PIDS="$PIDS $!"
 # 3. no agent and no jar: a clear sentence, and the application runs on
 java -cp "$CP" check.StarterCheck http://127.0.0.1:7411 > "$OUT/three.log" 2>&1 &
 PIDS="$PIDS $!"
-# 4. no agent and no path, but the agent travels inside the starter: it is loaded from there
-mkdir -p "$OUT/bundle/META-INF/lupa" && cp build/lupa-agent.jar "$OUT/bundle/META-INF/lupa/lupa-agent.jar"
-java -Dcheck.key="$KEY" -cp "$OUT/bundle:$CP" check.StarterCheck http://127.0.0.1:7411 > "$OUT/four.log" 2>&1 &
+# 4. no agent and no path: the starter fetches the agent from the server, which carries the one copy
+java -Dcheck.key="$KEY" -cp "$CP" check.StarterCheck http://127.0.0.1:7411 > "$OUT/four.log" 2>&1 &
 PIDS="$PIDS $!"
 sleep 7
 grep -h '^STARTER' "$OUT/one.log" "$OUT/two.log" "$OUT/three.log" "$OUT/four.log"
@@ -36,6 +35,6 @@ grep -q 'STARTER Lupa: connecting' "$OUT/one.log" || { echo "FAIL: -javaagent ca
 grep -q 'STARTER Lupa: connecting' "$OUT/two.log" || { echo "FAIL: self-load case did not connect"; exit 1; }
 grep -q 'STARTER Lupa is off: start the application with -javaagent' "$OUT/three.log" || { echo "FAIL: no clear message without an agent"; exit 1; }
 grep -q 'order' "$OUT/three.log" || { echo "FAIL: the application did not keep running without the agent"; exit 1; }
-grep -q 'STARTER Lupa: connecting' "$OUT/four.log" || { echo "FAIL: the agent inside the starter was not loaded"; exit 1; }
+grep -q 'STARTER Lupa: connecting' "$OUT/four.log" || { echo "FAIL: the agent fetched from the server was not loaded"; exit 1; }
 [ "$ONLINE" = "3" ] || { echo "FAIL: expected 3 instances on the server, saw $ONLINE: $APPS"; exit 1; }
-echo "OK: the starter connected an agent started with -javaagent, loaded one from a path, loaded the one it carries, and stayed out of the way without one"
+echo "OK: the starter connected an agent started with -javaagent, loaded one from a path, fetched the one the server carries, and stayed out of the way without one"
