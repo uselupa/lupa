@@ -4,6 +4,21 @@ All notable changes to Lupa are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.39.1] — 2026-12-12
+
+> **Before you upgrade the Spring Boot starter:** upgrade the server first. The starter now gets the agent
+> from the server, and a server older than 0.39.1 does not offer it. The application still starts, but
+> Lupa stays off and one log line says why.
+
+### Changed
+- **The Spring Boot starter no longer carries the agent.** It fetches it from your Lupa server at start-up,
+  with the agent key, so the agent always matches the server's version and the starter is much smaller.
+  The application runs what it fetches, so use an `https://` address when the server is on another machine.
+  `lupa.agent-jar` still names an agent jar on disk to use instead.
+
+### Added
+- The server gives the agent jar to applications that send the agent key (`GET /agent/lupa-agent.jar`).
+
 ## [0.39.0] — 2026-12-12
 
 > **Before you upgrade:** what is hidden is now decided on the server, and the list starts empty.
