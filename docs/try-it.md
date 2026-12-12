@@ -73,7 +73,7 @@ under another name. The lists on that screen show the server's own machine and e
 
 For Python, search for a module such as `orders.views` where the steps below say class. The Python
 part is newer than the Java one: it is checked with FastAPI on uvicorn and Django on gunicorn, not
-yet with Celery, Flask or a large real project. If it misbehaves in yours, that is exactly what we
+yet with Celery, Flask or a large real project. Step-by-step guides with a demo that has a bug on purpose: [FastAPI](try-it-fastapi.md) and [Django](try-it-django.md). If it misbehaves in yours, that is exactly what we
 want to hear. The launcher is a shell script: on Windows, use WSL.
 
 ## 3. Watch something
