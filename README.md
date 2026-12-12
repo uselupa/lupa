@@ -127,8 +127,14 @@ Docker host, the IntelliJ plugin has not been built against the IDE yet, and mac
 [Code of conduct](https://github.com/uselupa/.github/blob/main/CODE_OF_CONDUCT.md) ·
 License: [Apache 2.0](LICENSE)
 
-Found a bug or want something added? Open an issue. Questions about a security problem go through
-the private route in the Security policy, not a public issue.
+| I want to… | Go here |
+|---|---|
+| Report a bug | [New bug report](https://github.com/uselupa/lupa/issues/new?template=bug_report.yml) |
+| Request a feature | [New feature request](https://github.com/uselupa/lupa/issues/new?template=feature_request.yml) |
+| See what is reported and planned | [All issues](https://github.com/uselupa/lupa/issues) · [bugs](https://github.com/uselupa/lupa/issues?q=is%3Aissue+label%3Abug) · [features](https://github.com/uselupa/lupa/issues?q=is%3Aissue+label%3Aenhancement) |
+| Ask a question or share an idea | [Discussions](https://github.com/uselupa/lupa/discussions) |
+| Chat with us | Slack: [uselupa.slack.com](https://uselupa.slack.com). New here? Ask for an invite in [Discussions](https://github.com/uselupa/lupa/discussions) |
+| Report a security problem | [Private report](https://github.com/uselupa/lupa/security/advisories/new), never a public issue |
 
 ---
 
