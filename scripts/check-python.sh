@@ -14,6 +14,8 @@ java -jar build/lupa-server.jar --port 7412 --data "$OUT/data" --agent-key "$KEY
 PIDS="$!"
 trap 'kill $PIDS 2>/dev/null || true' EXIT
 sleep 1.5
+# nothing is hidden until somebody lists names on the Settings page: do that first, as an owner would
+curl -sf --noproxy '*' -o /dev/null -X POST -H "Authorization: Bearer $TOKEN" -d '{"names":["email","card_number"]}' http://127.0.0.1:7412/settings/masking || { echo "FAIL: the hiding rules could not be set"; exit 1; }
 (cd $W/lupa-examples/python-demo && LUPA_SERVER=http://127.0.0.1:7412 LUPA_APP=shop LUPA_AGENT_KEY="$KEY" PYTHONPATH="$W/lupa-agent-python" \
   exec python3 -m lupa_agent app.py 0.1) > "$OUT/demo.log" 2>&1 &
 PIDS="$PIDS $!"

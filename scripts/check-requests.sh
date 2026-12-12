@@ -15,6 +15,8 @@ java -jar build/lupa-server.jar --port 7471 --data "$OUT/data" --agent-key "$KEY
 PIDS="$!"
 trap 'kill $PIDS 2>/dev/null || true' EXIT
 sleep 1.5
+# nothing is hidden until somebody lists names on the Settings page: do that first, as an owner would
+curl -sf --noproxy '*' -o /dev/null -X POST -H "$ADMIN" -d '{"names":["password","token","email","card"]}' http://127.0.0.1:7471/settings/masking || { echo "FAIL: the hiding rules could not be set"; exit 1; }
 java -javaagent:build/lupa-agent.jar=server=http://127.0.0.1:7471,key=$KEY,app=webdemo,stderr=off -jar "$JAR" --server.port=8086 > "$OUT/app.log" 2>&1 &
 PIDS="$PIDS $!"
 for i in $(seq 1 40); do curl -s --noproxy '*' -o /dev/null http://127.0.0.1:8086/orders/1 && break; sleep 0.5; done

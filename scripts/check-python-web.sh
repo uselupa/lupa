@@ -18,6 +18,8 @@ java -jar build/lupa-server.jar --port 7413 --data "$OUT/data" --agent-key "$LUP
 PIDS="$!"
 trap 'kill $PIDS 2>/dev/null || true; pkill -f "uvicorn main:app --port 8101" 2>/dev/null || true; pkill -f "manage.py runserver 8102" 2>/dev/null || true; pkill -f "gunicorn shopsite.wsgi" 2>/dev/null || true' EXIT
 sleep 1.5
+# nothing is hidden until somebody lists names on the Settings page: do that first, as an owner would
+curl -sf --noproxy '*' -o /dev/null -X POST -H "Authorization: Bearer $TOKEN" -d '{"names":["password","email","authorization","cookie","sessionid"]}' http://127.0.0.1:7413/settings/masking || { echo "FAIL: the hiding rules could not be set"; exit 1; }
 (cd $W/lupa-examples/fastapi-demo && LUPA_APP=fastapi exec "$PY" -m lupa_agent -m uvicorn main:app --port 8101 --workers 2) > "$OUT/uvicorn.log" 2>&1 &
 (cd $W/lupa-examples/django-demo && "$PY" manage.py migrate --run-syncdb > "$OUT/migrate.log" 2>&1 \
   && LUPA_APP=django-dev exec "$PY" -m lupa_agent manage.py runserver 8102) > "$OUT/runserver.log" 2>&1 &
