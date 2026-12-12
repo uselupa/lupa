@@ -190,5 +190,5 @@ jobs:
           if git diff --quiet; then echo "README already on ${version}"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -qam "Release: Maven example and Homebrew use ${version}"
+          git commit -qam "Release: Maven example and Homebrew use ${version} [skip ci]"
           git push -q origin main
