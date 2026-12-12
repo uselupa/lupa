@@ -4,6 +4,16 @@ All notable changes to Lupa are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.39.2] — 2026-12-12
+
+### Changed
+- **The Spring Boot starter is published to Maven Central** as `io.github.uselupa:lupa-spring-boot-starter`.
+  If you installed it yourself before, change the group id in your build from `dev.lupa` to
+  `io.github.uselupa`. The Java package names are the same.
+
+### Fixed
+- The "Connect an application" page showed an old version and group id for the Spring Boot starter.
+
 ## [0.39.1] — 2026-12-12
 
 > **Before you upgrade the Spring Boot starter:** upgrade the server first. The starter now gets the agent
