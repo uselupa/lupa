@@ -153,7 +153,7 @@
   "state": "closed | Release: open a pull request for the README and Homebrew update instead of leaving a branch | 2"
  },
  "lupa#53": {
-  "state": "free Ideabuild and release | Release: the Homebrew formula and README update waits for the Maven Central publish | 2"
+  "state": "closed | Release: the Homebrew formula and README update waits for the Maven Central publish | 2"
  },
  "lupa#54": {
   "at": [
