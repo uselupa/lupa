@@ -177,6 +177,13 @@
   ],
   "state": "open | Publish the server image for arm64 as well | 2"
  },
+ "lupa#58": {
+  "at": [
+   "C0CS037KBHU",
+   "1797152917.039139"
+  ],
+  "state": "open | Build: retry Maven Central downloads on both hosts (from #54) | 2"
+ },
  "lupa#6": {
   "state": "closed | check-starter.sh fails on macOS because wc -l pads its output | 2"
  },
@@ -310,6 +317,13 @@
  },
  "lupa-server#33": {
   "state": "closed | Web screen: clarity pass for a designer (tracking) | 2"
+ },
+ "lupa-server#34": {
+  "at": [
+   "C0CS037KBHU",
+   "1797152915.820629"
+  ],
+  "state": "open | A light theme for the web screen, following the system setting | 2"
  },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
