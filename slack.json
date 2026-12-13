@@ -11,6 +11,12 @@
    "1797155375.152259"
   ]
  },
+ "contributor ihakhverdiyev-dev": {
+  "at": [
+   "C0CSTH2DPS4",
+   "1797186942.656649"
+  ]
+ },
  "lupa#10": {
   "state": "free Ideaweb screen | Compare two runs side by side | 2"
  },
@@ -519,6 +525,9 @@
    "1797183301.512619"
   ],
   "state": "open | Clarify where to get lupa-agent.zip on connect screen | 2"
+ },
+ "lupa-server#51": {
+  "state": "merged | Allow web pages from listed addresses to use the server (--allow-origin) | 2"
  },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
