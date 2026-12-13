@@ -235,6 +235,13 @@
   ],
   "state": "free Issue | Server: keep the start time of a watch | 2"
  },
+ "lupa#65": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797186093.750489"
+  ],
+  "state": "free Issue | Server: allow a separate web origin (--allow-origin) and the desktop origin | 2"
+ },
  "lupa#7": {
   "state": "closed | Show what a condition evaluated to on each run | 2"
  },
