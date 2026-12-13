@@ -325,6 +325,20 @@
   ],
   "state": "open | A light theme for the web screen, following the system setting | 2"
  },
+ "lupa-server#35": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797154164.453719"
+  ],
+  "state": "free Bugweb screen | Web screen: Esc closes the side drawer and clears the selected line in one press | 2"
+ },
+ "lupa-server#36": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797154165.621869"
+  ],
+  "state": "free Bugweb screen | Web screen: opening the side drawer does not add a browser history step | 2"
+ },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
  },
