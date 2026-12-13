@@ -225,6 +225,13 @@
  "lupa-agent-python#3": {
   "state": "free Ideapython agent | A lambda body is not marked as a lambda in the report | 2"
  },
+ "lupa-agent-python#4": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797154366.084609"
+  ],
+  "state": "free Idea | Agent: same extra data as the Java agent (original length, more marker, loop mark, full stack and causes, thread name, mask flag) | 2"
+ },
  "lupa-examples#6": {
   "at": [
    "C0CRVQY9VEF",
