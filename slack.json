@@ -443,6 +443,13 @@
   ],
   "state": "free Bug | Home and top bar: four texts a new user cannot read without guessing | 2"
  },
+ "lupa-server#47": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797170392.623739"
+  ],
+  "state": "free Bug | The connect step says to unpack lupa-agent.zip but does not say where to get it | 2"
+ },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
  },
