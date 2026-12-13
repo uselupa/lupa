@@ -427,14 +427,14 @@
    "C0CRVQY9VEF",
    "1797170339.405779"
   ],
-  "state": "free Bug | The watch row says 215 lines captured while the run list says 27 runs | 2"
+  "state": "taken Mustikx | The watch row says 215 lines captured while the run list says 27 runs | 2"
  },
  "lupa-server#45": {
   "at": [
    "C0CRVQY9VEF",
    "1797170340.717499"
   ],
-  "state": "free Bug | Opening a class that has an active watch shows no values until the watch is clicked | 2"
+  "state": "taken Mustikx | Opening a class that has an active watch shows no values until the watch is clicked | 2"
  },
  "lupa-server#46": {
   "at": [
@@ -449,6 +449,27 @@
    "1797170392.623739"
   ],
   "state": "free Bug | The connect step says to unpack lupa-agent.zip but does not say where to get it | 2"
+ },
+ "lupa-server#48": {
+  "at": [
+   "C0CS037KBHU",
+   "1797183299.082249"
+  ],
+  "state": "open | Show run count alongside line count in block watch row | 2"
+ },
+ "lupa-server#49": {
+  "at": [
+   "C0CS037KBHU",
+   "1797183300.298539"
+  ],
+  "state": "open | Auto-select newest captured watch when opening a class | 2"
+ },
+ "lupa-server#50": {
+  "at": [
+   "C0CS037KBHU",
+   "1797183301.512619"
+  ],
+  "state": "open | Clarify where to get lupa-agent.zip on connect screen | 2"
  },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
