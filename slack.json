@@ -374,6 +374,13 @@
   ],
   "state": "free Ideaweb screen | Web screen: compare the values of two runs (Show only what changed) | 2"
  },
+ "lupa-server#42": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797154317.180149"
+  ],
+  "state": "free Ideaserver | Server and agents: request id on each capture, how often a line was reached, and detecting a rebuilt app | 2"
+ },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
  },
