@@ -415,6 +415,13 @@
   ],
   "state": "free Ideaserver | Server and agents: request id on each capture, how often a line was reached, and detecting a rebuilt app | 2"
  },
+ "lupa-server#43": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797168394.830089"
+  ],
+  "state": "free Bug | Header comment in LupaServer says requests are kept at most 30 days, the limit is 14 | 2"
+ },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
  },
