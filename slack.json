@@ -339,6 +339,13 @@
   ],
   "state": "free Bugweb screen | Web screen: opening the side drawer does not add a browser history step | 2"
  },
+ "lupa-server#37": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797154185.400559"
+  ],
+  "state": "free Ideaweb screen | Web screen: Disconnect and Hide name use the browser confirm box | 2"
+ },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
  },
