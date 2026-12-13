@@ -190,8 +190,22 @@
   ],
   "state": "merged | Build: retry Maven Central downloads on both hosts (from #54) | 2"
  },
+ "lupa#59": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797186045.459009"
+  ],
+  "state": "free Issue | Web: show a ? mark and legend for lines Lupa is not sure about | 2"
+ },
  "lupa#6": {
   "state": "closed | check-starter.sh fails on macOS because wc -l pads its output | 2"
+ },
+ "lupa#60": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797186046.637419"
+  ],
+  "state": "free Issue | Web: value chips never read, depth limit and try the next run | 2"
  },
  "lupa#7": {
   "state": "closed | Show what a condition evaluated to on each run | 2"
