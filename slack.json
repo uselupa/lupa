@@ -367,6 +367,13 @@
   ],
   "state": "free Ideaweb screen | Web screen: show a captured value as a tree (object, list, map, null, cut text) | 2"
  },
+ "lupa-server#41": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797154286.475579"
+  ],
+  "state": "free Ideaweb screen | Web screen: compare the values of two runs (Show only what changed) | 2"
+ },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
  },
