@@ -360,6 +360,13 @@
   ],
   "state": "free Ideaweb screen | Web screen: one workspace (watches, code, Values) that never changes shape | 2"
  },
+ "lupa-server#40": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797154260.022709"
+  ],
+  "state": "free Ideaweb screen | Web screen: show a captured value as a tree (object, list, map, null, cut text) | 2"
+ },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
  },
