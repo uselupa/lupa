@@ -436,6 +436,13 @@
   ],
   "state": "free Bug | Opening a class that has an active watch shows no values until the watch is clicked | 2"
  },
+ "lupa-server#46": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797170366.547249"
+  ],
+  "state": "free Bug | Home and top bar: four texts a new user cannot read without guessing | 2"
+ },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
  },
