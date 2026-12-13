@@ -207,6 +207,34 @@
   ],
   "state": "free Issue | Web: value chips never read, depth limit and try the next run | 2"
  },
+ "lupa#61": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797186071.770679"
+  ],
+  "state": "free Issue | Web: compare two runs side by side | 2"
+ },
+ "lupa#62": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797186072.987189"
+  ],
+  "state": "free Issue | Web: Menu and 1024 px layout | 2"
+ },
+ "lupa#63": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797186074.216309"
+  ],
+  "state": "free Issue | Phone app: native mobile client (React Native) | 2"
+ },
+ "lupa#64": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797186075.431559"
+  ],
+  "state": "free Issue | Server: keep the start time of a watch | 2"
+ },
  "lupa#7": {
   "state": "closed | Show what a condition evaluated to on each run | 2"
  },
