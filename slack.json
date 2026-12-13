@@ -149,6 +149,34 @@
  "lupa#53": {
   "state": "free Ideabuild and release | Release: the Homebrew formula and README update waits for the Maven Central publish | 2"
  },
+ "lupa#54": {
+  "at": [
+   "C0CS037KBHU",
+   "1797149998.608219"
+  ],
+  "state": "open | A dark theme for the web screen | 2"
+ },
+ "lupa#55": {
+  "at": [
+   "C0CS037KBHU",
+   "1797149999.919149"
+  ],
+  "state": "open | Guide and demo: try Lupa on a Flask app | 2"
+ },
+ "lupa#56": {
+  "at": [
+   "C0CS037KBHU",
+   "1797150001.187929"
+  ],
+  "state": "open | Guide: run the Lupa server on Kubernetes | 2"
+ },
+ "lupa#57": {
+  "at": [
+   "C0CS037KBHU",
+   "1797150002.467719"
+  ],
+  "state": "open | Publish the server image for arm64 as well | 2"
+ },
  "lupa#6": {
   "state": "closed | check-starter.sh fails on macOS because wc -l pads its output | 2"
  },
@@ -165,7 +193,7 @@
   "state": "free Bug | A watch inside a method that is already running and never returns never captures | 2"
  },
  "lupa-agent-java#7": {
-  "state": "taken ihakhverdiyev-dev | A line inside a finally block is not reported when the block runs after an exception | 2"
+  "state": "free Bugjava agent | A line inside a finally block is not reported when the block runs after an exception | 2"
  },
  "lupa-agent-java#8": {
   "state": "free Ideajava agent | A captured variable of an anonymous class is not shown | 2"
@@ -217,7 +245,7 @@
   "state": "free Good first issueweb screen | The \"1 running\" chip in the top bar is unclear | 2"
  },
  "lupa-server#18": {
-  "state": "taken ihakhverdiyev-dev | Class search finds nothing after the server restarts | 2"
+  "state": "free Bugserver | Class search finds nothing after the server restarts | 2"
  },
  "lupa-server#19": {
   "state": "free Ideaserver | The condition of a watch cannot call methods or use string methods | 2"
