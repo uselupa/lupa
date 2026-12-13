@@ -199,6 +199,20 @@
  "lupa-agent-java#10": {
   "state": "free Bug | A watch inside a method that is already running and never returns never captures | 2"
  },
+ "lupa-agent-java#11": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797154341.130279"
+  ],
+  "state": "free Idea | Agent: tell the server the original length, that there is more, and where a loop was cut | 2"
+ },
+ "lupa-agent-java#12": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797154342.391169"
+  ],
+  "state": "free Idea | Agent: send the full stack and the cause chain of an error, the thread name, and a mask flag | 2"
+ },
  "lupa-agent-java#7": {
   "state": "free Bugjava agent | A line inside a finally block is not reported when the block runs after an exception | 2"
  },
