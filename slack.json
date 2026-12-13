@@ -204,6 +204,13 @@
  "lupa-agent-python#3": {
   "state": "free Ideapython agent | A lambda body is not marked as a lambda in the report | 2"
  },
+ "lupa-examples#6": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797151674.821239"
+  ],
+  "state": "free Issue | Add a small Flask demo | 2"
+ },
  "lupa-server#10": {
   "state": "free Bugserver | Reading events fills the audit log and memory without limit | 2"
  },
