@@ -422,6 +422,20 @@
   ],
   "state": "free Bug | Header comment in LupaServer says requests are kept at most 30 days, the limit is 14 | 2"
  },
+ "lupa-server#44": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797170339.405779"
+  ],
+  "state": "free Bug | The watch row says 215 lines captured while the run list says 27 runs | 2"
+ },
+ "lupa-server#45": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797170340.717499"
+  ],
+  "state": "free Bug | Opening a class that has an active watch shows no values until the watch is clicked | 2"
+ },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
  },
