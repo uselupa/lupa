@@ -188,7 +188,7 @@
    "C0CS037KBHU",
    "1797152917.039139"
   ],
-  "state": "open | Build: retry Maven Central downloads on both hosts (from #54) | 2"
+  "state": "merged | Build: retry Maven Central downloads on both hosts (from #54) | 2"
  },
  "lupa#6": {
   "state": "closed | check-starter.sh fails on macOS because wc -l pads its output | 2"
