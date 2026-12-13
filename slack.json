@@ -529,5 +529,12 @@
    "1797121471.772999"
   ],
   "state": "open | Fix web keyboard accessibility, focus, and contrast | 2"
+ },
+ "lupa-web#2": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797186847.627259"
+  ],
+  "state": "free Issue | Dependabot npm updates fail on the workspace layout | 2"
  }
 }
