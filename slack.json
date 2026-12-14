@@ -600,6 +600,20 @@
   ],
   "state": "free Issue | Smallest text is 12 to 13 px | 2"
  },
+ "lupa-web#14": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797214789.043719"
+  ],
+  "state": "free Issue | Tab still reaches the page behind the open Menu | 2"
+ },
+ "lupa-web#15": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797214790.236389"
+  ],
+  "state": "free Issue | Read-only user still sees actions and steps they cannot use | 2"
+ },
  "lupa-web#2": {
   "at": [
    "C0CRVQY9VEF",
