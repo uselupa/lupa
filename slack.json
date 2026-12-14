@@ -663,6 +663,13 @@
   ],
   "state": "free Issue | Python programs: wording and value tree not checked | 2"
  },
+ "lupa-web#21": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797271157.214849"
+  ],
+  "state": "free Issue | Class list on a real application: long names are cut at the end and many rows look the same | 2"
+ },
  "lupa-web#3": {
   "state": "free Issue | Disconnect confirmation shows the watch count of a different app | 2"
  },
