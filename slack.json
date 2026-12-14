@@ -596,5 +596,12 @@
  },
  "lupa-web#8": {
   "state": "free Issue | Small accessibility and polish items from PO round 3 | 2"
+ },
+ "lupa-web#9": {
+  "at": [
+   "C0CS037KBHU",
+   "1797212297.623309"
+  ],
+  "state": "open | Rebuild the web interface to the new design: top bar and menu, watche\u2026 | 2"
  }
 }
