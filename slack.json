@@ -562,6 +562,13 @@
  "lupa-server#62": {
   "state": "free Issue | A silent agent stays listed for one hour (FORGET_MILLIS) | 2"
  },
+ "lupa-server#63": {
+  "at": [
+   "C0CS037KBHU",
+   "1797238803.707499"
+  ],
+  "state": "open | Allow web pages from listed addresses to use the server (--allow-origin) | 2"
+ },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
  },
