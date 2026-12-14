@@ -614,6 +614,20 @@
   ],
   "state": "free Issue | Read-only user still sees actions and steps they cannot use | 2"
  },
+ "lupa-web#16": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797236127.830329"
+  ],
+  "state": "free Issue | Say that nothing is hidden yet on a new server | 2"
+ },
+ "lupa-web#17": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797236129.036599"
+  ],
+  "state": "free Issue | Show the agent note on a watch with 0 captures | 2"
+ },
  "lupa-web#2": {
   "at": [
    "C0CRVQY9VEF",
