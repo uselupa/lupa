@@ -529,6 +529,39 @@
  "lupa-server#51": {
   "state": "merged | Allow web pages from listed addresses to use the server (--allow-origin) | 2"
  },
+ "lupa-server#52": {
+  "state": "free Issue | POST /requests/settings ignores perMinute when sent together with slowMs or maxMb | 2"
+ },
+ "lupa-server#53": {
+  "state": "free Issue | Replay to a read-only target is refused even with confirmWrites:true | 2"
+ },
+ "lupa-server#54": {
+  "state": "free Issue | GET /requests?q=500 returns nothing: no filtering by status number | 2"
+ },
+ "lupa-server#55": {
+  "state": "free Issue | Replay note grammar: '1 statement that change data' | 2"
+ },
+ "lupa-server#56": {
+  "state": "free Issue | Request storage days are one global number; no per-app days | 2"
+ },
+ "lupa-server#57": {
+  "state": "free Issue | Watches keep status ACTIVE while no agent is online, and their expiry keeps running while disconnected | 2"
+ },
+ "lupa-server#58": {
+  "state": "free Issue | GET /discover answers 403 for people who can only look | 2"
+ },
+ "lupa-server#59": {
+  "state": "free Issue | Class search matches class names only, needs two or more letters; methods are not searched | 2"
+ },
+ "lupa-server#60": {
+  "state": "free Issue | Server does not report whether an app can report requests, or whether body capture is on | 2"
+ },
+ "lupa-server#61": {
+  "state": "free Issue | Hide by shape: PUT /settings/masking ignores shapes and always stores all six off | 2"
+ },
+ "lupa-server#62": {
+  "state": "free Issue | A silent agent stays listed for one hour (FORGET_MILLIS) | 2"
+ },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
  },
@@ -545,5 +578,23 @@
    "1797186847.627259"
   ],
   "state": "free Issue | Dependabot npm updates fail on the workspace layout | 2"
+ },
+ "lupa-web#3": {
+  "state": "free Issue | Disconnect confirmation shows the watch count of a different app | 2"
+ },
+ "lupa-web#4": {
+  "state": "free Issue | Values panel: cut after N characters mark not seen on a long text value | 2"
+ },
+ "lupa-web#5": {
+  "state": "free Issue | Later: compare any two runs, This run in words, Caused by request | 2"
+ },
+ "lupa-web#6": {
+  "state": "free Issue | Replay result lines Fixed, Still wrong and Diverged were not checked in the browser by PO | 2"
+ },
+ "lupa-web#7": {
+  "state": "free Issue | Test harness: sign-in step is flaky and cannot make an account that is not first run | 2"
+ },
+ "lupa-web#8": {
+  "state": "free Issue | Small accessibility and polish items from PO round 3 | 2"
  }
 }
