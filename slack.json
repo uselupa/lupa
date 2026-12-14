@@ -712,6 +712,20 @@
   ],
   "state": "free Issue | Home and the code rail read the newest capture of every watch, so History fills up | 2"
  },
+ "lupa-web#26": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797275292.410429"
+  ],
+  "state": "free Issue | Search box is slow and misses packages and methods on a big app | 2"
+ },
+ "lupa-web#27": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797275293.683189"
+  ],
+  "state": "free Issue | All watches is hard to use with 100 or more watches | 2"
+ },
  "lupa-web#3": {
   "state": "free Issue | Disconnect confirmation shows the watch count of a different app | 2"
  },
