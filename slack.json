@@ -366,7 +366,7 @@
   "state": "closed | A read-only user can press Disconnect, confirm, and never see that it failed | 2"
  },
  "lupa-server#24": {
-  "state": "free Idea | Read-only users are told to do things they cannot do, and the Connect page message goes in a circle | 2"
+  "state": "closed | Read-only users are told to do things they cannot do, and the Connect page message goes in a circle | 2"
  },
  "lupa-server#25": {
   "state": "free Bug | Watching a line that is already watched creates a second identical watch | 2"
