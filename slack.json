@@ -649,6 +649,13 @@
   ],
   "state": "free Issue | Dependabot npm updates fail on the workspace layout | 2"
  },
+ "lupa-web#20": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797236173.119029"
+  ],
+  "state": "free Issue | Python programs: wording and value tree not checked | 2"
+ },
  "lupa-web#3": {
   "state": "free Issue | Disconnect confirmation shows the watch count of a different app | 2"
  },
