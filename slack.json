@@ -677,6 +677,20 @@
   ],
   "state": "free Issue | Sign-in placeholder text has a contrast of 1.84 to 1 on the light theme | 2"
  },
+ "lupa-web#23": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797273189.767749"
+  ],
+  "state": "free Issue | Checking your session ring does not turn | 2"
+ },
+ "lupa-web#24": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797273191.623269"
+  ],
+  "state": "free Issue | Browser tests fail now and then on timing | 2"
+ },
  "lupa-web#3": {
   "state": "free Issue | Disconnect confirmation shows the watch count of a different app | 2"
  },
