@@ -576,6 +576,13 @@
   ],
   "state": "open | fix: ensure consistent watch timestamps and TTL persistence (#64) | 2"
  },
+ "lupa-server#65": {
+  "at": [
+   "C0CS037KBHU",
+   "1797274292.854889"
+  ],
+  "state": "open | fix: validate exact web and Tauri desktop origins and strengthen CORS security (#65) | 2"
+ },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
  },
