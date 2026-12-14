@@ -354,7 +354,7 @@
   "state": "free Ideaserver | The condition of a watch cannot call methods or use string methods | 2"
  },
  "lupa-server#20": {
-  "state": "free Bug | The Watch button is cut off when one of the last visible lines is selected | 2"
+  "state": "closed | The Watch button is cut off when one of the last visible lines is selected | 2"
  },
  "lupa-server#21": {
   "state": "free Idea | Buttons that a read-only user cannot use are disabled without saying why | 2"
