@@ -733,6 +733,13 @@
   ],
   "state": "free Issue | The code rail shows only 12 watches and no grouping | 2"
  },
+ "lupa-web#29": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797275346.901199"
+  ],
+  "state": "free Issue | Phone width (390 px): Code title, Back button and watch notes overflow | 2"
+ },
  "lupa-web#3": {
   "state": "free Issue | Disconnect confirmation shows the watch count of a different app | 2"
  },
