@@ -726,6 +726,13 @@
   ],
   "state": "free Issue | All watches is hard to use with 100 or more watches | 2"
  },
+ "lupa-web#28": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797275322.496939"
+  ],
+  "state": "free Issue | The code rail shows only 12 watches and no grouping | 2"
+ },
  "lupa-web#3": {
   "state": "free Issue | Disconnect confirmation shows the watch count of a different app | 2"
  },
