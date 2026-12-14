@@ -129,7 +129,7 @@
   "state": "free Ideabuild and release | Sign the release files and publish build provenance | 2"
  },
  "lupa#43": {
-  "state": "taken flaviomartil | Publish the server image for arm64 as well | 2"
+  "state": "closed | Publish the server image for arm64 as well | 2"
  },
  "lupa#44": {
   "state": "closed | Add a HEALTHCHECK to the server image | 2"
@@ -187,7 +187,7 @@
    "C0CS037KBHU",
    "1797150002.467719"
   ],
-  "state": "open | Publish the server image for arm64 as well | 2"
+  "state": "merged | Publish the server image for arm64 as well | 2"
  },
  "lupa#58": {
   "at": [
