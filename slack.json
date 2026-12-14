@@ -705,6 +705,13 @@
   ],
   "state": "free Issue | Browser tests fail now and then on timing | 2"
  },
+ "lupa-web#25": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1797275263.523549"
+  ],
+  "state": "free Issue | Home and the code rail read the newest capture of every watch, so History fills up | 2"
+ },
  "lupa-web#3": {
   "state": "free Issue | Disconnect confirmation shows the watch count of a different app | 2"
  },
