@@ -360,7 +360,7 @@
   "state": "closed | Buttons that a read-only user cannot use are disabled without saying why | 2"
  },
  "lupa-server#22": {
-  "state": "free Idea | No \"Watch the whole method\" for a long method, and no word about why | 2"
+  "state": "closed | No \"Watch the whole method\" for a long method, and no word about why | 2"
  },
  "lupa-server#23": {
   "state": "closed | A read-only user can press Disconnect, confirm, and never see that it failed | 2"
