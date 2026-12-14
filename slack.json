@@ -363,7 +363,7 @@
   "state": "free Idea | No \"Watch the whole method\" for a long method, and no word about why | 2"
  },
  "lupa-server#23": {
-  "state": "free Bug | A read-only user can press Disconnect, confirm, and never see that it failed | 2"
+  "state": "closed | A read-only user can press Disconnect, confirm, and never see that it failed | 2"
  },
  "lupa-server#24": {
   "state": "free Idea | Read-only users are told to do things they cannot do, and the Connect page message goes in a circle | 2"
