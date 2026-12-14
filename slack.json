@@ -357,7 +357,7 @@
   "state": "closed | The Watch button is cut off when one of the last visible lines is selected | 2"
  },
  "lupa-server#21": {
-  "state": "free Idea | Buttons that a read-only user cannot use are disabled without saying why | 2"
+  "state": "closed | Buttons that a read-only user cannot use are disabled without saying why | 2"
  },
  "lupa-server#22": {
   "state": "free Idea | No \"Watch the whole method\" for a long method, and no word about why | 2"
