@@ -710,7 +710,7 @@
    "C0CRVQY9VEF",
    "1797275263.523549"
   ],
-  "state": "free Issue | Home and the code rail read the newest capture of every watch, so History fills up | 2"
+  "state": "taken Subhadip-Paul2006 | Home and the code rail read the newest capture of every watch, so History fills up | 2"
  },
  "lupa-web#26": {
   "at": [
@@ -724,14 +724,14 @@
    "C0CRVQY9VEF",
    "1797275293.683189"
   ],
-  "state": "free Issue | All watches is hard to use with 100 or more watches | 2"
+  "state": "taken Subhadip-Paul2006 | All watches is hard to use with 100 or more watches | 2"
  },
  "lupa-web#28": {
   "at": [
    "C0CRVQY9VEF",
    "1797275322.496939"
   ],
-  "state": "free Issue | The code rail shows only 12 watches and no grouping | 2"
+  "state": "taken Subhadip-Paul2006 | The code rail shows only 12 watches and no grouping | 2"
  },
  "lupa-web#29": {
   "at": [
@@ -756,6 +756,41 @@
    "1797277840.050259"
   ],
   "state": "open | fix: keep keyboard focus inside the web Menu | 2"
+ },
+ "lupa-web#32": {
+  "at": [
+   "C0CS037KBHU",
+   "1797279193.737719"
+  ],
+  "state": "open | fix: stop passive watch lists from reading captures | 2"
+ },
+ "lupa-web#33": {
+  "at": [
+   "C0CS037KBHU",
+   "1797279194.958849"
+  ],
+  "state": "open | fix: make Finder results faster and more relevant | 2"
+ },
+ "lupa-web#34": {
+  "at": [
+   "C0CS037KBHU",
+   "1797279196.179339"
+  ],
+  "state": "open | fix: make All watches easier to scan and sort | 2"
+ },
+ "lupa-web#35": {
+  "at": [
+   "C0CS037KBHU",
+   "1797279197.413469"
+  ],
+  "state": "open | fix: keep current-class watches visible in the rail | 2"
+ },
+ "lupa-web#36": {
+  "at": [
+   "C0CS037KBHU",
+   "1797279198.646469"
+  ],
+  "state": "open | test: verify reader access and captured errors at real viewport sizes | 2"
  },
  "lupa-web#4": {
   "state": "free Issue | Values panel: cut after N characters mark not seen on a long text value | 2"
