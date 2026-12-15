@@ -792,6 +792,27 @@
   ],
   "state": "open | test: verify reader access and captured errors at real viewport sizes | 2"
  },
+ "lupa-web#37": {
+  "at": [
+   "C0CS037KBHU",
+   "1797305132.144999"
+  ],
+  "state": "open | fix: show Python\u2019s cutoff marker for Unicode text | 2"
+ },
+ "lupa-web#38": {
+  "at": [
+   "C0CS037KBHU",
+   "1797305130.899089"
+  ],
+  "state": "open | fix: count watches for the selected disconnect instance | 2"
+ },
+ "lupa-web#39": {
+  "at": [
+   "C0CS037KBHU",
+   "1797305133.385789"
+  ],
+  "state": "open | test: cover the three browser replay outcomes | 2"
+ },
  "lupa-web#4": {
   "state": "free Issue | Values panel: cut after N characters mark not seen on a long text value | 2"
  },
