@@ -858,6 +858,13 @@
   ],
   "state": "open | fix: confirm hiding a value name in the page | 2"
  },
+ "lupa-web#46": {
+  "at": [
+   "C0CS037KBHU",
+   "1797330255.252319"
+  ],
+  "state": "open | fix: mark per-app retention days as Later | 2"
+ },
  "lupa-web#5": {
   "state": "free Issue | Later: compare any two runs, This run in words, Caused by request | 2"
  },
