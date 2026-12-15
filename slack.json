@@ -865,7 +865,7 @@
   "state": "free Issue | Replay result lines Fixed, Still wrong and Diverged were not checked in the browser by PO | 2"
  },
  "lupa-web#7": {
-  "state": "free Issue | Test harness: sign-in step is flaky and cannot make an account that is not first run | 2"
+  "state": "taken Subhadip-Paul2006 | Test harness: sign-in step is flaky and cannot make an account that is not first run | 2"
  },
  "lupa-web#8": {
   "state": "free Issue | Small accessibility and polish items from PO round 3 | 2"
