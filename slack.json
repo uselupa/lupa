@@ -816,6 +816,48 @@
  "lupa-web#4": {
   "state": "free Issue | Values panel: cut after N characters mark not seen on a long text value | 2"
  },
+ "lupa-web#40": {
+  "at": [
+   "C0CS037KBHU",
+   "1797305163.539279"
+  ],
+  "state": "open | test: isolate fixture sign-in and concurrent Vite runs | 2"
+ },
+ "lupa-web#41": {
+  "at": [
+   "C0CS037KBHU",
+   "1797305162.187229"
+  ],
+  "state": "open | fix: align the selected block-watch run count with Values | 2"
+ },
+ "lupa-web#42": {
+  "at": [
+   "C0CS037KBHU",
+   "1797305161.007409"
+  ],
+  "state": "open | fix: add a keyboard skip-to-code link | 2"
+ },
+ "lupa-web#43": {
+  "at": [
+   "C0CS037KBHU",
+   "1797305167.242019"
+  ],
+  "state": "open | fix: set the default reading text floor to 14px | 2"
+ },
+ "lupa-web#44": {
+  "at": [
+   "C0CS037KBHU",
+   "1797305166.060019"
+  ],
+  "state": "open | fix: make History an addressable overlay | 2"
+ },
+ "lupa-web#45": {
+  "at": [
+   "C0CS037KBHU",
+   "1797305164.852109"
+  ],
+  "state": "open | fix: confirm hiding a value name in the page | 2"
+ },
  "lupa-web#5": {
   "state": "free Issue | Later: compare any two runs, This run in words, Caused by request | 2"
  },
