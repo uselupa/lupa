@@ -288,6 +288,13 @@
   ],
   "state": "free Idea | Agent: send the full stack and the cause chain of an error, the thread name, and a mask flag | 2"
  },
+ "lupa-agent-java#14": {
+  "at": [
+   "C0CS037KBHU",
+   "1797721791.610489"
+  ],
+  "state": "open | A captured variable of an anonymous class is not shown | 2"
+ },
  "lupa-agent-java#7": {
   "state": "free Bugjava agent | A line inside a finally block is not reported when the block runs after an exception | 2"
  },
@@ -596,6 +603,13 @@
    "1797274292.854889"
   ],
   "state": "closed | fix: validate exact web and Tauri desktop origins and strengthen CORS security (#65) | 2"
+ },
+ "lupa-server#67": {
+  "at": [
+   "C0CS037KBHU",
+   "1797721792.807259"
+  ],
+  "state": "open | A user given with an empty application list sees no application | 2"
  },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
