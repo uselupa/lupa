@@ -797,14 +797,14 @@
    "C0CS037KBHU",
    "1797305132.144999"
   ],
-  "state": "closed | fix: show Python\u2019s cutoff marker for Unicode text | 2"
+  "state": "open | fix: show Python\u2019s cutoff marker for Unicode text | 2"
  },
  "lupa-web#38": {
   "at": [
    "C0CS037KBHU",
    "1797305130.899089"
   ],
-  "state": "closed | fix: count watches for the selected disconnect instance | 2"
+  "state": "open | fix: count watches for the selected disconnect instance | 2"
  },
  "lupa-web#39": {
   "at": [
