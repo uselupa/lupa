@@ -821,7 +821,7 @@
    "C0CS037KBHU",
    "1797305163.539279"
   ],
-  "state": "closed | test: isolate fixture sign-in and concurrent Vite runs | 2"
+  "state": "open | test: isolate fixture sign-in and concurrent Vite runs | 2"
  },
  "lupa-web#41": {
   "at": [
