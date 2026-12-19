@@ -574,14 +574,14 @@
    "C0CS037KBHU",
    "1797274184.350719"
   ],
-  "state": "open | fix: ensure consistent watch timestamps and TTL persistence (#64) | 2"
+  "state": "closed | fix: ensure consistent watch timestamps and TTL persistence (#64) | 2"
  },
  "lupa-server#65": {
   "at": [
    "C0CS037KBHU",
    "1797274292.854889"
   ],
-  "state": "open | fix: validate exact web and Tauri desktop origins and strengthen CORS security (#65) | 2"
+  "state": "closed | fix: validate exact web and Tauri desktop origins and strengthen CORS security (#65) | 2"
  },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
@@ -797,21 +797,21 @@
    "C0CS037KBHU",
    "1797305132.144999"
   ],
-  "state": "open | fix: show Python\u2019s cutoff marker for Unicode text | 2"
+  "state": "closed | fix: show Python\u2019s cutoff marker for Unicode text | 2"
  },
  "lupa-web#38": {
   "at": [
    "C0CS037KBHU",
    "1797305130.899089"
   ],
-  "state": "open | fix: count watches for the selected disconnect instance | 2"
+  "state": "closed | fix: count watches for the selected disconnect instance | 2"
  },
  "lupa-web#39": {
   "at": [
    "C0CS037KBHU",
    "1797305133.385789"
   ],
-  "state": "open | test: cover the three browser replay outcomes | 2"
+  "state": "closed | test: cover the three browser replay outcomes | 2"
  },
  "lupa-web#4": {
   "state": "free Issue | Values panel: cut after N characters mark not seen on a long text value | 2"
@@ -821,7 +821,7 @@
    "C0CS037KBHU",
    "1797305163.539279"
   ],
-  "state": "open | test: isolate fixture sign-in and concurrent Vite runs | 2"
+  "state": "closed | test: isolate fixture sign-in and concurrent Vite runs | 2"
  },
  "lupa-web#41": {
   "at": [
@@ -835,7 +835,7 @@
    "C0CS037KBHU",
    "1797305161.007409"
   ],
-  "state": "open | fix: add a keyboard skip-to-code link | 2"
+  "state": "closed | fix: add a keyboard skip-to-code link | 2"
  },
  "lupa-web#43": {
   "at": [
