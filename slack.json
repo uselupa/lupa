@@ -510,21 +510,21 @@
    "C0CS037KBHU",
    "1797183299.082249"
   ],
-  "state": "open | Show run count alongside line count in block watch row | 2"
+  "state": "closed | Show run count alongside line count in block watch row | 2"
  },
  "lupa-server#49": {
   "at": [
    "C0CS037KBHU",
    "1797183300.298539"
   ],
-  "state": "open | Auto-select newest captured watch when opening a class | 2"
+  "state": "closed | Auto-select newest captured watch when opening a class | 2"
  },
  "lupa-server#50": {
   "at": [
    "C0CS037KBHU",
    "1797183301.512619"
   ],
-  "state": "open | Clarify where to get lupa-agent.zip on connect screen | 2"
+  "state": "closed | Clarify where to get lupa-agent.zip on connect screen | 2"
  },
  "lupa-server#51": {
   "state": "merged | Allow web pages from listed addresses to use the server (--allow-origin) | 2"
@@ -755,35 +755,35 @@
    "C0CS037KBHU",
    "1797277840.050259"
   ],
-  "state": "open | fix: keep keyboard focus inside the web Menu | 2"
+  "state": "closed | fix: keep keyboard focus inside the web Menu | 2"
  },
  "lupa-web#32": {
   "at": [
    "C0CS037KBHU",
    "1797279193.737719"
   ],
-  "state": "open | fix: stop passive watch lists from reading captures | 2"
+  "state": "closed | fix: stop passive watch lists from reading captures | 2"
  },
  "lupa-web#33": {
   "at": [
    "C0CS037KBHU",
    "1797279194.958849"
   ],
-  "state": "open | fix: make Finder results faster and more relevant | 2"
+  "state": "closed | fix: make Finder results faster and more relevant | 2"
  },
  "lupa-web#34": {
   "at": [
    "C0CS037KBHU",
    "1797279196.179339"
   ],
-  "state": "open | fix: make All watches easier to scan and sort | 2"
+  "state": "closed | fix: make All watches easier to scan and sort | 2"
  },
  "lupa-web#35": {
   "at": [
    "C0CS037KBHU",
    "1797279197.413469"
   ],
-  "state": "open | fix: keep current-class watches visible in the rail | 2"
+  "state": "closed | fix: keep current-class watches visible in the rail | 2"
  },
  "lupa-web#36": {
   "at": [
@@ -828,7 +828,7 @@
    "C0CS037KBHU",
    "1797305162.187229"
   ],
-  "state": "open | fix: align the selected block-watch run count with Values | 2"
+  "state": "closed | fix: align the selected block-watch run count with Values | 2"
  },
  "lupa-web#42": {
   "at": [
@@ -842,21 +842,21 @@
    "C0CS037KBHU",
    "1797305167.242019"
   ],
-  "state": "open | fix: set the default reading text floor to 14px | 2"
+  "state": "closed | fix: set the default reading text floor to 14px | 2"
  },
  "lupa-web#44": {
   "at": [
    "C0CS037KBHU",
    "1797305166.060019"
   ],
-  "state": "open | fix: make History an addressable overlay | 2"
+  "state": "closed | fix: make History an addressable overlay | 2"
  },
  "lupa-web#45": {
   "at": [
    "C0CS037KBHU",
    "1797305164.852109"
   ],
-  "state": "open | fix: confirm hiding a value name in the page | 2"
+  "state": "closed | fix: confirm hiding a value name in the page | 2"
  },
  "lupa-web#46": {
   "at": [
