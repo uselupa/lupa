@@ -776,7 +776,7 @@
   "state": "free Issue | Phone width (390 px): Code title, Back button and watch notes overflow | 2"
  },
  "lupa-web#3": {
-  "state": "taken Subhadip-Paul2006 | Disconnect confirmation shows the watch count of a different app | 2"
+  "state": "closed | Disconnect confirmation shows the watch count of a different app | 2"
  },
  "lupa-web#30": {
   "at": [
@@ -839,7 +839,7 @@
    "C0CS037KBHU",
    "1797305130.899089"
   ],
-  "state": "open | fix: count watches for the selected disconnect instance | 2"
+  "state": "merged | fix: count watches for the selected disconnect instance | 2"
  },
  "lupa-web#39": {
   "at": [
@@ -898,7 +898,7 @@
    "C0CS037KBHU",
    "1797330255.252319"
   ],
-  "state": "open | fix: mark per-app retention days as Later | 2"
+  "state": "merged | fix: mark per-app retention days as Later | 2"
  },
  "lupa-web#5": {
   "state": "free Issue | Later: compare any two runs, This run in words, Caused by request | 2"
