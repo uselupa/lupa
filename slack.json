@@ -355,6 +355,13 @@
   ],
   "state": "free Bug | lupa run says nothing when the key is wrong or the server does not answer | 2"
  },
+ "lupa-agent-python#7": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038244.516399"
+  ],
+  "state": "free Bug | Calls made while the program starts are not captured | 2"
+ },
  "lupa-examples#6": {
   "at": [
    "C0CRVQY9VEF",
@@ -687,6 +694,13 @@
   ],
   "state": "free Bug | The web screen inside the server is older than lupa-web | 2"
  },
+ "lupa-server#73": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038246.951089"
+  ],
+  "state": "free Bug | Command line: no --help, and wrong options are ignored or end in a stack trace | 2"
+ },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
  },
@@ -1006,6 +1020,13 @@
    "1798038134.611669"
   ],
   "state": "free Bug | All watches at 768 px prints text one letter per line | 2"
+ },
+ "lupa-web#52": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038245.732229"
+  ],
+  "state": "free Bug | A watch on a comment or a declaration moves to another line without a word | 2"
  },
  "lupa-web#6": {
   "state": "free Issue | Replay result lines Fixed, Still wrong and Diverged were not checked in the browser by PO | 2"
