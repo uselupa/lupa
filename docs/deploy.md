@@ -84,9 +84,16 @@ server {
     server_name lupa.internal.example;
     ssl_certificate     /etc/ssl/lupa.crt;
     ssl_certificate_key /etc/ssl/lupa.key;
-    location / { proxy_pass http://127.0.0.1:7400; }
+    location / {
+        proxy_pass http://127.0.0.1:7400;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
 }
 ```
+
+Start the server with `--trust-proxy 127.0.0.1` (the address the proxy connects from). Wrong passwords
+are counted per address, and without this everyone behind the proxy shares one: a stranger who keeps
+guessing could lock your colleagues out.
 
 ## 5. Data and backup
 
@@ -99,7 +106,7 @@ Everything is in the data directory as plain text, one JSON object per line:
 | `requests.jsonl` | Web requests that applications reported. Kept 5 days by default (`--request-days`, or set by an administrator on the Requests screen), newest 50,000 (`--keep-requests`). |
 | `request-settings.jsonl` | Days requests are kept, and which applications have request storing switched off. |
 | `masking-settings.jsonl` | The names whose values are hidden, as set on the Settings page. Starts empty. |
-| `audit.jsonl` | Who created, removed and read what. Only ever appended. |
+| `audit.jsonl` | Who created, removed and read what. The server keeps the newest 100,000 entries (`--keep-audit`) and drops older ones. |
 | `accounts.jsonl` | People of the web screen, with password hashes. Keep it private. |
 
 Copying the directory is a complete backup. The server keeps the latest 5,000 events and 2,000

@@ -429,7 +429,11 @@ More that the server does:
 - Agents tell the server the names of the application's own loaded classes, and the web screen
   offers them while you type. Only names are sent.
 - `--keep-events 100000` is how many captured events stay on disk; older ones are dropped. The
-  audit log is never trimmed.
+  audit log keeps the newest 100,000 entries (`--keep-audit`).
+- Starting a watch that you already have running (same lines, condition, expressions and instances)
+  gives you the running one back instead of a second copy.
+- When no copy of the application is connected, its watches say so and go on by themselves when it is
+  back. Their time keeps running meanwhile.
 - The web screen can filter what was captured, and copies a card's
   captures as text.
 - Requests: an agent in a servlet application (javax or jakarta) reports every request it serves:
@@ -441,7 +445,11 @@ More that the server does:
   change an application can stop storing for it on the Requests screen; what was stored stays until it
   is old enough. Reading requests is written to the history.
 - Passwords are stored as salted PBKDF2 hashes in `accounts.jsonl`. A session lasts twelve hours;
-  five wrong passwords in a row lock a name for a minute.
+  five wrong passwords in a row lock a name for a minute, for the address they came from. Behind a
+  reverse proxy, name the proxy with `--trust-proxy 10.0.0.5` (or a range such as `10.1.0.0/16`, several
+  separated by commas; or `LUPA_TRUST_PROXY`). The server then takes the client's address from the last
+  entry that a trusted proxy added to `X-Forwarded-For`. Without the setting, and from anyone who is not a
+  trusted proxy, the header is ignored.
 - A session survives a restart of the server. `sessions.jsonl` keeps the SHA-256 of each session
   token, never the token.
 - Which version is running: the agent reports the commit the application was built from, taken from

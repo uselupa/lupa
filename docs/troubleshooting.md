@@ -61,3 +61,15 @@ shell or service environment, check `java -version` and
 `java --list-modules | grep '^jdk\.attach@'`. Then restart the affected Lupa process and retry
 Connect. If startup instrumentation suits your setup instead, see
 [Running the agent](../README.md#running-the-agent).
+
+## A watch says that the method is running now
+
+The JVM goes on running the old code in a call that has already started, so a watch cannot reach into it.
+This matters for loops that never end: `main`, a queue consumer, the `run()` of a thread. The watch says
+"the method ... is running now; the watch starts at its next call" and captures nothing until then.
+
+Watch a line in a method that the loop calls: every call of that method is a new one. If the work is
+written directly in the loop, moving it into a method of its own makes it possible to watch. Starting the
+application again does not help when the loop begins as soon as its class is loaded.
+
+Python is not affected. Virtual threads are not checked, so such a watch there only stays silent.
