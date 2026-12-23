@@ -141,7 +141,7 @@
   "state": "closed | Add a HEALTHCHECK to the server image | 2"
  },
  "lupa#45": {
-  "state": "free Ideaserver | Export Prometheus metrics from the server | 2"
+  "state": "closed | Export Prometheus metrics from the server | 2"
  },
  "lupa#46": {
   "state": "free Ideaserver | Tell someone when a watch catches something | 2"
@@ -723,7 +723,7 @@
    "C0CRVQY9VEF",
    "1797236173.119029"
   ],
-  "state": "free Issue | Python programs: wording and value tree not checked | 2"
+  "state": "closed | Python programs: wording and value tree not checked | 2"
  },
  "lupa-web#21": {
   "at": [
