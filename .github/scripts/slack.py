@@ -1,5 +1,5 @@
 """Shows issues and pull requests in Slack as cards that stay up to date, and congratulates everyone on
-their first merged pull request. Run by .github/workflows/community.yml.
+their first merged pull request. Run by .github/workflows/cicd.yml.
 
   slack.py FILE             posts and updates cards. FILE remembers which card belongs to which issue
   slack.py FILE --dry-run   prints the cards and changes nothing

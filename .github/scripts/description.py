@@ -1,4 +1,4 @@
-"""Holds a pull request until three things are there. Run by .github/workflows/community.yml
+"""Holds a pull request until three things are there. Run by .github/workflows/cicd.yml
 of every Lupa repository.
 
   description.py OWNER/REPO [--dry-run]

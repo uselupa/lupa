@@ -1,4 +1,4 @@
-"""Looks after contributors. Run by .github/workflows/community.yml.
+"""Looks after contributors. Run by .github/workflows/cicd.yml.
 
   community.py draw DIR   a card for everyone with a merged pull request, and the wall of contributors
   community.py act        assigns issues to the people whose open pull request closes them, and thanks
