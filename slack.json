@@ -322,6 +322,20 @@
   ],
   "state": "open | A captured variable of an anonymous class is not shown | 2"
  },
+ "lupa-agent-java#15": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038311.691709"
+  ],
+  "state": "free Bug | The lupa command: stray text in --help, raw shell errors, and login accepts a wrong key | 2"
+ },
+ "lupa-agent-java#16": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038312.875599"
+  ],
+  "state": "free Bug | Lists and maps are shown as List12, ListN and Map1 | 2"
+ },
  "lupa-agent-java#7": {
   "state": "free Bugjava agent | A line inside a finally block is not reported when the block runs after an exception | 2"
  },
@@ -361,6 +375,13 @@
    "1798038244.516399"
   ],
   "state": "free Bug | Calls made while the program starts are not captured | 2"
+ },
+ "lupa-agent-python#8": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038314.137789"
+  ],
+  "state": "free Bug | A file with a lambda is reported as \"this file differs from what is running\" | 2"
  },
  "lupa-examples#6": {
   "at": [
@@ -724,6 +745,13 @@
    "1797121471.772999"
   ],
   "state": "closed | Fix web keyboard accessibility, focus, and contrast | 2"
+ },
+ "lupa-spring-boot-starter#9": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038315.352669"
+  ],
+  "state": "free Bug | The log says \"Lupa is off\" although Lupa is connected | 2"
  },
  "lupa-web#10": {
   "at": [
