@@ -278,6 +278,13 @@
  "lupa#7": {
   "state": "closed | Show what a condition evaluated to on each run | 2"
  },
+ "lupa#70": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798037982.365069"
+  ],
+  "state": "free Guide | The Python guides start the server without --sources, so no code is shown | 2"
+ },
  "lupa#8": {
   "state": "closed | Guide: try Lupa on a FastAPI app | 2"
  },
