@@ -75,7 +75,7 @@
   "state": "closed | Turn on secret scanning and push protection | 2"
  },
  "lupa#29": {
-  "state": "taken Subhadip-Paul2006 | The agent cannot load on Java 8 and 11 | 2"
+  "state": "closed | The agent cannot load on Java 8 and 11 | 2"
  },
  "lupa#30": {
   "state": "taken Subhadip-Paul2006 | The Spring Boot starter supports Spring Boot 3 only | 2"
@@ -253,7 +253,7 @@
    "C0CS037KBHU",
    "1797695092.269959"
   ],
-  "state": "open | Document the Java 17 minimum for the agent | 2"
+  "state": "merged | Document the Java 17 minimum for the agent | 2"
  },
  "lupa#68": {
   "at": [
