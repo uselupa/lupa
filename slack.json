@@ -645,6 +645,13 @@
   ],
   "state": "merged | Reject account names differing only by case | 2"
  },
+ "lupa-server#69": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038045.596229"
+  ],
+  "state": "free Bug | After the application reloads, a watch stays on old line numbers and shows old values on new code | 2"
+ },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
  },
@@ -941,8 +948,22 @@
   ],
   "state": "free Bug | A failed request points to HttpServlet line 564 instead of the line of the application | 2"
  },
+ "lupa-web#49": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038043.100659"
+  ],
+  "state": "free Bug | Opening a class jumps back to another application that has a watch on it | 2"
+ },
  "lupa-web#5": {
   "state": "free Issue | Later: compare any two runs, This run in words, Caused by request | 2"
+ },
+ "lupa-web#50": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038044.350569"
+  ],
+  "state": "free Bug | The address of a class does not say which application | 2"
  },
  "lupa-web#6": {
   "state": "free Issue | Replay result lines Fixed, Still wrong and Diverged were not checked in the browser by PO | 2"
