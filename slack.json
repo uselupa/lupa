@@ -743,6 +743,13 @@
   ],
   "state": "free Bug | An account can take the name of a person given with --user | 2"
  },
+ "lupa-server#77": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038400.346249"
+  ],
+  "state": "free Bug | A source file added after the server started is not found | 2"
+ },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
  },
@@ -1098,8 +1105,43 @@
   ],
   "state": "free Bug | \"Line 61 ran 1 time in this run\" for a line that ran 4 times | 2"
  },
+ "lupa-web#56": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038394.474139"
+  ],
+  "state": "free Bug | A watch that could not start later says that nothing reached the line | 2"
+ },
+ "lupa-web#57": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038395.645559"
+  ],
+  "state": "free Issue | Phone width: the Menu and Watches buttons have no name for a screen reader | 2"
+ },
+ "lupa-web#58": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038396.824599"
+  ],
+  "state": "free Bug | People page: empty \"Can\" column, and the Role list looks like a text box | 2"
+ },
+ "lupa-web#59": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038397.999919"
+  ],
+  "state": "free Bug | The Connect page tells uvicorn and gunicorn users to run \"python app.py\" | 2"
+ },
  "lupa-web#6": {
   "state": "free Issue | Replay result lines Fixed, Still wrong and Diverged were not checked in the browser by PO | 2"
+ },
+ "lupa-web#60": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038399.177999"
+  ],
+  "state": "free Bug | Small leftovers on the screen that confuse a new user | 2"
  },
  "lupa-web#7": {
   "state": "closed | Test harness: sign-in step is flaky and cannot make an account that is not first run | 2"
