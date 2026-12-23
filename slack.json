@@ -510,7 +510,7 @@
    "C0CRVQY9VEF",
    "1797170339.405779"
   ],
-  "state": "taken Mustikx | The watch row says 215 lines captured while the run list says 27 runs | 2"
+  "state": "closed | The watch row says 215 lines captured while the run list says 27 runs | 2"
  },
  "lupa-server#45": {
   "at": [
@@ -654,7 +654,7 @@
    "C0CRVQY9VEF",
    "1797214770.961739"
   ],
-  "state": "taken Subhadip-Paul2006 | Smallest text is 12 to 13 px | 2"
+  "state": "closed | Smallest text is 12 to 13 px | 2"
  },
  "lupa-web#14": {
   "at": [
@@ -752,7 +752,7 @@
    "C0CRVQY9VEF",
    "1797275292.410429"
   ],
-  "state": "free Issue | Search box is slow and misses packages and methods on a big app | 2"
+  "state": "closed | Search box is slow and misses packages and methods on a big app | 2"
  },
  "lupa-web#27": {
   "at": [
@@ -766,7 +766,7 @@
    "C0CRVQY9VEF",
    "1797275322.496939"
   ],
-  "state": "taken Subhadip-Paul2006 | The code rail shows only 12 watches and no grouping | 2"
+  "state": "closed | The code rail shows only 12 watches and no grouping | 2"
  },
  "lupa-web#29": {
   "at": [
