@@ -927,6 +927,20 @@
   ],
   "state": "merged | fix: mark per-app retention days as Later | 2"
  },
+ "lupa-web#47": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038012.381369"
+  ],
+  "state": "free Bug | Lambdas that ran are labelled \"lambda not called\" | 2"
+ },
+ "lupa-web#48": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038013.644539"
+  ],
+  "state": "free Bug | A failed request points to HttpServlet line 564 instead of the line of the application | 2"
+ },
  "lupa-web#5": {
   "state": "free Issue | Later: compare any two runs, This run in words, Caused by request | 2"
  },
