@@ -159,7 +159,7 @@
   "state": "merged | Install the Lupa launcher with Homebrew | 2"
  },
  "lupa#51": {
-  "state": "free Issueserver | Sign-in lockout: count wrong passwords per client behind a reverse proxy | 2"
+  "state": "closed | Sign-in lockout: count wrong passwords per client behind a reverse proxy | 2"
  },
  "lupa#52": {
   "state": "closed | Release: open a pull request for the README and Homebrew update instead of leaving a branch | 2"
@@ -299,7 +299,7 @@
   "state": "closed | Guide: try Lupa on a Django app | 2"
  },
  "lupa-agent-java#10": {
-  "state": "free Bug | A watch inside a method that is already running and never returns never captures | 2"
+  "state": "closed | A watch inside a method that is already running and never returns never captures | 2"
  },
  "lupa-agent-java#11": {
   "at": [
@@ -336,8 +336,15 @@
   ],
   "state": "free Bug | Lists and maps are shown as List12, ListN and Map1 | 2"
  },
+ "lupa-agent-java#17": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798041702.011689"
+  ],
+  "state": "free Bug | A watch on a line like \"return new X(a ? b : c)\" is refused by the JVM (VerifyError) | 2"
+ },
  "lupa-agent-java#7": {
-  "state": "free Bugjava agent | A line inside a finally block is not reported when the block runs after an exception | 2"
+  "state": "closed | A line inside a finally block is not reported when the block runs after an exception | 2"
  },
  "lupa-agent-java#8": {
   "state": "free Ideajava agent | A captured variable of an anonymous class is not shown | 2"
@@ -398,7 +405,7 @@
   "state": "merged | Add flask-demo for the Flask guide | 2"
  },
  "lupa-server#10": {
-  "state": "free Bugserver | Reading events fills the audit log and memory without limit | 2"
+  "state": "closed | Reading events fills the audit log and memory without limit | 2"
  },
  "lupa-server#11": {
   "at": [
@@ -438,7 +445,7 @@
   "state": "closed | The \"1 running\" chip in the top bar is unclear | 2"
  },
  "lupa-server#18": {
-  "state": "free Bugserver | Class search finds nothing after the server restarts | 2"
+  "state": "closed | Class search finds nothing after the server restarts | 2"
  },
  "lupa-server#19": {
   "state": "free Ideaserver | The condition of a watch cannot call methods or use string methods | 2"
@@ -459,7 +466,7 @@
   "state": "closed | Read-only users are told to do things they cannot do, and the Connect page message goes in a circle | 2"
  },
  "lupa-server#25": {
-  "state": "free Bug | Watching a line that is already watched creates a second identical watch | 2"
+  "state": "closed | Watching a line that is already watched creates a second identical watch | 2"
  },
  "lupa-server#26": {
   "state": "closed | Watching a line that is already watched creates a second identical watch | 2"
@@ -579,7 +586,7 @@
    "C0CRVQY9VEF",
    "1797170340.717499"
   ],
-  "state": "free Bug | Opening a class that has an active watch shows no values until the watch is clicked | 2"
+  "state": "closed | Opening a class that has an active watch shows no values until the watch is clicked | 2"
  },
  "lupa-server#46": {
   "at": [
@@ -635,7 +642,7 @@
   "state": "free Issue | Request storage days are one global number; no per-app days | 2"
  },
  "lupa-server#57": {
-  "state": "free Issue | Watches keep status ACTIVE while no agent is online, and their expiry keeps running while disconnected | 2"
+  "state": "closed | Watches keep status ACTIVE while no agent is online, and their expiry keeps running while disconnected | 2"
  },
  "lupa-server#58": {
   "state": "free Issue | GET /discover answers 403 for people who can only look | 2"
