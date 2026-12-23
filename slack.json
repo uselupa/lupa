@@ -517,7 +517,7 @@
    "C0CRVQY9VEF",
    "1797170340.717499"
   ],
-  "state": "taken Mustikx | Opening a class that has an active watch shows no values until the watch is clicked | 2"
+  "state": "free Bug | Opening a class that has an active watch shows no values until the watch is clicked | 2"
  },
  "lupa-server#46": {
   "at": [
@@ -759,7 +759,7 @@
    "C0CRVQY9VEF",
    "1797275293.683189"
   ],
-  "state": "taken Subhadip-Paul2006 | All watches is hard to use with 100 or more watches | 2"
+  "state": "free Issue | All watches is hard to use with 100 or more watches | 2"
  },
  "lupa-web#28": {
   "at": [
