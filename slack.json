@@ -602,14 +602,14 @@
    "C0CS037KBHU",
    "1797274184.350719"
   ],
-  "state": "closed | fix: ensure consistent watch timestamps and TTL persistence (#64) | 2"
+  "state": "open | fix: ensure consistent watch timestamps and TTL persistence (#64) | 2"
  },
  "lupa-server#65": {
   "at": [
    "C0CS037KBHU",
    "1797274292.854889"
   ],
-  "state": "closed | fix: validate exact web and Tauri desktop origins and strengthen CORS security (#65) | 2"
+  "state": "open | fix: validate exact web and Tauri desktop origins and strengthen CORS security (#65) | 2"
  },
  "lupa-server#67": {
   "at": [
