@@ -239,7 +239,7 @@
    "C0CRVQY9VEF",
    "1797186075.431559"
   ],
-  "state": "taken Subhadip-Paul2006 | Server: keep the start time of a watch | 2"
+  "state": "closed | Server: keep the start time of a watch | 2"
  },
  "lupa#65": {
   "at": [
@@ -602,7 +602,7 @@
    "C0CS037KBHU",
    "1797274184.350719"
   ],
-  "state": "open | fix: ensure consistent watch timestamps and TTL persistence (#64) | 2"
+  "state": "merged | fix: ensure consistent watch timestamps and TTL persistence (#64) | 2"
  },
  "lupa-server#65": {
   "at": [
