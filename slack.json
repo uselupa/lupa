@@ -652,6 +652,27 @@
   ],
   "state": "free Bug | After the application reloads, a watch stays on old line numbers and shows old values on new code | 2"
  },
+ "lupa-server#70": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038073.970139"
+  ],
+  "state": "free Bug | History does not record sign-ins, wrong passwords and lock-outs | 2"
+ },
+ "lupa-server#71": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038075.226539"
+  ],
+  "state": "free Bug | Data files with password hashes and captured values are readable by every user of the machine | 2"
+ },
+ "lupa-server#72": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038076.487119"
+  ],
+  "state": "free Bug | The web screen inside the server is older than lupa-web | 2"
+ },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
  },
