@@ -285,6 +285,13 @@
   ],
   "state": "free Guide | The Python guides start the server without --sources, so no code is shown | 2"
  },
+ "lupa#71": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038133.376349"
+  ],
+  "state": "free Guide | README and guides do not match the screen and the commands | 2"
+ },
  "lupa#8": {
   "state": "closed | Guide: try Lupa on a FastAPI app | 2"
  },
@@ -340,6 +347,13 @@
    "1797722078.452109"
   ],
   "state": "open | A lambda body is not marked as a lambda in the report | 2"
+ },
+ "lupa-agent-python#6": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038132.121789"
+  ],
+  "state": "free Bug | lupa run says nothing when the key is wrong or the server does not answer | 2"
  },
  "lupa-examples#6": {
   "at": [
@@ -985,6 +999,13 @@
    "1798038044.350569"
   ],
   "state": "free Bug | The address of a class does not say which application | 2"
+ },
+ "lupa-web#51": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038134.611669"
+  ],
+  "state": "free Bug | All watches at 768 px prints text one letter per line | 2"
  },
  "lupa-web#6": {
   "state": "free Issue | Replay result lines Fixed, Still wrong and Diverged were not checked in the browser by PO | 2"
