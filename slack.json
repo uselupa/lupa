@@ -618,6 +618,13 @@
   ],
   "state": "open | A user given with an empty application list sees no application | 2"
  },
+ "lupa-server#68": {
+  "at": [
+   "C0CS037KBHU",
+   "1798029484.553509"
+  ],
+  "state": "open | Reject account names differing only by case | 2"
+ },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
  },
