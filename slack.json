@@ -736,6 +736,13 @@
   ],
   "state": "free Bug | GET /source and GET /describe without parameters answer \"you are not allowed\" to an administrator | 2"
  },
+ "lupa-server#76": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038356.620319"
+  ],
+  "state": "free Bug | An account can take the name of a person given with --user | 2"
+ },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
  },
@@ -1069,6 +1076,27 @@
    "1798038245.732229"
   ],
   "state": "free Bug | A watch on a comment or a declaration moves to another line without a word | 2"
+ },
+ "lupa-web#53": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038357.861689"
+  ],
+  "state": "free Bug | Two instances on one machine cannot be told apart | 2"
+ },
+ "lupa-web#54": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038359.122069"
+  ],
+  "state": "free Bug | The same watch is counted in \"line hits\" and then in \"runs\" | 2"
+ },
+ "lupa-web#55": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038360.397579"
+  ],
+  "state": "free Bug | \"Line 61 ran 1 time in this run\" for a line that ran 4 times | 2"
  },
  "lupa-web#6": {
   "state": "free Issue | Replay result lines Fixed, Still wrong and Diverged were not checked in the browser by PO | 2"
