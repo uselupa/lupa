@@ -832,7 +832,7 @@
    "C0CS037KBHU",
    "1797305132.144999"
   ],
-  "state": "open | fix: show Python\u2019s cutoff marker for Unicode text | 2"
+  "state": "merged | fix: show Python\u2019s cutoff marker for Unicode text | 2"
  },
  "lupa-web#38": {
   "at": [
@@ -856,7 +856,7 @@
    "C0CS037KBHU",
    "1797305163.539279"
   ],
-  "state": "open | test: isolate fixture sign-in and concurrent Vite runs | 2"
+  "state": "merged | test: isolate fixture sign-in and concurrent Vite runs | 2"
  },
  "lupa-web#41": {
   "at": [
@@ -907,7 +907,7 @@
   "state": "free Issue | Replay result lines Fixed, Still wrong and Diverged were not checked in the browser by PO | 2"
  },
  "lupa-web#7": {
-  "state": "taken Subhadip-Paul2006 | Test harness: sign-in step is flaky and cannot make an account that is not first run | 2"
+  "state": "closed | Test harness: sign-in step is flaky and cannot make an account that is not first run | 2"
  },
  "lupa-web#8": {
   "state": "free Issue | Small accessibility and polish items from PO round 3 | 2"
