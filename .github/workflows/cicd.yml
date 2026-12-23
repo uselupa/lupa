@@ -1,4 +1,6 @@
-# One pipeline for Lupa.
+# The one pipeline of this repository. Every Lupa repository has the same file name, the same name and the same flow:
+#   Checks -> Build, check -> publish (release tags only)
+# Checks looks at the workflow files, the links in the guides and the Kubernetes manifests in them.
 #   Every push to main and every pull request: build every part from its own repository and run
 #   every cross-component check.
 #   A tag like v0.39.0: the same build and checks on the matching tags of every repository, then
@@ -11,6 +13,7 @@ on:
     branches: [main]
     tags: ["v*"]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -27,12 +30,40 @@ concurrency:
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/v') }}
 
 jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      homebrew: ${{ steps.changed.outputs.homebrew }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - uses: ./.github/actions/checks # the other Lupa repositories use the same action
+      - name: Does this change the Homebrew formula?
+        id: changed
+        if: ${{ !cancelled() }}
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ "$IS_RELEASE" = true ]; then exit 0; fi
+          if ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then echo "homebrew=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if git diff --name-only "$BASE...HEAD" | grep -qE '^(Formula/|scripts/.*homebrew|\.github/workflows/cicd\.yml$)'; then echo "homebrew=true" >> "$GITHUB_OUTPUT"; fi
+
   build-check-release:
     name: Build, check${{ startsWith(github.ref, 'refs/tags/v') && ', release' || '' }}
+    needs: checks
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     outputs:
       released: ${{ steps.released.outputs.released }}
     steps:
+      # A skipped job counts as passed in the rules of main, so this one runs and fails instead.
+      - name: Stop when the checks failed
+        if: needs.checks.result != 'success'
+        run: exit 1
       # ---------- Sources ----------
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
@@ -128,6 +159,30 @@ jobs:
         id: released
         if: env.IS_RELEASE == 'true'
         run: echo "released=true" >> "$GITHUB_OUTPUT"
+
+  # Only when the formula or its scripts change.
+  homebrew-install:
+    name: Homebrew install
+    needs: checks
+    if: needs.checks.outputs.homebrew == 'true'
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check release formula updates
+        run: python3 scripts/test-homebrew.py
+      - uses: Homebrew/actions/setup-homebrew@9938643fc0d849caeb9950072e7d54294e160eb2
+      - name: Install from the checked-out tap
+        run: |
+          brew tap --custom-remote uselupa/lupa "$GITHUB_WORKSPACE"
+          brew style --formula uselupa/lupa/lupa
+          brew install uselupa/lupa/lupa
+          brew test uselupa/lupa/lupa
+          lupa --version
 
   # Publishes the server Docker image to GHCR, for amd64 and arm64.
   # Its own job: a failure here must not block the GitHub release, Maven Central or the jobs below.

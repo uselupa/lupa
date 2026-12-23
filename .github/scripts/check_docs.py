@@ -1,4 +1,4 @@
-"""Checks the guides of the repository it is started in. Run by .github/workflows/checks.yml.
+"""Checks the guides of the repository it is started in. Run by .github/actions/checks.
 
   check_docs.py links         every link to a file here, or to a file or folder in a Lupa repository, leads somewhere
   check_docs.py manifests DIR writes the Kubernetes manifests found in the guides to DIR, one file for each"""

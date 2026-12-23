@@ -1,5 +1,5 @@
 """Draws docs/img/stats.svg: Lupa's live status strip (release, build, stars, license, languages).
-Run by .github/workflows/stats.yml; reads the values from the GitHub API with the workflow's token."""
+Run by .github/workflows/community.yml; reads the values from the GitHub API with the workflow's token."""
 import json, os, sys, urllib.request
 
 WORD_FOX = 'M13.5 0.96 34.29 26.95C34.47 27.17 34.68 27.36 34.92 27.51L44.45 33.58C45.28 34.11 46.36 34.11 47.19 33.58L56.72 27.51C56.96 27.36 57.17 27.17 57.35 26.95L78.14 0.96C79.51 -0.75 82.26 -0.06 82.66 2.1L91.6 51.29C91.78 52.26 91.38 53.25 90.58 53.82L62.55 74.12C62.32 74.29 62.12 74.5 61.95 74.73L47.92 94.9C46.9 96.37 44.74 96.37 43.72 94.9L29.69 74.73C29.52 74.5 29.32 74.29 29.09 74.12L1.06 53.82C0.26 53.25 -0.13 52.26 0.04 51.29L8.98 2.1C9.38 -0.06 12.13 -0.75 13.5 0.96ZM70.64 48.08 54.68 55.68C53.8 56.1 53.95 57.4 54.91 57.6L65.54 59.88C65.99 59.98 66.44 59.77 66.66 59.37L71.98 49.49C72.45 48.62 71.53 47.66 70.64 48.08ZM21 48.08C20.11 47.66 19.19 48.62 19.66 49.49L24.98 59.37C25.2 59.77 25.65 59.98 26.1 59.88L36.73 57.6C37.69 57.4 37.84 56.1 36.96 55.68Z'
