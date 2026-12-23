@@ -268,6 +268,13 @@
   ],
   "state": "merged | Document Spring Boot starter compatibility | 2"
  },
+ "lupa#69": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798037952.662559"
+  ],
+  "state": "free Bug | Calls that run at the same time are mixed into one run | 2"
+ },
  "lupa#7": {
   "state": "closed | Show what a condition evaluated to on each run | 2"
  },
@@ -359,7 +366,7 @@
   "state": "free Good first issueserver | Names that differ only by letter case are different accounts | 2"
  },
  "lupa-server#13": {
-  "state": "free Ideaserver | No limit on the number of watches in an application | 2"
+  "state": "closed | No limit on the number of watches in an application | 2"
  },
  "lupa-server#14": {
   "state": "closed | The top bar and page overflow on a phone-sized screen | 2"
