@@ -701,6 +701,20 @@
   ],
   "state": "free Bug | Command line: no --help, and wrong options are ignored or end in a stack trace | 2"
  },
+ "lupa-server#74": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038275.222719"
+  ],
+  "state": "free Bug | History does not say which hidden names changed, and shows internal codes | 2"
+ },
+ "lupa-server#75": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798038276.407659"
+  ],
+  "state": "free Bug | GET /source and GET /describe without parameters answer \"you are not allowed\" to an administrator | 2"
+ },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
  },
