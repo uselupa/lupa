@@ -81,7 +81,7 @@
   "state": "closed | The Spring Boot starter supports Spring Boot 3 only | 2"
  },
  "lupa#31": {
-  "state": "free Ideapython agent | The Python agent needs Python 3.12 or newer | 2"
+  "state": "closed | The Python agent needs Python 3.12 or newer | 2"
  },
  "lupa#32": {
   "state": "free Ideabuild and release | Run the checks on macOS and Windows as well | 2"
