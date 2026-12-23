@@ -1,4 +1,10 @@
 {
+ "contributor CHIRANTHAN610": {
+  "at": [
+   "C0CSTH2DPS4",
+   "1798037825.226659"
+  ]
+ },
  "contributor Subhadip-Paul2006": {
   "at": [
    "C0CSTH2DPS4",
@@ -623,7 +629,7 @@
    "C0CS037KBHU",
    "1798029484.553509"
   ],
-  "state": "open | Reject account names differing only by case | 2"
+  "state": "merged | Reject account names differing only by case | 2"
  },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
