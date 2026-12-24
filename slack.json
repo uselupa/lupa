@@ -374,7 +374,7 @@
    "C0CRVQY9VEF",
    "1798038132.121789"
   ],
-  "state": "free Bug | lupa run says nothing when the key is wrong or the server does not answer | 2"
+  "state": "closed | lupa run says nothing when the key is wrong or the server does not answer | 2"
  },
  "lupa-agent-python#7": {
   "at": [
@@ -699,21 +699,21 @@
    "C0CRVQY9VEF",
    "1798038045.596229"
   ],
-  "state": "free Bug | After the application reloads, a watch stays on old line numbers and shows old values on new code | 2"
+  "state": "closed | After the application reloads, a watch stays on old line numbers and shows old values on new code | 2"
  },
  "lupa-server#70": {
   "at": [
    "C0CRVQY9VEF",
    "1798038073.970139"
   ],
-  "state": "free Bug | History does not record sign-ins, wrong passwords and lock-outs | 2"
+  "state": "closed | History does not record sign-ins, wrong passwords and lock-outs | 2"
  },
  "lupa-server#71": {
   "at": [
    "C0CRVQY9VEF",
    "1798038075.226539"
   ],
-  "state": "free Bug | Data files with password hashes and captured values are readable by every user of the machine | 2"
+  "state": "closed | Data files with password hashes and captured values are readable by every user of the machine | 2"
  },
  "lupa-server#72": {
   "at": [
@@ -762,7 +762,7 @@
    "C0CRVQY9VEF",
    "1798099727.328319"
   ],
-  "state": "free Bug | POST /settings/masking with {} clears the whole list of hidden names | 2"
+  "state": "closed | POST /settings/masking with {} clears the whole list of hidden names | 2"
  },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
