@@ -207,7 +207,7 @@
    "C0CRVQY9VEF",
    "1797186045.459009"
   ],
-  "state": "free Issue | Web: show a ? mark and legend for lines Lupa is not sure about | 2"
+  "state": "closed | Web: show a ? mark and legend for lines Lupa is not sure about | 2"
  },
  "lupa#6": {
   "state": "closed | check-starter.sh fails on macOS because wc -l pads its output | 2"
@@ -756,6 +756,13 @@
    "1798038400.346249"
   ],
   "state": "free Bug | A source file added after the server started is not found | 2"
+ },
+ "lupa-server#78": {
+  "at": [
+   "C0CRVQY9VEF",
+   "1798099727.328319"
+  ],
+  "state": "free Bug | POST /settings/masking with {} clears the whole list of hidden names | 2"
  },
  "lupa-server#8": {
   "state": "merged | Add a health check to the server image | 2"
