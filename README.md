@@ -648,7 +648,7 @@ and no start command to change:
 <dependency>
   <groupId>io.github.uselupa</groupId>
   <artifactId>lupa-spring-boot-starter</artifactId>
-  <version>0.41.1</version>
+  <version>0.42.0</version>
 </dependency>
 ```
 
