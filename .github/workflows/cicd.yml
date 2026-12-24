@@ -121,6 +121,8 @@ jobs:
           ./scripts/check-requests.sh
       - name: Send a request again
         run: ./scripts/check-replay.sh
+      - name: Calls at the same time are separate runs
+        run: ./scripts/check-runs.sh
       - name: Trace one request
         run: ./scripts/check-trace.sh
       - name: Test data from stored requests
