@@ -378,7 +378,10 @@ How it fits together:
 - Values are masked on the agent before they are sent. The server stores what it receives.
 - Every probe has a lifetime on the server too. An instance that starts later receives only probes
   that are still alive, with the time they have left.
-- Reading captured values is written to the audit log, like creating and removing probes.
+- Reading captured values is written to the audit log, like creating and removing probes. So are
+  sign-ins, with the address they came from: the ones that worked, the refused and the locked out.
+- A watch belongs to the code it was set on. When the application comes back with other code on those
+  lines, the watch ends and says so, instead of showing values on lines they do not belong to.
 - The server keeps its data as plain files, one JSON object per line, in `lupa-data/`. It needs
   nothing but a JDK.
 
@@ -400,8 +403,8 @@ The class is the surface. You open a class, see its source, and put a watch on i
 - Instances, History and People are behind the button at the top right.
 
 To show source, start the server with `--sources /path/to/checkout` (several folders separated by
-commas, or the LUPA_SOURCES environment variable). The server only reads `.java` files under those
-folders. The screen compares the file with what the running application reports and says when the
+commas, or the LUPA_SOURCES environment variable). The server only reads `.java` and `.py` files
+under those folders. The screen compares the file with what the running application reports and says when the
 two do not match, which usually means the checkout is at another commit than the one deployed.
 Without `--sources` the screen still works, with line numbers and method names instead of code.
 

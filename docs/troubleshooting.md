@@ -20,7 +20,8 @@ environment. See [Trying Lupa](try-it.md#2-connect-your-application) and
 
 ## The agent key is refused (HTTP 401)
 
-**What you see:** The host agent reports `the server refused the agent key`.
+**What you see:** The host agent reports `the server refused the agent key`, or a program says
+`the server at ... does not accept this agent key`.
 
 **Why:** The key the agent sent doesn't match the one configured on the server it reached.
 The agent key is different from the initial web setup code and from a person's API token.
@@ -34,7 +35,8 @@ See [People and tokens](deploy.md#2-people-and-tokens) and
 
 ## Connection refused or the connection times out
 
-**What you see:** The agent reports `Connection refused`, or retries after a timeout.
+**What you see:** The agent reports `nothing answers at ...` or `Connection refused`, or retries
+after a timeout.
 
 **Why:** The agent's environment can't reach the configured address. The server may be stopped,
 bound only to loopback, or behind a firewall. In a container, `127.0.0.1` points to that container,

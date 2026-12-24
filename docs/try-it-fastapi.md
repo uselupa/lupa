@@ -11,9 +11,15 @@ You need Python 3.12 or newer, a JDK 17 or newer for the server, and the package
 
 ## 1. Start the server
 
+Get the example first, so that the server can show its code:
+
 ```bash
-java -jar lupa-server.jar
+git clone https://github.com/uselupa/lupa-examples
+java -jar lupa-server.jar --sources lupa-examples/fastapi-demo
 ```
+
+`--sources` is the folder with the code of your application. Without it Lupa works too, but shows
+line numbers and function names instead of the code.
 
 It prints a setup code and the line that connects an application, with its key. Open
 http://127.0.0.1:7400 in a browser and create your account with the setup code.
@@ -24,7 +30,6 @@ Before you capture anything, open Settings and list the names to hide (`password
 ## 2. Start the service through Lupa
 
 ```bash
-git clone https://github.com/uselupa/lupa-examples
 cd lupa-examples/fastapi-demo
 pip install fastapi uvicorn
 
@@ -70,7 +75,8 @@ function it passed through, including `code="WELC0ME5"`: a zero instead of an O.
 ## On your own FastAPI app
 
 Put `lupa run` in front of the command you already start it with (`uvicorn`, `gunicorn -k
-uvicorn.workers.UvicornWorker`, `fastapi run`). Search for the module of your router instead of
+uvicorn.workers.UvicornWorker`, `fastapi run`). Start the
+server with `--sources` and the folder of your code. Search for the module of your router instead of
 `main`. Both `async def` and plain `def` endpoints can be watched. A watch stops after ten minutes
 or after 50 captures on a line, and removing it restores the original code.
 
