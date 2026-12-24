@@ -273,7 +273,7 @@
    "C0CRVQY9VEF",
    "1798037952.662559"
   ],
-  "state": "free Bug | Calls that run at the same time are mixed into one run | 2"
+  "state": "closed | Calls that run at the same time are mixed into one run | 2"
  },
  "lupa#7": {
   "state": "closed | Show what a condition evaluated to on each run | 2"
