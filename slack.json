@@ -630,7 +630,7 @@
   "state": "free Issue | POST /requests/settings ignores perMinute when sent together with slowMs or maxMb | 2"
  },
  "lupa-server#53": {
-  "state": "free Issue | Replay to a read-only target is refused even with confirmWrites:true | 2"
+  "state": "closed | Replay to a read-only target is refused even with confirmWrites:true | 2"
  },
  "lupa-server#54": {
   "state": "free Issue | GET /requests?q=500 returns nothing: no filtering by status number | 2"
@@ -863,7 +863,7 @@
    "C0CRVQY9VEF",
    "1797271157.214849"
   ],
-  "state": "free Issue | Class list on a real application: long names are cut at the end and many rows look the same | 2"
+  "state": "closed | Class list on a real application: long names are cut at the end and many rows look the same | 2"
  },
  "lupa-web#22": {
   "at": [
@@ -1068,7 +1068,7 @@
   "state": "free Bug | Opening a class jumps back to another application that has a watch on it | 2"
  },
  "lupa-web#5": {
-  "state": "free Issue | Later: compare any two runs, This run in words, Caused by request | 2"
+  "state": "closed | Later: compare any two runs, This run in words, Caused by request | 2"
  },
  "lupa-web#50": {
   "at": [
