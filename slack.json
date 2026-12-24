@@ -919,7 +919,7 @@
    "C0CRVQY9VEF",
    "1797275346.901199"
   ],
-  "state": "free Issue | Phone width (390 px): Code title, Back button and watch notes overflow | 2"
+  "state": "closed | Phone width (390 px): Code title, Back button and watch notes overflow | 2"
  },
  "lupa-web#3": {
   "state": "closed | Disconnect confirmation shows the watch count of a different app | 2"
@@ -992,7 +992,7 @@
    "C0CS037KBHU",
    "1797305133.385789"
   ],
-  "state": "open | test: cover the three browser replay outcomes | 2"
+  "state": "merged | test: cover the three browser replay outcomes | 2"
  },
  "lupa-web#4": {
   "state": "free Issue | Values panel: cut after N characters mark not seen on a long text value | 2"
