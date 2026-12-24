@@ -10,6 +10,8 @@ Pull requests are read from every public Lupa repository; only issues in uselupa
 script never runs or checks out anything from a pull request."""
 import base64, json, os, re, sys, urllib.error, urllib.request
 
+from description import NO_ANSWER, freed
+
 ORG, HOME = "uselupa", "uselupa/lupa"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 RAW = f"https://raw.githubusercontent.com/{HOME}/community"
@@ -21,18 +23,18 @@ FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 from stats_svg import FOX
 
 QUERY = """query($org:String!){organization(login:$org){repositories(first:30,privacy:PUBLIC){nodes{nameWithOwner
-pullRequests(first:100,orderBy:{field:CREATED_AT,direction:DESC}){nodes{number title body url state merged mergedAt
+pullRequests(first:100,orderBy:{field:CREATED_AT,direction:DESC}){nodes{number title body url state merged mergedAt labels(first:20){nodes{name}}
 authorAssociation assignees{totalCount} author{login __typename avatarUrl(size:160)}
 closingIssuesReferences(first:10){nodes{number repository{nameWithOwner}}}}}}}}}"""
 
 
-def api(path, data=None, token=TOKEN):
-    req = urllib.request.Request("https://api.github.com/" + path, headers={"Accept": "application/vnd.github+json"},
+def api(path, data=None, token=TOKEN, method=None):
+    req = urllib.request.Request("https://api.github.com/" + path, method=method, headers={"Accept": "application/vnd.github+json"},
                                  data=None if data is None else json.dumps(data).encode())
     if token:
         req.add_header("Authorization", "Bearer " + token)
     with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+        return json.loads(r.read() or "null")
 
 
 def pulls():
@@ -52,6 +54,13 @@ def pulls():
             closes = {(n["repository"]["nameWithOwner"], n["number"]) for n in pr["closingIssuesReferences"]["nodes"]} | {(HOME, n) for n in issues}
             found.append({**pr, "repo": repo["nameWithOwner"], "closes": closes, "login": author["login"], "avatar": author["avatarUrl"], "issues": sorted(issues)})
     return found
+
+
+def released(prs):
+    """Issues that are free again, with the pull request that was closed because its author did not answer."""
+    taken = {issue for pr in prs if pr["state"] == "OPEN" or pr["merged"] for issue in pr["closes"]}
+    return [(issue, pr) for pr in prs if pr["state"] == "CLOSED" and NO_ANSWER in [label["name"] for label in pr["labels"]["nodes"]]
+            for issue in sorted(pr["closes"]) if issue not in taken]
 
 
 def people(prs):
@@ -161,6 +170,17 @@ def act(dry):
             # GitHub leaves out people it does not let us assign: anyone who has not written on the issue yet.
             now = api(f"repos/{HOME}/issues/{number}/assignees", {"assignees": [pr["login"]]})["assignees"]
             print(f"#{number} -> {pr['login']}: {'assigned' if now else 'GitHub did not allow it'}")
+    for (repo, number), pr in released(prs):
+        if repo != HOME:  # done where the pull request is, by description.py
+            continue
+        issue, note = api(f"repos/{HOME}/issues/{number}"), freed(pr["repo"], pr["number"], pr["login"])
+        if issue["state"] != "open" or any(note.split("\n")[0] in (c["body"] or "") for c in api(f"repos/{HOME}/issues/{number}/comments?per_page=100")):
+            continue
+        print(f"#{number} {'would be' if dry else 'is'} free again: no answer from {pr['login']}")
+        if not dry:
+            if pr["login"] in [person["login"] for person in issue["assignees"]]:
+                api(f"repos/{HOME}/issues/{number}/assignees", {"assignees": [pr["login"]]}, method="DELETE")
+            api(f"repos/{HOME}/issues/{number}/comments", {"body": note})
     for p in people(prs):
         first = p["first"]
         place = first["number"] if first["repo"] == HOME else next(iter(first["issues"]), None)
@@ -201,8 +221,9 @@ id number projectItems(first:20,includeArchived:true){nodes{project{id}}}}}}}}}"
             print(f"{'would add' if dry else 'added'} {repo['nameWithOwner']}#{issue['number']}")
 
     # Who is working on an issue. The Assignees field stays empty for people who never wrote on the issue.
-    working = {}
-    for pr in pulls():
+    working, prs = {}, pulls()
+    free = {issue: pr["login"] for issue, pr in released(prs)}
+    for pr in prs:
         if pr["state"] == "OPEN" or pr["merged"]:
             for issue in pr["closes"]:
                 names = working.setdefault(issue, [])
@@ -211,13 +232,27 @@ id number projectItems(first:20,includeArchived:true){nodes{project{id}}}}}}}}}"
     after = None
     while True:
         page = graphql("""query($p:ID!,$after:String){node(id:$p){... on ProjectV2{field(name:"Contributor"){... on ProjectV2FieldCommon{id}}
+status:field(name:"Status"){... on ProjectV2SingleSelectField{id options{id name}}}
 items(first:100,after:$after){pageInfo{hasNextPage endCursor} nodes{id content{... on Issue{number repository{nameWithOwner}}}
-now:fieldValueByName(name:"Contributor"){... on ProjectV2ItemFieldTextValue{text}}}}}}}""", p=project, after=after)["node"]
+now:fieldValueByName(name:"Contributor"){... on ProjectV2ItemFieldTextValue{text}}
+state:fieldValueByName(name:"Status"){... on ProjectV2ItemFieldSingleSelectValue{name}}}}}}}""", p=project, after=after)["node"]
         if not page["field"]:
             print("::warning::The board has no text field called Contributor")
             return
         for item in page["items"]["nodes"]:
             content = item["content"] or {}
+            place = (content["repository"]["nameWithOwner"], content["number"]) if content.get("number") else None
+            # Once: afterwards the name is gone, so whoever takes the issue next is left alone.
+            if place in free and "@" + free[place] in ((item["now"] or {}).get("text") or ""):
+                print(f"{'would move' if dry else 'moved'} {place[0]}#{place[1]} back to To do")
+                if not dry:
+                    todo = next((o["id"] for o in page["status"]["options"] if o["name"].lower() == "to do"), None)
+                    if todo and (item["state"] or {}).get("name") == "In progress":
+                        graphql("""mutation($p:ID!,$i:ID!,$f:ID!,$o:String!){updateProjectV2ItemFieldValue(input:{projectId:$p,itemId:$i,fieldId:$f,
+value:{singleSelectOptionId:$o}}){projectV2Item{id}}}""", p=project, i=item["id"], f=page["status"]["id"], o=todo)
+                    graphql("""mutation($p:ID!,$i:ID!,$f:ID!){clearProjectV2ItemFieldValue(input:{projectId:$p,itemId:$i,fieldId:$f}){projectV2Item{id}}}""",
+                            p=project, i=item["id"], f=page["field"]["id"])
+                continue
             names = ", ".join(working.get((content["repository"]["nameWithOwner"], content["number"]), [])) if content.get("number") else ""
             if not names or names == (item["now"] or {}).get("text"):
                 continue
