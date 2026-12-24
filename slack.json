@@ -341,7 +341,7 @@
    "C0CRVQY9VEF",
    "1798041702.011689"
   ],
-  "state": "free Bug | A watch on a line like \"return new X(a ? b : c)\" is refused by the JVM (VerifyError) | 2"
+  "state": "closed | A watch on a line like \"return new X(a ? b : c)\" is refused by the JVM (VerifyError) | 2"
  },
  "lupa-agent-java#7": {
   "state": "closed | A line inside a finally block is not reported when the block runs after an exception | 2"
