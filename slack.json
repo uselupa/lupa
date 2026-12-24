@@ -283,7 +283,7 @@
    "C0CRVQY9VEF",
    "1798037982.365069"
   ],
-  "state": "free Guide | The Python guides start the server without --sources, so no code is shown | 2"
+  "state": "closed | The Python guides start the server without --sources, so no code is shown | 2"
  },
  "lupa#71": {
   "at": [
@@ -1058,21 +1058,21 @@
    "C0CRVQY9VEF",
    "1798038012.381369"
   ],
-  "state": "free Bug | Lambdas that ran are labelled \"lambda not called\" | 2"
+  "state": "closed | Lambdas that ran are labelled \"lambda not called\" | 2"
  },
  "lupa-web#48": {
   "at": [
    "C0CRVQY9VEF",
    "1798038013.644539"
   ],
-  "state": "free Bug | A failed request points to HttpServlet line 564 instead of the line of the application | 2"
+  "state": "closed | A failed request points to HttpServlet line 564 instead of the line of the application | 2"
  },
  "lupa-web#49": {
   "at": [
    "C0CRVQY9VEF",
    "1798038043.100659"
   ],
-  "state": "free Bug | Opening a class jumps back to another application that has a watch on it | 2"
+  "state": "closed | Opening a class jumps back to another application that has a watch on it | 2"
  },
  "lupa-web#5": {
   "state": "closed | Later: compare any two runs, This run in words, Caused by request | 2"
@@ -1082,7 +1082,7 @@
    "C0CRVQY9VEF",
    "1798038044.350569"
   ],
-  "state": "free Bug | The address of a class does not say which application | 2"
+  "state": "closed | The address of a class does not say which application | 2"
  },
  "lupa-web#51": {
   "at": [
