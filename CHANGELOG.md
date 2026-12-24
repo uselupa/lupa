@@ -4,6 +4,47 @@ All notable changes to Lupa are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.42.0] — 2026-12-24
+
+### Added
+- **Values are shown as soon as a class is opened.** The newest run of its watch is on the code, without a click.
+- **The screen fits large applications**: long lists of watches, classes and programs are counted, searched and
+  opened in steps.
+- **The history shows sign-ins**: the ones that worked, wrong passwords and lock-outs, each with its address.
+- `--trust-proxy` (or `LUPA_TRUST_PROXY`) counts wrong passwords per person when the server is behind a reverse
+  proxy. See the [guide](docs/deploy.md).
+- `--keep-audit` sets how many entries the audit log keeps. The default is the newest 100,000.
+- The address of a class names its application, so a link opens the same page for a colleague.
+
+### Changed
+- **A watch ends when its code changes.** After a restart with other code on the watched lines it says so,
+  instead of showing values on lines they do not belong to.
+- A watch whose application is not connected says that it waits, and goes on when the application is back.
+- Starting a watch that you already have running gives you the running one.
+- `POST /settings/masking` refuses a body without a known list. A list that is left out stays as it is; it was
+  cleared before. Send an empty list to clear one.
+- A new account cannot have the name of another one in other letter case. Thanks to @CHIRANTHAN610.
+
+### Fixed
+- **Calls that run at the same time are separate runs.** They were mixed into one, with values of different calls
+  side by side. Update the server and the agents: captures of an older agent are still put together by time.
+- Java: a line such as `return new X(a ? b : c)` can be watched, and a line in a `finally` block is reported on
+  every way out of the `try`.
+- Java: a watch in a method that is already running says that it starts at the next call.
+- A failed request shows its real cause and the line in your code, not the one of the web framework.
+- A lambda that ran is no longer shown as "not called".
+- A class opens in the application you chose, also when another one has a watch on it.
+- Class search works again after the server was restarted.
+- A wrong agent key, a server that is not running and an address without `http://` are each explained in one line.
+- Python: long texts with emoji or other special characters show where they were cut, thanks to @Subhadip-Paul2006.
+- The disconnect question counts the watches of the chosen program only, thanks to @Subhadip-Paul2006.
+- A watch has the same start and end time everywhere, also after a restart, thanks to @Subhadip-Paul2006.
+- The guides for Flask, FastAPI and Django start the server so that the code is shown.
+
+### Security
+- The files in the data folder of the server can be read by their owner only. Files of an older version are
+  closed at the next start.
+
 ## [0.41.1] — 2026-12-14
 
 ### Changed

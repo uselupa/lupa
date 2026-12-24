@@ -174,7 +174,7 @@ spec:
         fsGroup: 999
       containers:
         - name: lupa-server
-          image: ghcr.io/uselupa/lupa-server:v0.41.1
+          image: ghcr.io/uselupa/lupa-server:v0.42.0
           env:
             - name: LUPA_AGENT_KEY
               valueFrom:
