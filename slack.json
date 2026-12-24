@@ -1148,7 +1148,7 @@
   "state": "free Bug | The Connect page tells uvicorn and gunicorn users to run \"python app.py\" | 2"
  },
  "lupa-web#6": {
-  "state": "free Issue | Replay result lines Fixed, Still wrong and Diverged were not checked in the browser by PO | 2"
+  "state": "closed | Replay result lines Fixed, Still wrong and Diverged were not checked in the browser by PO | 2"
  },
  "lupa-web#60": {
   "at": [
