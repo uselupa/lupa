@@ -327,7 +327,7 @@
    "C0CRVQY9VEF",
    "1798038311.691709"
   ],
-  "state": "free Bug | The lupa command: stray text in --help, raw shell errors, and login accepts a wrong key | 2"
+  "state": "closed | The lupa command: stray text in --help, raw shell errors, and login accepts a wrong key | 2"
  },
  "lupa-agent-java#16": {
   "at": [
