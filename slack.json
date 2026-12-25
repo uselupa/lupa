@@ -419,7 +419,7 @@
    "C0CRVQY9VEF",
    "1797121474.491469"
   ],
-  "state": "free Good first issueserver | Names that differ only by letter case are different accounts | 2"
+  "state": "closed | Names that differ only by letter case are different accounts | 2"
  },
  "lupa-server#13": {
   "state": "closed | No limit on the number of watches in an application | 2"
@@ -572,7 +572,7 @@
    "C0CRVQY9VEF",
    "1797168394.830089"
   ],
-  "state": "free Bug | Header comment in LupaServer says requests are kept at most 30 days, the limit is 14 | 2"
+  "state": "closed | Header comment in LupaServer says requests are kept at most 30 days, the limit is 14 | 2"
  },
  "lupa-server#44": {
   "at": [
@@ -627,16 +627,16 @@
   "state": "merged | Allow web pages from listed addresses to use the server (--allow-origin) | 2"
  },
  "lupa-server#52": {
-  "state": "free Issue | POST /requests/settings ignores perMinute when sent together with slowMs or maxMb | 2"
+  "state": "closed | POST /requests/settings ignores perMinute when sent together with slowMs or maxMb | 2"
  },
  "lupa-server#53": {
   "state": "closed | Replay to a read-only target is refused even with confirmWrites:true | 2"
  },
  "lupa-server#54": {
-  "state": "free Issue | GET /requests?q=500 returns nothing: no filtering by status number | 2"
+  "state": "closed | GET /requests?q=500 returns nothing: no filtering by status number | 2"
  },
  "lupa-server#55": {
-  "state": "free Issue | Replay note grammar: '1 statement that change data' | 2"
+  "state": "closed | Replay note grammar: '1 statement that change data' | 2"
  },
  "lupa-server#56": {
   "state": "free Issue | Request storage days are one global number; no per-app days | 2"
@@ -720,42 +720,42 @@
    "C0CRVQY9VEF",
    "1798038076.487119"
   ],
-  "state": "free Bug | The web screen inside the server is older than lupa-web | 2"
+  "state": "closed | The web screen inside the server is older than lupa-web | 2"
  },
  "lupa-server#73": {
   "at": [
    "C0CRVQY9VEF",
    "1798038246.951089"
   ],
-  "state": "free Bug | Command line: no --help, and wrong options are ignored or end in a stack trace | 2"
+  "state": "closed | Command line: no --help, and wrong options are ignored or end in a stack trace | 2"
  },
  "lupa-server#74": {
   "at": [
    "C0CRVQY9VEF",
    "1798038275.222719"
   ],
-  "state": "free Bug | History does not say which hidden names changed, and shows internal codes | 2"
+  "state": "closed | History does not say which hidden names changed, and shows internal codes | 2"
  },
  "lupa-server#75": {
   "at": [
    "C0CRVQY9VEF",
    "1798038276.407659"
   ],
-  "state": "free Bug | GET /source and GET /describe without parameters answer \"you are not allowed\" to an administrator | 2"
+  "state": "closed | GET /source and GET /describe without parameters answer \"you are not allowed\" to an administrator | 2"
  },
  "lupa-server#76": {
   "at": [
    "C0CRVQY9VEF",
    "1798038356.620319"
   ],
-  "state": "free Bug | An account can take the name of a person given with --user | 2"
+  "state": "closed | An account can take the name of a person given with --user | 2"
  },
  "lupa-server#77": {
   "at": [
    "C0CRVQY9VEF",
    "1798038400.346249"
   ],
-  "state": "free Bug | A source file added after the server started is not found | 2"
+  "state": "closed | A source file added after the server started is not found | 2"
  },
  "lupa-server#78": {
   "at": [
@@ -779,7 +779,7 @@
    "C0CRVQY9VEF",
    "1798038315.352669"
   ],
-  "state": "free Bug | The log says \"Lupa is off\" although Lupa is connected | 2"
+  "state": "closed | The log says \"Lupa is off\" although Lupa is connected | 2"
  },
  "lupa-web#10": {
   "at": [
