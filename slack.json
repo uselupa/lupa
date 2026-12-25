@@ -645,7 +645,7 @@
   "state": "closed | Watches keep status ACTIVE while no agent is online, and their expiry keeps running while disconnected | 2"
  },
  "lupa-server#58": {
-  "state": "free Issue | GET /discover answers 403 for people who can only look | 2"
+  "state": "closed | GET /discover answers 403 for people who can only look | 2"
  },
  "lupa-server#59": {
   "state": "free Issue | Class search matches class names only, needs two or more letters; methods are not searched | 2"
@@ -654,7 +654,7 @@
   "state": "free Issue | Server does not report whether an app can report requests, or whether body capture is on | 2"
  },
  "lupa-server#61": {
-  "state": "free Issue | Hide by shape: PUT /settings/masking ignores shapes and always stores all six off | 2"
+  "state": "closed | Hide by shape: PUT /settings/masking ignores shapes and always stores all six off | 2"
  },
  "lupa-server#62": {
   "state": "closed | A silent agent stays listed for one hour (FORGET_MILLIS) | 2"
