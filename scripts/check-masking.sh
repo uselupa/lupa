@@ -10,7 +10,7 @@ rm -rf "$OUT" && mkdir -p "$OUT"
 cp -r build/lupa-agent "$OUT/lupa-agent"
 KEY=maskagentkey_0123456789
 TOKEN=admintoken_0123456789
-java -jar build/lupa-server.jar --port 7417 --data "$OUT/data" --agent-key "$KEY" --user admin:$TOKEN --user viewer:viewertoken_0123456789::read > "$OUT/server.log" 2>&1 &
+java -jar build/lupa-server.jar --port 7417 --data "$OUT/data" --agent-key "$KEY" --user admin:$TOKEN --user "viewer:viewertoken_0123456789:*:read" > "$OUT/server.log" 2>&1 &
 PIDS="$!"
 trap 'kill $PIDS 2>/dev/null || true; pkill -f "masking-check-marker" 2>/dev/null || true' EXIT
 sleep 1.5
