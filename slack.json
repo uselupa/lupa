@@ -821,7 +821,7 @@
    "C0CRVQY9VEF",
    "1797214790.236389"
   ],
-  "state": "free Issue | Read-only user still sees actions and steps they cannot use | 2"
+  "state": "closed | Read-only user still sees actions and steps they cannot use | 2"
  },
  "lupa-web#16": {
   "at": [
@@ -835,14 +835,14 @@
    "C0CRVQY9VEF",
    "1797236129.036599"
   ],
-  "state": "free Issue | Show the agent note on a watch with 0 captures | 2"
+  "state": "closed | Show the agent note on a watch with 0 captures | 2"
  },
  "lupa-web#18": {
   "at": [
    "C0CRVQY9VEF",
    "1797236149.052759"
   ],
-  "state": "free Issue | Explain the went in / skipped / lambda tags | 2"
+  "state": "closed | Explain the went in / skipped / lambda tags | 2"
  },
  "lupa-web#19": {
   "at": [
@@ -884,7 +884,7 @@
    "C0CRVQY9VEF",
    "1797273189.767749"
   ],
-  "state": "free Issue | Checking your session ring does not turn | 2"
+  "state": "closed | Checking your session ring does not turn | 2"
  },
  "lupa-web#24": {
   "at": [
@@ -1089,7 +1089,7 @@
    "C0CRVQY9VEF",
    "1798038134.611669"
   ],
-  "state": "free Bug | All watches at 768 px prints text one letter per line | 2"
+  "state": "closed | All watches at 768 px prints text one letter per line | 2"
  },
  "lupa-web#52": {
   "at": [
