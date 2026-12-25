@@ -97,7 +97,7 @@ guessing could lock your colleagues out.
 
 ## 5. Data and backup
 
-Everything is in the data directory as plain text, one JSON object per line:
+Everything is in the data directory as plain text, one JSON object per line (except `agent-key`, which holds only the key):
 
 | File | Content |
 |------|---------|
@@ -108,13 +108,16 @@ Everything is in the data directory as plain text, one JSON object per line:
 | `masking-settings.jsonl` | The names whose values are hidden, as set on the Settings page. Starts empty. |
 | `audit.jsonl` | Who created, removed and read what. The server keeps the newest 100,000 entries (`--keep-audit`) and drops older ones. |
 | `accounts.jsonl` | People of the web screen, with password hashes. Keep it private. |
+| `sessions.jsonl` | Who is signed in on the web screen, so that a restart does not sign everybody out. Keep it private. |
+| `replay-targets.jsonl` | The addresses to which a stored request may be sent again. |
+| `agent-key` | The key that agents connect with, unless it was given with `--agent-key`. Keep it private: with it a program can report as yours. |
 
 Copying the directory is a complete backup. The server keeps the latest 5,000 events and 2,000
 audit entries in memory and serves those; older lines stay in the files.
 
 ## What this setup does not give you yet
 
-- Single sign-on. Users are tokens.
+- Single sign-on. People sign in with a name and a password, scripts and the command line use tokens.
 - High availability. One server process; agents keep retrying while it is down and lose nothing
   they are still holding in memory (the latest 200 events each).
 

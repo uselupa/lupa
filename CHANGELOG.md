@@ -22,6 +22,13 @@ All notable changes to Lupa are listed here. The format follows
 - `lupa run` with an unknown program, or an option without a value, says so in one sentence.
 - The Spring Boot starter no longer says "Lupa is off" when the agent was started with `-javaagent`.
 - A release always carries the web screen of the same version.
+- `lupa run` captures from the first call of a Python program, also in a script that is over in a moment: it asks for
+  the watches before your first function runs (two seconds at most when the server does not answer) and sends what it
+  has when the program ends.
+- A watch that does not fit in a very long Java method says so, and no longer switches off the other watches of the class.
+- `List.of`, `Set.of` and `Map.of` are shown as List, Set and Map, not as List12 or MapN.
+- A Python file with a lambda is no longer reported as different from what is running.
+- In a method over 60 lines the screen offers the 60 lines around the chosen one, and says why not the whole method.
 - The number next to a watched block is its runs from the start ("48 runs"), not the line hits, and the panel says the
   same number. `GET /probes` has `runs` for a block while the server holds all its captures.
 - A watch that could not be applied keeps its reason after its time is over, instead of "nothing ran through it".

@@ -185,13 +185,13 @@ java -jar build/lupa-server.jar --agent-key demo-key-1234567890 --sources ../lup
 The server prints a setup code. Open http://127.0.0.1:7400, create the first account with it, then:
 
 1. Type `OrderService` in the search box and open the class.
-2. Drag over lines 9 to 19 and press "Watch these lines".
+2. Drag over lines 9 to 19 and press "Watch lines 9 to 19".
 3. Wait a few seconds. Each run of the method appears on the right; choose one and the code shows
    which lines ran and what every variable was. One of the paths shows the bug in the demo: VIP
    orders get a discount multiplied by the quantity.
 
 Every sixth order fails with "unknown coupon", and the demo's own log does not say which coupon.
-Open `CouponService`, press "Catch errors in this class", and the next failure arrives with the
+Open `CouponService`, press "Watch every error in this class", and the next failure arrives with the
 variables of both methods it passed through: the code was typed with a letter O instead of a zero.
 
 To try it on your own Spring Boot application, see [docs/try-it.md](docs/try-it.md).
@@ -304,6 +304,16 @@ endpoint on port 7070; give the others `port=<another>` if you want it there too
 
 ## Usage
 
+These commands are part of the agent jar. The `lupa` that Homebrew installs is another program: it has
+`lupa login`, `lupa run` and `lupa agent` only. For the commands below, download `lupa-agent.jar` from the
+release (or build it) and use it by its own name:
+
+```bash
+alias lupa-cli='java -jar lupa-agent.jar'          # then: lupa-cli list
+```
+
+Below `lupa` stands for `java -jar lupa-agent.jar`.
+
 ```
 lupa attach <pid>                      load the agent into a running JVM
 lupa add <Class:line> [expr,expr...]   add a log point (no expr = all local variables)
@@ -356,7 +366,7 @@ java -jar build/lupa-server.jar --user aysel:a-long-secret-token --agent-key ano
 java -javaagent:lupa-agent.jar=server=http://127.0.0.1:7400,app=orders,key=another-long-secret -jar orders.jar
 ```
 
-The same commands now go through the server:
+The commands of the agent jar (see [Usage](#usage)) now go through the server:
 
 ```bash
 export LUPA_SERVER=http://127.0.0.1:7400 LUPA_TOKEN=a-long-secret-token
@@ -395,13 +405,14 @@ The class is the surface. You open a class, see its source, and put a watch on i
 - Home asks which class you suspect: search for it, or pick one you watched recently. Your own
   watches are listed beside it.
 - In a class, click a line number to select it, shift-click another to select a block, and choose
-  "Watch this line" or "Watch these lines". "Catch errors in this class" is at the top.
+  "Watch line 17 only", "Watch the whole method" or "Watch lines 9 to 19". "Watch every error in this class" is at the top.
 - A run through a block is laid over the code: the lines that ran are joined by a path, each value
   is shown at the end of the line that set it, and a value that was changed more than once in the
   same run is called out on the line where it happened. Runs are grouped by the path they took.
 - "All watches" is built for an application with a thousand of them: filters by owner, state,
   class and person, grouping by class, and stopping many at once.
-- Instances, History and People are behind the button at the top right.
+- The Menu at the top right holds All watches, Requests, Apps and connect (every running copy of your
+  programs), History and Settings with People.
 
 To show source, start the server with `--sources /path/to/checkout` (several folders separated by
 commas, or the LUPA_SOURCES environment variable). The server only reads `.java` and `.py` files
@@ -427,7 +438,7 @@ More that the server does:
 - Users can live in a file, one per line, given with `--users-file`. The file is read again when
   it changes, so people are added and removed without a restart.
 - A probe can go to chosen instances only: `--instance <id>` on the command line (ids are shown by
-  `lupa apps`), or "Where" under "More options" on the web screen.
+  `lupa apps`). The web screen always asks all of them, and each run says where it came from.
 - The hit budget belongs to the probe as a whole. When the instances together have used it up, the
   probe ends everywhere. Instances report every two seconds, so the total can run slightly over.
 - Agents tell the server the names of the application's own loaded classes, and the web screen
@@ -567,8 +578,8 @@ or is removed. Run the script on your own hardware before relying on these numbe
   costs a few field reads each time.
 - The agent's local control endpoint is open to any process on the same machine unless you give it a
   token: `token=...` in the agent options or `lupa attach <pid> --token ...`.
-- The server has one shared key for all agents. Users are tokens in a file or on the command
-  line; there is no single sign-on.
+- The server has one shared key for all agents. People have accounts with a name and a password, scripts
+  use tokens; there is no single sign-on.
 - The Docker files are written but have not been built yet; the tested way to run the server is the jar.
 - Captured values are printed to the application's standard error stream unless `stderr=off` is set.
 - Requests are recorded for servlet applications only (not Netty, Vert.x or Python yet). A request that

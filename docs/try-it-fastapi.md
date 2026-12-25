@@ -62,7 +62,7 @@ the endpoint again. The discount line multiplies by the quantity, which is the b
 
 ## 4. Catch the error that does not say enough
 
-Press "Catch errors in this class" on `main` and send an order with a coupon that does not exist:
+Press "Watch every error in this class" on `main` and send an order with a coupon that does not exist:
 
 ```bash
 curl -X POST localhost:8000/orders -H 'content-type: application/json' \
@@ -78,7 +78,7 @@ Put `lupa run` in front of the command you already start it with (`uvicorn`, `gu
 uvicorn.workers.UvicornWorker`, `fastapi run`). Start the
 server with `--sources` and the folder of your code. Search for the module of your router instead of
 `main`. Both `async def` and plain `def` endpoints can be watched. A watch stops after ten minutes
-or after 50 captures on a line, and removing it restores the original code.
+or after 1,000 captures on a line, and removing it restores the original code.
 
 If something does not work, open an issue and say which command you used and what the program
 printed.

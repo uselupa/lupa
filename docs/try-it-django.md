@@ -61,7 +61,7 @@ A query set is shown without being run, so watching a view never adds a database
 
 ## 4. Catch the error that does not say enough
 
-Press "Catch errors in this class" on `orders.views` and send a coupon that does not exist:
+Press "Watch every error in this class" on `orders.views` and send a coupon that does not exist:
 
 ```bash
 curl -X POST localhost:8000/orders/ -d 'customer_id=A-1&unit_price=10&quantity=1&email=a@example.com&coupon=WELC0ME5'
@@ -74,7 +74,7 @@ each function it passed through, including `code="WELC0ME5"`: a zero instead of 
 
 Put `lupa run` in front of the command you already start it with. Start the
 server with `--sources` and the folder of your code. Search for the module of the view
-instead of `orders.views`. A watch stops after ten minutes or after 50 captures on a line, and
+instead of `orders.views`. A watch stops after ten minutes or after 1,000 captures on a line, and
 removing it restores the original code.
 
 If something does not work, open an issue and say which command you used and what the program

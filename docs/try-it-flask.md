@@ -61,7 +61,7 @@ discount line multiplies by the quantity, which is the bug.
 
 ## 4. Catch the error that does not say enough
 
-Press "Catch errors in this class" on `app` and send an order with a coupon that does not
+Press "Watch every error in this class" on `app` and send an order with a coupon that does not
 exist:
 
 ```bash
@@ -78,7 +78,7 @@ instead of an O.
 Put `lupa run` in front of the command you already start it with (`flask --app app run` or
 `python app.py`). Start the
 server with `--sources` and the folder of your code. Search for the module of your application instead of
-`app`. A watch stops after ten minutes or after 50 captures on a line, and removing it
+`app`. A watch stops after ten minutes or after 1,000 captures on a line, and removing it
 restores the original code.
 
 If something does not work, open an issue and say which command you used and what the program

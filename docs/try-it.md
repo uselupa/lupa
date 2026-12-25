@@ -87,12 +87,12 @@ Open the server's address in a browser, create your account with the setup code,
 3. Make that code run: call the endpoint, press the button.
 4. Choose a run on the right and read which lines ran and what the values were.
 
-"Catch errors in this class" reports every exception thrown through the class, with the variables
+"Watch every error in this class" reports every exception thrown through the class, with the variables
 at each method it passed.
 
 ## Limits you should know
 
-- A watch stops by itself: after ten minutes, or after 50 captures on a line, 300 on a block, 20
+- A watch stops by itself: after ten minutes, or after 1,000 captures on a line or a block, 200
   errors on a class.
 - A block is at most 60 lines.
 - Values are captured as text, cut at 200 characters.
