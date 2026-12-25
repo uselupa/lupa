@@ -22,6 +22,18 @@ All notable changes to Lupa are listed here. The format follows
 - `lupa run` with an unknown program, or an option without a value, says so in one sentence.
 - The Spring Boot starter no longer says "Lupa is off" when the agent was started with `-javaagent`.
 - A release always carries the web screen of the same version.
+- The number next to a watched block is its runs from the start ("48 runs"), not the line hits, and the panel says the
+  same number. `GET /probes` has `runs` for a block while the server holds all its captures.
+- A watch that could not be applied keeps its reason after its time is over, instead of "nothing ran through it".
+- A watch on a line without code says which line is watched instead. A line in a loop says how often it ran.
+- Runs of two copies of a program on one machine say which process they came from.
+- The page Apps and connect shows gunicorn and uvicorn as connected when their workers are, and otherwise says how to
+  start the program with `lupa run` in front of its own command.
+- All watches can be read on a tablet, the Menu no longer scrolls sideways, and the arrow of the Role list is back.
+- A note of the agent, such as "compile with -g", is shown next to the values.
+- The tags next to the code ("went in", "lambda called") are explained in the legend and when pointed at.
+- People who can only look are no longer asked to connect programs or to start watches on the Home page.
+- The buttons Menu and Watches and classes have a name for screen readers on a phone.
 
 ### Changed
 - The Settings page no longer shows the six "Hide by shape" switches. They did nothing: the server hides by name
