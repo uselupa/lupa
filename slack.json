@@ -290,7 +290,7 @@
    "C0CRVQY9VEF",
    "1798038133.376349"
   ],
-  "state": "free Guide | README and guides do not match the screen and the commands | 2"
+  "state": "closed | README and guides do not match the screen and the commands | 2"
  },
  "lupa#8": {
   "state": "closed | Guide: try Lupa on a FastAPI app | 2"
@@ -334,7 +334,7 @@
    "C0CRVQY9VEF",
    "1798038312.875599"
   ],
-  "state": "free Bug | Lists and maps are shown as List12, ListN and Map1 | 2"
+  "state": "closed | Lists and maps are shown as List12, ListN and Map1 | 2"
  },
  "lupa-agent-java#17": {
   "at": [
@@ -350,7 +350,7 @@
   "state": "free Ideajava agent | A captured variable of an anonymous class is not shown | 2"
  },
  "lupa-agent-java#9": {
-  "state": "free Bugjava agent | Watches in a method close to the 64 KB limit stop capturing after a few hits | 2"
+  "state": "closed | Watches in a method close to the 64 KB limit stop capturing after a few hits | 2"
  },
  "lupa-agent-python#3": {
   "state": "free Ideapython agent | A lambda body is not marked as a lambda in the report | 2"
@@ -381,14 +381,14 @@
    "C0CRVQY9VEF",
    "1798038244.516399"
   ],
-  "state": "free Bug | Calls made while the program starts are not captured | 2"
+  "state": "closed | Calls made while the program starts are not captured | 2"
  },
  "lupa-agent-python#8": {
   "at": [
    "C0CRVQY9VEF",
    "1798038314.137789"
   ],
-  "state": "free Bug | A file with a lambda is reported as \"this file differs from what is running\" | 2"
+  "state": "closed | A file with a lambda is reported as \"this file differs from what is running\" | 2"
  },
  "lupa-examples#6": {
   "at": [
@@ -849,7 +849,7 @@
    "C0CRVQY9VEF",
    "1797236150.237799"
   ],
-  "state": "free Issue | Offer Watch the whole method for a long method | 2"
+  "state": "closed | Offer Watch the whole method for a long method | 2"
  },
  "lupa-web#2": {
   "at": [
