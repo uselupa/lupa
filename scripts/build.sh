@@ -70,7 +70,8 @@ javac --release 17 -Xlint:all -d build/server \
 cp -r $W/lupa-server/src/main/resources/. build/server/
 # the server carries the agent, to connect programs running on its own machine from the web screen
 mkdir -p build/server/dev/lupa/server/agent && cp build/lupa-agent.jar build/lupa-agent/python/lupa-agent-python.zip build/server/dev/lupa/server/agent/
-printf 'Main-Class: dev.lupa.server.LupaServer\n' > build/server-manifest.txt
+VERSION=$(sed -n 's:^  <version>\(.*\)</version>.*:\1:p' "$W/lupa-server/pom.xml" | head -1)
+printf 'Main-Class: dev.lupa.server.LupaServer\nImplementation-Version: %s\n' "$VERSION" > build/server-manifest.txt
 jar cfm build/lupa-server.jar build/server-manifest.txt -C build/server .
 
 # -g keeps local variable names, which Lupa needs in order to show them.

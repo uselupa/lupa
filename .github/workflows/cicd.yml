@@ -93,6 +93,8 @@ jobs:
       - uses: actions/checkout@v7
         with: { repository: uselupa/lupa-server, ref: "${{ env.PARTS_REF }}", path: .ws/lupa-server }
       - uses: actions/checkout@v7
+        with: { repository: uselupa/lupa-web, ref: "${{ env.PARTS_REF }}", path: .ws/lupa-web }
+      - uses: actions/checkout@v7
         with: { repository: uselupa/lupa-spring-boot-starter, ref: "${{ env.PARTS_REF }}", path: .ws/lupa-spring-boot-starter }
       - uses: actions/checkout@v7
         with: { repository: uselupa/lupa-agent-python, ref: "${{ env.PARTS_REF }}", path: .ws/lupa-agent-python }
@@ -104,7 +106,13 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install django fastapi "uvicorn[standard]" gunicorn
 
+      - uses: actions/setup-node@v7
+        with: { node-version: "24" }
+
       # ---------- Build and unit tests ----------
+      # The server jar carries the web screen. It is built here from lupa-web, so a release never has an old one.
+      - name: Web screen of lupa-web
+        run: ./scripts/web.sh
       - name: Unit tests
         run: ./scripts/test.sh
       - name: Build
@@ -113,6 +121,8 @@ jobs:
       # ---------- Cross-component checks ----------
       - name: Log points end to end
         run: ./scripts/check.sh
+      - name: Mistyped commands
+        run: ./scripts/check-commands.sh
       - name: Spring Boot starter
         run: ./scripts/check-starter.sh
       - name: Requests archive

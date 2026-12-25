@@ -6,6 +6,23 @@ All notable changes to Lupa are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+- The server answers `--help` and `--version`. A misspelled option, a missing value, a wrong number, a missing file
+  and a port in use are each said in one sentence, and it does not start. A limit that is out of range is corrected
+  and said.
+- `lupa login` asks the server whether it accepts the key. A wrong key is not saved.
+- A status number such as 500 finds requests with that status: `GET /requests?q=500` or `status=500`.
+
+### Fixed
+- The history is in plain words: "stopped hiding customerId" instead of counts and codes.
+- An account cannot take the name of a person given with `--user` or `--users-file`, in any letter case.
+- A source file that is added while the server runs is found.
+- `POST /requests/settings` takes `perMinute`, `slowMs` and `maxMb` in one call, and changes nothing when one is wrong.
+- `GET /source` and `GET /describe` without parameters say what is missing.
+- `lupa run` with an unknown program, or an option without a value, says so in one sentence.
+- The Spring Boot starter no longer says "Lupa is off" when the agent was started with `-javaagent`.
+- A release always carries the web screen of the same version.
+
 ### Changed
 - The Settings page no longer shows the six "Hide by shape" switches. They did nothing: the server hides by name
   only. `GET /settings/masking` has no `shapes` any more; a `POST` that still sends them is accepted.

@@ -252,7 +252,8 @@ published agent archive's version and SHA-256. The server is installed separatel
 java -jar lupa-server.jar
 ```
 
-It prints a setup code for the first account and the exact line that connects an application. The
+`java -jar lupa-server.jar --help` lists its options. When it starts, it prints a setup code for the
+first account and the exact line that connects an application. The
 agent key it makes is kept with the data, so it stays the same after a restart. With Docker:
 
 ```bash
