@@ -42,7 +42,7 @@ def text(app, probe):
     return " ".join(event["text"] for event in call("/events?app=" + app + "&limit=50&probe=" + probe))
 
 rules = call("/settings/masking")
-if rules["names"] != [] or rules["bodyNames"] != [] or rules["version"] != 1 or "defaults" not in rules:
+if rules["names"] != [] or rules["bodyNames"] != [] or rules["version"] != 1 or "defaults" not in rules or "shapes" in rules:
     fail("the starting rules are not served: " + json.dumps(rules)[:200])
 try:
     call("/settings/masking", "POST", {"names": []}, who="viewertoken_0123456789")
@@ -68,7 +68,7 @@ before = text("java-app", ids["java-app"])
 if "discount=" not in before or "discount=***" in before:
     fail("the starting rules hid 'discount': " + before[:200])
 
-saved = call("/settings/masking", "POST", {"names": rules["names"] + ["discount", "subtotal"], "bodyNames": rules["bodyNames"], "shapes": rules["shapes"], "showOnly": []})
+saved = call("/settings/masking", "POST", {"names": rules["names"] + ["discount", "subtotal"], "bodyNames": rules["bodyNames"], "showOnly": []})
 if saved["version"] != 2:
     fail("the version did not move: " + json.dumps(saved)[:200])
 time.sleep(6)
@@ -81,7 +81,7 @@ if "discount=***" not in late or "discount=0" in late:
 if "audit" and not any(entry["action"] == "masking.update" for entry in call("/audit?limit=50")):
     fail("the change was not written to the history")
 
-call("/settings/masking", "POST", {"names": [n for n in saved["names"] if n not in ("discount", "subtotal")], "bodyNames": saved["bodyNames"], "shapes": saved["shapes"], "showOnly": []})
+call("/settings/masking", "POST", {"names": [n for n in saved["names"] if n not in ("discount", "subtotal")], "bodyNames": saved["bodyNames"], "showOnly": []})
 time.sleep(6)
 mark = len(call("/events?app=java-app&limit=1000&probe=" + ids["java-app"]))
 time.sleep(3)
@@ -91,7 +91,7 @@ if "discount=***" in back or "discount=" not in back:
     fail("a name taken off the list was still hidden: " + back[:300])
 
 if python_ok:
-    call("/settings/masking", "POST", {"names": saved["names"] + ["total"], "bodyNames": saved["bodyNames"], "shapes": saved["shapes"], "showOnly": []})
+    call("/settings/masking", "POST", {"names": saved["names"] + ["total"], "bodyNames": saved["bodyNames"], "showOnly": []})
     time.sleep(6)
     fresh = call("/probes", "POST", {"app": "python-app", "kind": "line", "class": "shop.orders", "line": 20, "endLine": 28, "maxHits": 100, "rate": 100})["id"]
     time.sleep(4)

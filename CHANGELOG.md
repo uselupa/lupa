@@ -4,6 +4,14 @@ All notable changes to Lupa are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- The Settings page no longer shows the six "Hide by shape" switches. They did nothing: the server hides by name
+  only. `GET /settings/masking` has no `shapes` any more; a `POST` that still sends them is accepted.
+- People who can only look still do not see which programs run on a machine. The page no longer asks the server for
+  the list, and the refusal says why.
+
 ## [0.42.0] — 2026-12-24
 
 ### Added
