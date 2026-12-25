@@ -169,14 +169,15 @@ for (app, name), (first, last, probe) in specs.items():
     runs = collections.OrderedDict()
     for event in call("/events?app=" + app + "&limit=1000&probe=" + probe):
         runs.setdefault(event.get("run"), []).append(event)
-    # The last runs may still be under way.
-    whole = [events for events in list(runs.values())[:-3]]
+    # The first calls may have begun before the watch was set, and the last ones may still be under way.
+    ended = list(runs.values())[:-3]
+    whole = ended[3:]
     lines = {tuple(dict.fromkeys(int(event["location"].split(":")[1]) - first for event in events)) for events in whole}
     label = app[5:] + " " + name
     check(label + ": every capture has a run", None not in runs and len(whole) >= 3, len(runs))
     check(label + ": every run has every line of its call", lines == {tuple(range(last - first + 1))}, lines)
     if name in ("handle", "fetch"):
-        mixed = [events for events in whole if len({text for event in events for text in event["text"].split("  ") if text.startswith("order=")}) != 1]
+        mixed = [events for events in ended if len({text for event in events for text in event["text"].split("  ") if text.startswith("order=")}) != 1]
         check(label + ": every run has the values of one order", not mixed, mixed[:1])
 sys.exit(1 if failed else 0)
 PY

@@ -27,7 +27,10 @@ All notable changes to Lupa are listed here. The format follows
   has when the program ends.
 - A watch that does not fit in a very long Java method says so, and no longer switches off the other watches of the class.
 - `List.of`, `Set.of` and `Map.of` are shown as List, Set and Map, not as List12 or MapN.
-- A Python file with a lambda is no longer reported as different from what is running.
+- A Python file with a lambda or a class is no longer reported as different from what is running.
+- Python calls that had begun before a block watch was set are no longer put together into one run.
+- An `Optional` is shown with its value. A value that the JDK does not let out, such as a Thread, says so in one word.
+- When a program cannot be joined, the reason is said in words, without names of Java classes.
 - In a method over 60 lines the screen offers the 60 lines around the chosen one, and says why not the whole method.
 - The number next to a watched block is its runs from the start ("48 runs"), not the line hits, and the panel says the
   same number. `GET /probes` has `runs` for a block while the server holds all its captures.
