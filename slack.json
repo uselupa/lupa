@@ -412,7 +412,7 @@
    "C0CRVQY9VEF",
    "1797121473.141729"
   ],
-  "state": "free Good first issueserver | A user given with an empty application list sees no application | 2"
+  "state": "closed | A user given with an empty application list sees no application | 2"
  },
  "lupa-server#12": {
   "at": [
@@ -685,7 +685,7 @@
    "C0CS037KBHU",
    "1797721792.807259"
   ],
-  "state": "open | A user given with an empty application list sees no application | 2"
+  "state": "merged | A user given with an empty application list sees no application | 2"
  },
  "lupa-server#68": {
   "at": [
