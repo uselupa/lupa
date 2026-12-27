@@ -343,6 +343,13 @@
   ],
   "state": "closed | A watch on a line like \"return new X(a ? b : c)\" is refused by the JVM (VerifyError) | 2"
  },
+ "lupa-agent-java#18": {
+  "at": [
+   "C0CS037KBHU",
+   "1798355221.321999"
+  ],
+  "state": "open | uselupa/lupa#11 - windows laucher for lupa agent | 2"
+ },
  "lupa-agent-java#7": {
   "state": "closed | A line inside a finally block is not reported when the block runs after an exception | 2"
  },
