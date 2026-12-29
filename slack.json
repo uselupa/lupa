@@ -354,7 +354,7 @@
   "state": "closed | A line inside a finally block is not reported when the block runs after an exception | 2"
  },
  "lupa-agent-java#8": {
-  "state": "free Ideajava agent | A captured variable of an anonymous class is not shown | 2"
+  "state": "taken flaviomartil | A captured variable of an anonymous class is not shown | 2"
  },
  "lupa-agent-java#9": {
   "state": "closed | Watches in a method close to the 64 KB limit stop capturing after a few hits | 2"
