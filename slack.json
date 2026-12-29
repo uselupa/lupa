@@ -360,7 +360,7 @@
   "state": "closed | Watches in a method close to the 64 KB limit stop capturing after a few hits | 2"
  },
  "lupa-agent-python#3": {
-  "state": "free Ideapython agent | A lambda body is not marked as a lambda in the report | 2"
+  "state": "taken flaviomartil | A lambda body is not marked as a lambda in the report | 2"
  },
  "lupa-agent-python#4": {
   "at": [
