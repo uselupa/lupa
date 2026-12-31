@@ -360,7 +360,7 @@
   "state": "closed | Watches in a method close to the 64 KB limit stop capturing after a few hits | 2"
  },
  "lupa-agent-python#3": {
-  "state": "taken flaviomartil | A lambda body is not marked as a lambda in the report | 2"
+  "state": "closed | A lambda body is not marked as a lambda in the report | 2"
  },
  "lupa-agent-python#4": {
   "at": [
@@ -374,7 +374,7 @@
    "C0CS037KBHU",
    "1797722078.452109"
   ],
-  "state": "open | A lambda body is not marked as a lambda in the report | 2"
+  "state": "merged | A lambda body is not marked as a lambda in the report | 2"
  },
  "lupa-agent-python#6": {
   "at": [
